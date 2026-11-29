@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>INCV6 heater player</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: engineering datasheet, clinical, numbers first.
+   IDEA: a test-bench control panel: knobs on one side, the chamber's walls lit by temperature on the other.
+   PICTURE: four unfolded tub walls coloured by temperature, cold-below-dew points ringed.
+   COLOUR and TYPE: cobalt strip, white, black, pale cobalt zones; Space Grotesk titles, Inter text.
+   LAYOUT: title strip; controls column + wall maps; key figures row; room-step time chart. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0d18);--ink:light-dark(#0d0f14,#e8ecf8);--mut:light-dark(#5a6275,#9aa4bd);--zone:light-dark(#eef2ff,#121a33);--line:light-dark(#d5dcf0,#243056);--cob:#1240e0;--bad:#d4232b;--ok:#0f8a4b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+header{background:var(--cob);color:#fff;padding:18px max(4vw,16px)}
+header h1{font:600 clamp(22px,3vw,32px)/1.1 'Space Grotesk',sans-serif;margin:0}
+header p{margin:6px 0 0;opacity:.85;font-size:14px;max-width:80ch}
+.band{padding:18px max(4vw,16px)}
+.main{display:grid;grid-template-columns:minmax(260px,330px) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:820px){.main{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--zone);border-radius:6px;padding:14px}
+.panel h2,.band h2{font:600 17px/1.2 'Space Grotesk',sans-serif;margin:0 0 10px}
+.row{display:grid;grid-template-columns:5.2em minmax(0,1fr) 4.6em;gap:8px;align-items:center;margin:6px 0}
+.row label{font-weight:500;font-size:13px}.row output{text-align:right;font-variant-numeric:tabular-nums;font-size:13px;white-space:nowrap}
+input[type=range]{width:100%;height:28px;accent-color:var(--cob)}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 10px}
+.seg button,.btn{font:500 13px Inter,sans-serif;border:1px solid var(--cob);background:transparent;color:var(--ink);border-radius:4px;padding:8px 10px;min-height:36px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--cob);color:#fff}
+button:focus-visible,input:focus-visible{outline:2px solid var(--cob);outline-offset:2px}
+.note{color:var(--mut);font-size:12.5px;margin:6px 0 0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
+.kpi{border-top:3px solid var(--line);padding-top:6px}.kpi b{display:block;font:600 clamp(20px,2.4vw,28px)/1.1 'Space Grotesk',sans-serif;font-variant-numeric:tabular-nums}
+.kpi span{font-size:12.5px;color:var(--mut)}.kpi.bad{border-color:var(--bad)}.kpi.bad b{color:var(--bad)}.kpi.ok{border-color:var(--ok)}
+.maps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(max-width:520px){.maps{grid-template-columns:minmax(0,1fr)}}
+.map{background:var(--zone);border-radius:6px;padding:8px}.map h3{font:500 13px Inter,sans-serif;margin:0 0 4px;display:flex;justify-content:space-between;gap:8px}
+.map canvas{width:100%;height:210px;display:block}
+.legend{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--mut);margin:8px 0 0;flex-wrap:wrap}
+.bar{height:10px;width:200px;max-width:50vw;border-radius:2px;background:linear-gradient(90deg,#2b4bd6,#7aa2ff,#f2f2f2,#ff9a6b,#c8102e)}
+table{border-collapse:collapse;width:100%;font-size:13.5px}td,th{padding:5px 8px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}td:first-child,th:first-child{text-align:left;white-space:normal}
+.fig{position:relative;min-height:280px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}@media(max-width:820px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.scroll{overflow-x:auto}
+</style></head><body>
+<header><h1>INCV6 heater player: change a heater or the room, see the chamber instantly</h1>
+<p><a href="../" style="color:#fff">← 3D view</a> · Linear responses of the 3D model (run v19, 18 °C room, all fixes to 26 Nov) for each heater. No new simulation: T = T(v19) + (room − 18) + Σ ΔP·response. Valid near v19; the airflow is frozen.</p></header>
+<div class="band main">
+ <div class="panel" id="ctl">
+  <h2>Room and control</h2>
+  <div class="row"><label for="room">Room</label><input id="room" type="range" min="10" max="35" step="0.5" value="18"><output id="o_room"></output></div>
+  <div class="seg" role="group" aria-label="Air loop"><button id="m_auto" aria-pressed="true">Air loop holds 37 °C</button><button id="m_man" aria-pressed="false">Manual walls</button></div>
+  <div id="walls"></div>
+  <h2 style="margin-top:12px">Fixed heaters</h2>
+  <div id="fixed"></div>
+  <div class="seg"><button class="btn" id="reset">Back to v19</button><button class="btn" id="best">Best wall split (LP)</button></div>
+  <p class="note" id="status"></p>
+ </div>
+ <div>
+  <div class="kpis" id="kpis"></div>
+  <div class="maps" id="maps"></div>
+  <div class="legend"><span>30 °C</span><span class="bar"></span><span>44 °C</span><span>· ringed = below the 35.68 °C dew limit</span></div>
+ </div>
+</div>
+<div class="band grid2">
+ <div><h2>Surfaces</h2><div class="scroll"><table id="tbl"></table></div></div>
+ <div><h2 id="t_title">Room step: chamber air over time</h2><div class="fig"><svg id="chart" role="img" aria-label="Chamber air temperature over time after the room changes"></svg></div>
+ <div class="row" style="grid-template-columns:9em minmax(0,1fr) 4.6em"><label for="tau">Time constant</label><input id="tau" type="range" min="1" max="8" step="0.1" value="3.8"><output id="o_tau"></output></div>
+ <p class="note">From 18 °C room at steady 37 °C, the room steps to the slider value at t = 0, then back to 18 °C at 24 h. One-node estimate: whole-machine heat capacity 164 kJ/K ÷ heat loss 11.9 W/K ≈ 3.8 h (inside the tub alone 66 kJ/K, faster start). The air loop cuts the wall heaters to 0 above 37 °C; nothing cools.</p></div>
+</div>
+<script>
+{
+const $=id=>document.getElementById(id);
+let D,mode='auto';const P={};
+const WALL=['Z1','Z2','Z3','Z4','Z5'],FIX=['Z7','Z8','ZE'];
+const NAMES={Z1:'Z1 top',Z2:'Z2 left',Z3:'Z3 right',Z4:'Z4 bottom',Z5:'Z5 back',Z7:'Z7 front flange',Z8:'Z8 door',ZE:'ZE electronics'};
+const MAPS=[['back','Back wall','x','z'],['top','Top wall','x','y'],['right','Right wall','y','z'],['left','Left wall','y','z']];
+const LP={Z1:3.47,Z2:0,Z3:6.92,Z4:0,Z5:8.33,Z7:58.74,Z8:30,ZE:30};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function slider(k,max,box){const id='s_'+k;box.insertAdjacentHTML('beforeend',`<div class="row"><label for="${id}">${esc(NAMES[k])}</label><input id="${id}" type="range" min="0" max="${max}" step="0.1"><output id="o_${k}"></output></div>`);
+ $(id).addEventListener('input',e=>{P[k]=+e.target.value;if(WALL.includes(k)&&mode==='auto'){setMode('man')}update()})}
+function setMode(m){mode=m;$('m_auto').setAttribute('aria-pressed',m==='auto');$('m_man').setAttribute('aria-pressed',m==='man');update()}
+function sensor(name,pw,room){const s=D.sensors[name];let t=s.T0+(room-D.room_base_C);for(const k of D.keys)t+=(pw[k]-D.base_powers[k])*s.R[k];return t}
+function solve(){const room=+$('room').value,pw={...P};let duty=null;
+ if(mode==='auto'){const full=D.full_powers;const f=u=>{for(const k of WALL)pw[k]=full[k]*u;return sensor('sensor_1',pw,room)-37};
+  let lo=0,hi=1;if(f(0)>=0)duty=0;else if(f(1)<=0)duty=1;else{for(let i=0;i<40;i++){const m=(lo+hi)/2;f(m)>0?hi=m:lo=m}duty=(lo+hi)/2}f(duty);for(const k of WALL)P[k]=pw[k]}
+ return{room,pw,duty}}
+function field(pw,room){const n=D.T0.length,T=new Float32Array(n),dr=room-D.room_base_C;const dk=D.keys.map(k=>[D.R[k],pw[k]-D.base_powers[k]]);
+ for(let i=0;i<n;i++){let t=D.T0[i]+dr;for(const[r,d] of dk)t+=r[i]*d;T[i]=t}return T}
+function col(t){const s=Math.max(0,Math.min(1,(t-30)/14));const st=[[43,75,214],[122,162,255],[242,242,242],[255,154,107],[200,16,46]];const x=s*4,i=Math.min(3,Math.floor(x)),f=x-i,a=st[i],b=st[i+1];return`rgb(${a.map((v,j)=>Math.round(v+(b[j]-v)*f)).join(',')})`}
+function drawMap(c,tag,ax,ay,T){const r=c.getBoundingClientRect(),dpr=devicePixelRatio||1;c.width=r.width*dpr;c.height=r.height*dpr;const g=c.getContext('2d');g.scale(dpr,dpr);
+ const ia='xyz'.indexOf(ax),ib='xyz'.indexOf(ay),idx=[];for(let i=0;i<D.tag.length;i++)if(D.tag[i]===tag)idx.push(i);if(!idx.length)return;
+ let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;for(const i of idx){const p=D.xyz_mm[i];x0=Math.min(x0,p[ia]);x1=Math.max(x1,p[ia]);y0=Math.min(y0,p[ib]);y1=Math.max(y1,p[ib])}
+ const sc=Math.min((r.width-8)/(x1-x0||1),(r.height-8)/(y1-y0||1)),ox=(r.width-(x1-x0)*sc)/2,oy=(r.height-(y1-y0)*sc)/2,ps=Math.max(2,sc*8);
+ for(const i of idx){const p=D.xyz_mm[i];const X=ox+(p[ia]-x0)*sc,Y=r.height-oy-(p[ib]-y0)*sc;g.fillStyle=col(T[i]);g.fillRect(X-ps/2,Y-ps/2,ps,ps)}
+ g.strokeStyle='#000';g.lineWidth=.8;for(const i of idx){if(T[i]<D.dew_limit_C){const p=D.xyz_mm[i];g.beginPath();g.arc(ox+(p[ia]-x0)*sc,r.height-oy-(p[ib]-y0)*sc,ps*.45,0,7);g.stroke()}}}
+function stats(T,tag){let mn=1e9,mx=-1e9,s=0,n=0,b=0;for(let i=0;i<D.tag.length;i++)if(D.tag[i]===tag){const t=T[i];mn=Math.min(mn,t);mx=Math.max(mx,t);s+=t;n++;if(t<D.dew_limit_C)b++}return{mn,mx,av:s/n,b,n}}
+function chart(pw,room,duty){const s=$('chart'),W=s.clientWidth,H=s.clientHeight,tau=+$('tau').value;$('o_tau').textContent=tau.toFixed(1)+' h';
+ // steady air at the new room with the air loop held at 0 above 37, at the v19 wall powers below 37
+ const off={...pw};for(const k of WALL)off[k]=0;const base18={};for(const k of D.keys)base18[k]=D.base_powers[k];
+ const ssOff=sensor('sensor_1',off,room),ssOff18=sensor('sensor_1',off,18);const ss=Math.max(37,ssOff);
+ const pts=[];for(let h=0;h<=48;h+=0.25){let t;if(h<=24)t=ss+(37-ss)*Math.exp(-h/tau);else{const t24=ss+(37-ss)*Math.exp(-24/tau);t=Math.max(37,ssOff18+(t24-ssOff18)*Math.exp(-(h-24)/tau))}pts.push([h,t])}
+ const y0=Math.min(30,...pts.map(p=>p[1]))-1,y1=Math.max(...pts.map(p=>p[1]))+1,L=44,B=28,X=h=>L+(W-L-10)*h/48,Y=t=>H-B-(H-B-10)*(t-y0)/(y1-y0);
+ let g='';for(let h=0;h<=48;h+=W<520?12:6)g+=`<line x1="${X(h)}" x2="${X(h)}" y1="10" y2="${H-B}" stroke="var(--line)"/><text x="${X(h)}" y="${H-8}" font-size="12" fill="var(--mut)" text-anchor="middle">${h} h</text>`;
+ for(let t=Math.ceil(y0);t<=y1;t+=2)g+=`<text x="${L-6}" y="${Y(t)+4}" font-size="12" fill="var(--mut)" text-anchor="end">${t}</text>`;
+ g+=`<line x1="${L}" x2="${W-10}" y1="${Y(37)}" y2="${Y(37)}" stroke="var(--ok)" stroke-dasharray="4 3"/><text x="${W-12}" y="${Y(37)-5}" font-size="12" fill="var(--ok)" text-anchor="end">37 °C setpoint</text>`;
+ g+=`<polyline fill="none" stroke="var(--cob)" stroke-width="2.4" points="${pts.map(p=>X(p[0])+','+Y(p[1])).join(' ')}"/>`;
+ const peak=ss;g+=`<text x="${X(23)}" y="${Y(pts[96][1])-8}" font-size="13" fill="var(--ink)" text-anchor="end">air → ${peak.toFixed(1)} °C</text>`;s.innerHTML=g;
+ let t38=null,tback=null;if(ss>37.05){t38=ss>38?-tau*Math.log((ss-38)/(ss-37)):null;const t24=ss+(37-ss)*Math.exp(-24/tau);tback=ssOff18<37?tau*Math.log((t24-ssOff18)/(37-ssOff18)):Infinity}
+ $('t_title').textContent=ss>37.05?`Room ${room} °C: air climbs to ${ss.toFixed(1)} °C${t38!==null?`, passes 38 °C after ${t38.toFixed(1)} h`:''}; back to 37 °C ${isFinite(tback)?tback.toFixed(1)+' h':'never'} after the room returns to 18 °C`:`Room ${room} °C: the air loop holds 37 °C`}
+function update(){if(!D)return;const{room,pw,duty}=solve();$('o_room').textContent=room+' °C';
+ for(const k of [...WALL,...FIX]){$('s_'+k).value=P[k];$('o_'+k).textContent=P[k].toFixed(1)+' W'}
+ const T=field(pw,room),s1=sensor('sensor_1',pw,room),s3=sensor('sensor_3',pw,room),s4=sensor('sensor_4',pw,room);
+ const wall=['back','top','right','left','bottom','glass'];let mn=1e9,b=0,n=0;const S={};for(const t of [...wall,'pan','flange_left','flange_top','flange_bottom','flange_right']){S[t]=stats(T,t)}for(const t of wall){mn=Math.min(mn,S[t].mn);b+=S[t].b;n+=S[t].n}
+ const wsum=WALL.reduce((a,k)=>a+pw[k],0);
+ const K=[[s1.toFixed(1)+' °C','Air, sensor_1'+(mode==='auto'?` (loop ${duty===null?'':Math.round(duty*100)+' %'})`:''),Math.abs(s1-37)>0.3?'bad':'ok'],[mn.toFixed(1)+' °C','Coldest wall / glass',mn<D.dew_limit_C?'bad':'ok'],[Math.round(100*b/n)+' %','Wall points below dew',b?'bad':'ok'],[wsum.toFixed(1)+' W','Wall heaters Z1–Z5',''],[s3.toFixed(1)+' °C','Door sensor_3 (real 28 @18 °C)',''],[s4.toFixed(1)+' °C','Heat sink sensor_4','']];
+ $('kpis').innerHTML=K.map(k=>`<div class="kpi ${k[2]}"><b>${esc(k[0])}</b><span>${esc(k[1])}</span></div>`).join('');
+ $('maps').innerHTML=MAPS.map(m=>`<div class="map"><h3><span>${esc(m[1])}</span><span>min ${S[m[0]].mn.toFixed(1)} °C</span></h3><canvas id="c_${m[0]}" aria-label="${esc(m[1])} temperature map"></canvas></div>`).join('');
+ for(const m of MAPS)drawMap($('c_'+m[0]),m[0],m[2],m[3],T);
+ const rows=[['Back wall','back'],['Top wall','top'],['Right wall','right'],['Left wall','left'],['Bottom wall','bottom'],['Glass door','glass'],['Pan (condensate sink)','pan'],['Front flange left (real ≥50 @22 °C)','flange_left'],['Front flange top (38–39)','flange_top'],['Front flange bottom (≤37)','flange_bottom'],['Front flange right (~36)','flange_right']];
+ $('tbl').innerHTML='<tr><th>Surface</th><th>min</th><th>mean</th><th>max</th><th>below dew</th></tr>'+rows.map(r=>{const s=S[r[1]];return`<tr><td>${esc(r[0])}</td><td>${s.mn.toFixed(1)}</td><td>${s.av.toFixed(1)}</td><td>${s.mx.toFixed(1)}</td><td>${r[1].startsWith('flange')?'':Math.round(100*s.b/s.n)+' %'}</td></tr>`}).join('');
+ chart(pw,room,duty);$('status').textContent=mode==='auto'?'Wall heaters scale together at their MOSFET weights to hold the air at 37 °C.':'Manual: wall heaters as set; the air is not held.'}
+function reset(){for(const k of D.keys)P[k]=D.base_powers[k];$('room').value=18;setMode('auto')}
+fetch('data.json').then(r=>r.json()).then(j=>{D=j;for(const k of WALL)slider(k,D.full_powers[k],$('walls'));slider('Z7',80,$('fixed'));slider('Z8',30,$('fixed'));slider('ZE',60,$('fixed'));reset();
+ const ro=new ResizeObserver(()=>update());ro.observe($('chart'))}).catch(e=>{$('kpis').textContent='Data did not load: '+e});
+$('room').addEventListener('input',update);$('tau').addEventListener('input',update);$('m_auto').addEventListener('click',()=>setMode('auto'));$('m_man').addEventListener('click',()=>setMode('man'));
+$('reset').addEventListener('click',reset);$('best').addEventListener('click',()=>{Object.assign(P,LP);$('room').value=18;setMode('man')});
+}
+</script></body></html>

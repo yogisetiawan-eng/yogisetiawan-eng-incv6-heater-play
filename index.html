@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>INCV6 heat + airflow 3D — run v12 (18 °C room)</title>
+<title>INCV6 heat + airflow 3D — run v19 (18 °C room)</title>
 <style>
   :root { --bg:#0f1115; --panel:#171a21; --ink:#e7e9ee; --mute:#9aa3b2; --line:#2a2f3a; --acc:#e8a33d; }
   html,body { margin:0; height:100%; background:var(--bg); color:var(--ink); font:13px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif; }
@@ -75,21 +75,21 @@
 
     <h2>Control loops</h2>
     <table id="loops"></table>
-    <div class="note">Real machine at steady state: air loop 0 %. Model needs 28 % → still short of heat into the chamber (open item).</div>
+    <div class="note">Real machine (21–22 °C room log): air loop ≈ 0 %. Model: 22 % at 18 °C, reaching 0 % at a 21.9 °C room ✓. <a href="player/">Play with the heaters and the room →</a></div>
 
     <h2>Against the real machine</h2>
     <table id="calib">
       <tr><th></th><th>Real</th><th>Model</th></tr>
-      <tr><td>Back-right corner 0.8–1.4 m</td><td>35.5</td><td>34.9–35.9 ✓</td></tr>
-      <tr><td>Glass top-right corner</td><td>35.1</td><td>36.1</td></tr>
-      <tr><td>Glass bottom-right corner</td><td>35.1</td><td>35.7</td></tr>
-      <tr><td>Door sensor_3</td><td>28</td><td>26.3 ✗</td></tr>
-      <tr><td>Flange sensor_2</td><td>35.5</td><td>35.5 (99.6 %)</td></tr>
-      <tr><td>Front flange L / B / R / T</td><td>≥50 / ≤37 / 36 / 38–39</td><td>29 / 32 / 35 / 31 ✗</td></tr>
-      <tr><td>Reservoir pan</td><td>above 35.1</td><td>26.8–34.8 ✗</td></tr>
-      <tr><td>Air loop output</td><td>0 %</td><td>28 % ✗</td></tr>
+      <tr><td>Back-right corner 0.8–1.4 m</td><td>35.5</td><td>33.0–34.5 (≈1.5 K low)</td></tr>
+      <tr><td>Glass top-right corner</td><td>35.1</td><td>34.7</td></tr>
+      <tr><td>Glass bottom-right corner</td><td>35.1</td><td>34.7</td></tr>
+      <tr><td>Door sensor_3 (heater 100 %)</td><td>28</td><td>23.3 ✗ (door interior, open)</td></tr>
+      <tr><td>Flange sensor_2</td><td>35.5</td><td>35.5 (7 %) ✓</td></tr>
+      <tr><td>Front flange L / B / R / T, mean (max)</td><td>≥50 / ≤37 / 36 / 38–39 (22 °C room)</td><td>38.8 (49.2) / 35.7 (37.8) / 33.1 (34.8) / 37.1 (44.7): order ✓</td></tr>
+      <tr><td>Inner pan</td><td>~36</td><td>35.0</td></tr>
+      <tr><td>Air loop output</td><td>0 % (22 °C room)</td><td>0 % at 21.9 °C room ✓</td></tr>
     </table>
-    <div class="note">Energy balance closed (157.0 W); vaporizer body at 120 °C holds with ~5.6 W. No value tuned to the measurements.</div>
+    <div class="note">Energy balance 2.6 %; vaporizer 13.1 W (measured duty); electronics 30 W (estimate). No value tuned to the measurements.</div>
 
     <h2>Heat lost to the room, by face</h2>
     <table id="loss"></table>
@@ -217,7 +217,7 @@
     ['Dew point / margin',`${C.dew_C} °C / ${C.margin_K} K → walls ≥ ${(C.dew_C+C.margin_K).toFixed(2)} °C`],
     ['Door','closed (glass + main door)'],['Load','hotels full of microplates with medium'],
     ['Blower (HEPA → venturi)',`${C.blower_m3_h} m³/h, outlet ${C.blower_outlet_C} °C`],
-    ['Vaporizer',`${C.vaporizer_W} W constant (real: stops at setpoint)`],
+    ['Vaporizer',`${C.vaporizer_W} W (measured steam-heater duty)`],
     ['Outer skin',outerTxt],['Heaters total',`${C.heaters_total_W} W`],['Energy balance',`${(+C.energy_balance_pct).toFixed(2)} %`]];
   document.getElementById('cond').innerHTML=condRows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('');
   const loopName={air:'Air (main walls Z1–Z5)',flange:'Autoport flange (Z6)',door:'Inner door (Z8)',bottom:'Bottom cooling (Z9)'};

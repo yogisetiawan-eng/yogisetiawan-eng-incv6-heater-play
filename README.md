@@ -5,9 +5,11 @@ chamber wall temperatures vs the dew point at 37 °C / 90 %RH, airflow streamlin
 
 **Open it:** https://yogisetiawan-eng.github.io/yogisetiawan-eng-incv6-heater-play/
 
-Current page: steady state of run v11 (room 18 °C). Coming next: a "play" version with sliders for every heater
-zone, loop setpoints, room temperature and vaporizer power, recomputing the full 3D map and the control loops live
-in the browser from precomputed Elmer basis fields.
+Current page: steady state of run v19 (room 18 °C, 26 Nov).
+
+**Play:** https://yogisetiawan-eng.github.io/yogisetiawan-eng-incv6-heater-play/player/ — sliders for the room and every
+heater (walls Z1–Z5, front flange Z7, door Z8, electronics); sensors, wall maps vs the dew limit, flange, pan and a
+room-step time chart, computed instantly from the v19 per-heater responses of the 3D model (no new simulation).
 
 Files: `index.html` (three.js viewer), `surfaces.json` (wall temperatures), `flow.json` (streamlines),
-`zones.json` (heater zones, loops, operating condition). No build step; any static host works.
+`zones.json` (heater zones, loops, operating condition), `player/` (slider player + `data.json`). No build step; any static host works.
