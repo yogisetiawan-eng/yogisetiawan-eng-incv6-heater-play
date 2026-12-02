@@ -7,6 +7,12 @@ chamber wall temperatures vs the dew point at 37 °C / 90 %RH, airflow streamlin
 
 Current page: steady state of run v19 (room 18 °C, 26 Nov).
 
+**Before vs after tuning (current result):** https://yogisetiawan-eng.github.io/yogisetiawan-eng-incv6-heater-play/compare/ —
+original heater layout (v26, every MOSFET as built, PWM power rule) against the tuned layout (v25: wall face centres,
+12 corner/edge strips, front flange and door bands, autoport heaters), room 18 °C. Buttons: Before / After / Difference,
+Temperature / vs dew point / **Heater zone map** (every zone coloured and labelled with its W and W/m²), streamlines
+coloured by temperature or speed, cut planes, click any wall for its temperature. Files in `compare/`.
+
 **Play:** https://yogisetiawan-eng.github.io/yogisetiawan-eng-incv6-heater-play/player/ — sliders for the room and every
 heater (walls Z1–Z5, front flange Z7, door Z8, electronics); sensors, wall maps vs the dew limit, flange, pan and a
 room-step time chart, computed instantly from the v19 per-heater responses of the 3D model (no new simulation).
