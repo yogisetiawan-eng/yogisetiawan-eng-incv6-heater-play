@@ -36,13 +36,13 @@
 <body>
 <div id="wrap">
   <div id="side">
-    <h1>INCV6 chamber — before vs after heater tuning</h1>
+    <h1 id="h1">INCV6 chamber — before vs after heater tuning</h1>
     <div class="sub" id="subtitle"></div>
 
-    <h2>Heater layout</h2>
+    <h2 id="h_state">Heater layout</h2>
     <div class="seg" id="state">
-      <button data-s="before">Before (original)</button>
-      <button data-s="after" class="on">After (tuned)</button>
+      <button data-s="before" id="b_before">Before (original)</button>
+      <button data-s="after" class="on" id="b_after">After (tuned)</button>
       <button data-s="diff">Difference</button>
     </div>
     <div class="note" id="statenote"></div>
@@ -56,6 +56,7 @@
     <div class="note">Heater zone map: every heater zone of the selected layout in its own colour, labelled with its name and power.</div>
 
     <h2>Show</h2>
+    <label id="l_meas" style="display:none"><input type="checkbox" data-g="measured" checked> Measured points (real vs model)</label>
     <label><input type="checkbox" data-g="tub" checked> Tub walls</label>
     <label><input type="checkbox" data-g="glass" checked> Glass doors</label>
     <label><input type="checkbox" data-g="door_flange" checked> Flanges, gaskets, tub doors</label>
@@ -156,9 +157,15 @@
   const clipY=new THREE.Plane(new THREE.Vector3(0,1,0), 600), clipX=new THREE.Plane(new THREE.Vector3(1,0,0),150), clipZ=new THREE.Plane(new THREE.Vector3(0,0,-1),1420);
   const clips=[clipY,clipX,clipZ];
 
-  let surf, flow, zB, zA, zdat; let state='after';
+  let surf, flow, zB, zA, zdat; let state='after'; let CFG={};
   try {
     [surf, flow, zB, zA] = await Promise.all(['surfaces.json','flow.json','zones_before.json','zones_after.json'].map(f=>fetch(f).then(r=>{ if(!r.ok) throw new Error(f); return r.json(); })));
+    try { const rc=await fetch('config.json'); if(rc.ok) CFG=await rc.json(); } catch(e) {}
+    if(CFG.title){ document.title=CFG.title; document.getElementById('h1').textContent=CFG.title; }
+    if(CFG.state_heading) document.getElementById('h_state').textContent=CFG.state_heading;
+    if(CFG.before_label) document.getElementById('b_before').textContent=CFG.before_label;
+    if(CFG.after_label) document.getElementById('b_after').textContent=CFG.after_label;
+    if(CFG.measured) document.getElementById('l_meas').style.display='';
   } catch(e){ document.getElementById('load').textContent='Could not load the scene data.'; return; }
   document.getElementById('load').remove();
 
@@ -208,6 +215,7 @@
 
   // sensors
   const sensGroup=new THREE.Group(); scene.add(sensGroup);
+  const measGroup=new THREE.Group(); scene.add(measGroup);
   function buildSensors(){ sensGroup.clear(); const sensorC=(state==='before'?(surf.info0||surf.info):surf.info).sensors_C||{};
   function label(text){ const cv=document.createElement('canvas'); cv.width=256; cv.height=64; const x=cv.getContext('2d');
     x.fillStyle='rgba(15,17,21,.85)'; x.fillRect(0,0,256,64); x.fillStyle='#e8a33d'; x.font='bold 26px system-ui'; x.fillText(text,10,42);
@@ -217,6 +225,19 @@
     const s=new THREE.Mesh(new THREE.SphereGeometry(9,16,12), new THREE.MeshBasicMaterial({color:0xe8a33d, depthTest:false}));
     s.position.set(...p); s.renderOrder=10; sensGroup.add(s);
     const lb=label(`${n} ${sensorC[n]!==undefined?sensorC[n].toFixed(1)+' °C':''}`); lb.position.set(p[0],p[1],p[2]+40); lb.renderOrder=11; sensGroup.add(lb);
+  }
+  measGroup.clear();
+  for(const m of (CFG.measured||[])){
+    const mv = state==='before' ? m.model_before : m.model_after;
+    const s=new THREE.Mesh(new THREE.SphereGeometry(11,16,12), new THREE.MeshBasicMaterial({color:0x4fd1c5, depthTest:false}));
+    s.position.set(...m.pos); s.renderOrder=10; measGroup.add(s);
+    const cv=document.createElement('canvas'); cv.width=520; cv.height=96; const x=cv.getContext('2d');
+    x.fillStyle='rgba(15,17,21,.9)'; x.fillRect(0,0,520,96); x.fillStyle='#4fd1c5'; x.font='bold 26px system-ui'; x.fillText(m.name,12,36);
+    x.fillStyle='#ffffff'; x.font='24px system-ui'; x.fillText(`real ${m.real} · model ${mv!==undefined && mv!==null ? mv.toFixed(1) : '–'} °C`,12,76);
+    const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(cv), depthTest:false})); sp.scale.set(200,37,1);
+    sp.position.set(m.pos[0]+(m.dx||0), m.pos[1]+(m.dy||0), m.pos[2]+(m.dz===undefined?60:m.dz)); sp.renderOrder=11; measGroup.add(sp);
+    if(m.dx||m.dy||m.dz!==undefined){ const g=new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(...m.pos), sp.position.clone()]);
+      const ln=new THREE.Line(g,new THREE.LineBasicMaterial({color:0x4fd1c5, depthTest:false})); ln.renderOrder=10; measGroup.add(ln); }
   } }
 
   function buildTables(){
@@ -227,9 +248,9 @@
   const C=zdat.conditions;
   const outerTxt=Object.entries(C.outer).map(([k,v])=>`${k}: h ${v.h}${v.h==='auto'?'':' W/m²K'}, ε ${v.eps}`).join('; ');
   document.getElementById('subtitle').textContent=`Run ${C.run} · steady state with all control loops settled`;
-  document.getElementById('statenote').textContent = state==='diff' ? 'Colour = after − before (K): red warmer, blue colder. Streamlines and tables show the tuned layout.' :
-    (state==='before' ? 'Original layout (v26, PWM power rule): uniform flux per wall, front flange and door heaters always on, air sensor on the module.' :
-     'Tuned layout C2: edge strips + face centres, right-hand bands on the door panel (Z8R) and front flange (Z7R), all heaters on control, air/RH sensor at the chamber centre.');
+  document.getElementById('statenote').textContent = state==='diff' ? (CFG.diff_note||'Colour = after − before (K): red warmer, blue colder. Streamlines and tables show the tuned layout.') :
+    (state==='before' ? (CFG.before_note||'Original layout (v26, PWM power rule): uniform flux per wall, front flange and door heaters always on, air sensor on the module.') :
+     (CFG.after_note||'Tuned layout C2: edge strips + face centres, right-hand bands on the door panel (Z8R) and front flange (Z7R), all heaters on control, air/RH sensor at the chamber centre.'));
   document.getElementById('title').innerHTML=`Room <b>${C.ambient_C} °C</b> · chamber <b>${C.setpoint_C} °C / ${C.rh_pct} %RH / ${C.co2_pct} % CO₂</b> · dew point <b>${C.dew_C} °C</b> (+${C.margin_K} K) · door closed · hotels full · blower ${C.blower_m3_h} m³/h · heaters ${C.heaters_total_W} W`;
   const condRows=[['Room (ambient)',`${C.ambient_C} °C`],['Chamber setpoint',`${C.setpoint_C} °C, ${C.rh_pct} %RH, ${C.co2_pct} % CO₂`],
     ['Dew point / margin',`${C.dew_C} °C / ${C.margin_K} K → walls ≥ ${(C.dew_C+C.margin_K).toFixed(2)} °C`],
@@ -305,7 +326,7 @@
     buildZones(); paintSurfaces(); legend(); }
   document.querySelectorAll('#mode button').forEach(b=>b.onclick=()=>setMode(b.dataset.m));
   document.querySelectorAll('#lmode button').forEach(b=>b.onclick=()=>{ document.querySelectorAll('#lmode button').forEach(x=>x.classList.remove('on')); b.classList.add('on'); lmode=b.dataset.l; paintFlow(); });
-  document.querySelectorAll('input[data-g]').forEach(c=>{ c.onchange=()=>{ if(meshes[c.dataset.g]) meshes[c.dataset.g].visible=c.checked; }; });
+  document.querySelectorAll('input[data-g]').forEach(c=>{ c.onchange=()=>{ if(c.dataset.g==='measured') measGroup.visible=c.checked; else if(meshes[c.dataset.g]) meshes[c.dataset.g].visible=c.checked; }; });
   document.getElementById('showFlow').onchange=e=>flowObj.visible=e.target.checked;
   document.getElementById('showSens').onchange=e=>sensGroup.visible=e.target.checked;
   const cy=document.getElementById('cutY'), cx=document.getElementById('cutX'), cz=document.getElementById('cutZ');
@@ -339,7 +360,7 @@
     setMode:(m)=>setMode(m),
     setLmode:(l)=>{ document.querySelector(`#lmode button[data-l="${l}"]`).click(); },
     show:(what,on)=>{ if(what==='flow') flowObj.visible=on; else if(what==='zones') zoneGroup.visible=on; else if(what==='labels') zlabGroup.visible=on;
-      else if(what==='sensors') sensGroup.visible=on; else if(meshes[what]) meshes[what].visible=on; },
+      else if(what==='sensors') sensGroup.visible=on; else if(what==='measured') measGroup.visible=on; else if(meshes[what]) meshes[what].visible=on; },
     hideUI:()=>{ document.getElementById('side').style.display='none'; document.getElementById('title').style.display='none'; resize(); },
     project:(p)=>{ const v=new THREE.Vector3(...p).project(camera); const r=renderer.domElement.getBoundingClientRect();
       return [(v.x+1)/2*r.width, (1-v.y)/2*r.height, v.z]; },

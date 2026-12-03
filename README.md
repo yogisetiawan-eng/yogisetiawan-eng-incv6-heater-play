@@ -7,6 +7,11 @@ chamber wall temperatures vs the dew point at 37 °C / 90 %RH, airflow streamlin
 
 Current page: steady state of run v19 (room 18 °C, 26 Nov).
 
+**v28 — original heater layout on the accepted model (4 Dec):** https://yogisetiawan-eng.github.io/yogisetiawan-eng-incv6-heater-play/v28/ —
+your original layout (MOSFET weight² rule, Z10 20 %, chamber air mixing ×4) against the old model v20. Teal markers: your measured
+points with the real value and the model value (right/top wall middle, back-right corner, glass corners, bottom-back corner).
+Buttons: Old model (v20) / Accepted model (v28) / Difference; Temperature / vs dew point / Heater zone map. Files in `v28/`.
+
 **Before vs after tuning (current result):** https://yogisetiawan-eng.github.io/yogisetiawan-eng-incv6-heater-play/compare/ —
 original heater layout (v26, every MOSFET as built, PWM power rule) against the tuned layout (v25: wall face centres,
 12 corner/edge strips, front flange and door bands, autoport heaters), room 18 °C. Buttons: Before / After / Difference,

@@ -1,0 +1,85 @@
+{
+ "title": "INCV6 v28 \u2014 original heater layout on the accepted model",
+ "state_heading": "Model (both: original heater layout, 18 \u00b0C room)",
+ "before_label": "Old model (v20)",
+ "after_label": "Accepted model (v28)",
+ "before_note": "v20: original layout, weight\u00b2 rule, Z10 30 % (2.7 W), air mixing \u00d715 (old). Walls 1\u20132 K colder than the machine.",
+ "after_note": "v28 (accepted 4 Dec): original layout, weight\u00b2 rule (locked), Z10 20 % (1.2 W), chamber air mixing \u00d74. Walls, corners, glass, pan and bottom corner within ~0.4 K of the measurements. Known gaps: air loop 30 % (real 0 %), door sensor 4.7 K cold, heat-sink sensor 2.6 K warm.",
+ "diff_note": "Colour = v28 \u2212 v20 (K): effect of the model correction (more air mixing, Z10 20 %). Streamlines and tables show v28.",
+ "measured": [
+  {
+   "name": "Right wall middle",
+   "real": "36.5",
+   "pos": [
+    462,
+    -235,
+    1000
+   ],
+   "model_before": 35.7,
+   "model_after": 36.79,
+   "dx": 0,
+   "dy": 0,
+   "dz": 110
+  },
+  {
+   "name": "Top wall middle",
+   "real": "36.5",
+   "pos": [
+    162,
+    -235,
+    1403
+   ],
+   "model_before": 34.9,
+   "model_after": 36.14,
+   "dz": 110
+  },
+  {
+   "name": "Back-right corner",
+   "real": "35.5",
+   "pos": [
+    455,
+    110,
+    1100
+   ],
+   "model_before": 33.95,
+   "model_after": 35.27,
+   "dz": -140
+  },
+  {
+   "name": "Glass top-right corner",
+   "real": "35.1",
+   "pos": [
+    455,
+    -590,
+    1395
+   ],
+   "model_before": 34.69,
+   "model_after": 35.26,
+   "dz": 90
+  },
+  {
+   "name": "Glass bottom-right corner",
+   "real": "35.1",
+   "pos": [
+    455,
+    -590,
+    610
+   ],
+   "model_before": 34.68,
+   "model_after": 35.24,
+   "dz": -90
+  },
+  {
+   "name": "Bottom-back corner (Z10)",
+   "real": "36-37",
+   "pos": [
+    162,
+    110,
+    606
+   ],
+   "model_before": 37.4,
+   "model_after": 36.1,
+   "dz": -110
+  }
+ ]
+}
