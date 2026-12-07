@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>INCV6 heaters: original vs tuned, by room</title>
+<style>
+  body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; max-width: 760px; margin: 40px auto; padding: 0 20px; color: #1b1f24; line-height: 1.5; }
+  h1 { font-size: 1.5rem; margin-bottom: 0.2rem; }
+  p.sub { color: #57606a; margin-top: 0; }
+  a.room { display: block; border: 1px solid #d0d7de; border-radius: 8px; padding: 14px 18px; margin: 12px 0; text-decoration: none; color: inherit; }
+  a.room:hover { border-color: #0969da; }
+  a.room b { color: #0969da; font-size: 1.1rem; }
+  .note { color: #57606a; font-size: 0.9rem; margin-top: 24px; }
+</style>
+</head>
+<body>
+<h1>INCV6 chamber heating: original vs tuned heaters</h1>
+<p class="sub">Chamber 37 °C / 90 %RH. Every chamber surface must stay at or above 35.68 °C (dew point 35.08 °C + 0.6 K).</p>
+<a class="room" href="15C/"><b>Room 15 °C</b><br>Coldest room: the hardest case for the walls.</a>
+<a class="room" href="22C/"><b>Room 22 °C</b><br>Original heaters (22.8 °C run, checked against the prototype) vs the tuned layout.</a>
+<a class="room" href="30C/"><b>Room 30 °C</b><br>Warm room: the always-on original front heat overheats the air; the tuned layout holds 37 °C.</a>
+<p class="note">Each page: rotate the 3D chamber, click a wall for its temperature, switch Original / Tuned / Difference, show the heater zones and the airflow.
+Full write-up: <a href="../journal/">journal</a>.</p>
+</body>
+</html>

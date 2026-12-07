@@ -1,0 +1,10 @@
+{
+ "title": "INCV6 \u2014 room 15 \u00b0C: original heaters vs tuned layout",
+ "state_heading": "Heater layout (room 15 \u00b0C, full runs)",
+ "before_label": "Original heaters",
+ "after_label": "Tuned layout",
+ "before_note": "Original heaters (front flange 4 \u00d7 16 W always on, door loop, walls on the air loop), room 15 \u00b0C: air 36.98 \u00b0C, coldest checked surface 32.08 \u00b0C. Loops: air 44 %, flange 17 %, door 100 %, bottom 0 %.",
+ "after_note": "Tuned layout C (walls in groups, flange legs and Z11/Z12 on own loops, room-scheduled setpoints), room 15 \u00b0C: air 37.00 \u00b0C, coldest checked surface 35.28 \u00b0C. Loops: air 50 %, fl_Z7L 28 %, fl_Z7T 61 %, fl_Z7B 56 %, fl_Z7R 89 %, port_Z11 24 %, port_Z12 71 %, bottom 0 %.",
+ "diff_note": "Colour = tuned \u2212 original (K): red warmer, blue colder. Streamlines and tables show the tuned layout.",
+ "measured": []
+}

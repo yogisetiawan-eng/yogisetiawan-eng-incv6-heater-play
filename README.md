@@ -5,6 +5,15 @@ chamber wall temperatures vs the dew point at 37 °C / 90 %RH, airflow streamlin
 
 **Open it:** https://yogisetiawan-eng.github.io/yogisetiawan-eng-incv6-heater-play/
 
+**Original vs tuned heaters, by room (7 Dec, final layout C):** https://yogisetiawan-eng.github.io/yogisetiawan-eng-incv6-heater-play/rooms/ —
+one page per room (15, 22 and 30 °C): original heater layout against the tuned layout (wall zones + corner strips, four
+front-flange leg loops, room-scheduled channels), full Elmer runs on the fixed heat mesh. Buttons: Original / Tuned /
+Difference, temperature or margin to the dew point, heater zone maps, streamlines. Files in `rooms/<room>/`.
+
+**Journal:** https://yogisetiawan-eng.github.io/yogisetiawan-eng-incv6-heater-play/journal/ — method (why Elmer, CAD to
+simulation, how far the model is trusted), the original layout and its problem, the fix, the comparison in each room
+with the 3D views embedded, firmware settings and the heater build table.
+
 Current page: steady state of run v19 (room 18 °C, 26 Nov).
 
 **v28 — original heater layout on the accepted model (4 Dec):** https://yogisetiawan-eng.github.io/yogisetiawan-eng-incv6-heater-play/v28/ —
