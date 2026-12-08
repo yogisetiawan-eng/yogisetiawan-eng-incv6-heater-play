@@ -22,7 +22,7 @@ em{color:var(--mut);font-size:.93em}
 .viewer{margin:10px 0 26px}.viewer iframe{width:100%;height:600px;border:1px solid var(--line);border-radius:6px}
 .hint{font-size:.85em;color:var(--mut);margin:4px 0}a{color:var(--acc)}
 @media(max-width:900px){.wrap{display:block}aside{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line)}main{padding:18px}}
-</style></head><body><div class=wrap><aside><b>Contents</b><a class="l1" href="#summary">1. Summary</a><a class="l1" href="#requirement-and-acceptance">2. Requirement and acceptance</a><a class="l1" href="#method">3. Method</a><a class="l2" href="#why-elmer-fem">3.1 Why Elmer FEM</a><a class="l2" href="#from-cad-to-simulation">3.2 From CAD to simulation</a><a class="l2" href="#model-check-against-the-prototype">3.3 Model check against the prototype</a><a class="l1" href="#original-heater-layout-and-its-problem">4. Original heater layout and its problem</a><a class="l2" href="#where-the-heat-goes">4.1 Where the heat goes</a><a class="l2" href="#what-goes-wrong">4.2 What goes wrong</a><a class="l1" href="#tuned-layout">5. Tuned layout</a><a class="l2" href="#heater-zones-on-the-real-tub">5.1 Heater zones on the real tub</a><a class="l2" href="#control-structure">5.2 Control structure</a><a class="l2" href="#how-it-was-tuned">5.3 How it was tuned</a><a class="l1" href="#results">6. Results</a><a class="l2" href="#all-rooms">6.1 All rooms</a><a class="l2" href="#room-15-c">6.2 Room 15 °C</a><a class="l2" href="#room-22-c">6.3 Room 22 °C</a><a class="l2" href="#room-30-c">6.4 Room 30 °C</a><a class="l2" href="#front-flange-original-vs-tuned-22-c-room">6.5 Front flange: original vs tuned, 22 °C room</a><a class="l1" href="#implementation">7. Implementation</a><a class="l2" href="#firmware-settings">7.1 Firmware settings</a><a class="l2" href="#heater-build-table">7.2 Heater build table</a><a class="l2" href="#wire-to-install-on-the-tub">7.3 Wire to install on the tub</a><a class="l2" href="#power-of-every-zone-in-each-room">7.4 Power of every zone in each room</a><a class="l1" href="#open-items">8. Open items</a></aside><main><p><em>Research journal · rev 14 · 8 Dec 2026</em></p>
+</style></head><body><div class=wrap><aside><b>Contents</b><a class="l1" href="#summary">1. Summary</a><a class="l1" href="#requirement-and-acceptance">2. Requirement and acceptance</a><a class="l1" href="#method">3. Method</a><a class="l2" href="#why-elmer-fem">3.1 Why Elmer FEM</a><a class="l2" href="#from-cad-to-simulation">3.2 From CAD to simulation</a><a class="l2" href="#model-check-against-the-prototype">3.3 Model check against the prototype</a><a class="l1" href="#original-heater-layout-and-its-problem">4. Original heater layout and its problem</a><a class="l2" href="#where-the-heat-goes">4.1 Where the heat goes</a><a class="l2" href="#what-goes-wrong">4.2 What goes wrong</a><a class="l1" href="#tuned-layout">5. Tuned layout</a><a class="l2" href="#heater-zones-on-the-real-tub">5.1 Heater zones on the real tub</a><a class="l2" href="#control-structure">5.2 Control structure</a><a class="l2" href="#how-it-was-tuned">5.3 How it was tuned</a><a class="l1" href="#results">6. Results</a><a class="l2" href="#all-rooms">6.1 All rooms</a><a class="l2" href="#room-15-c">6.2 Room 15 °C</a><a class="l2" href="#room-22-c">6.3 Room 22 °C</a><a class="l2" href="#room-30-c">6.4 Room 30 °C</a><a class="l2" href="#front-flange-original-vs-tuned-22-c-room">6.5 Front flange: original vs tuned, 22 °C room</a><a class="l1" href="#implementation">7. Implementation</a><a class="l2" href="#firmware-settings">7.1 Firmware settings</a><a class="l2" href="#heater-build-table">7.2 Heater build table</a><a class="l2" href="#wire-to-install-on-the-tub">7.3 Wire to install on the tub</a><a class="l2" href="#power-of-every-zone-in-each-room">7.4 Power of every zone in each room</a><a class="l1" href="#open-items">8. Open items</a></aside><main><p><em>Research journal · rev 15 · 8 Dec 2026</em></p>
 <table>
 <colgroup>
 <col style="width: 29%" />
@@ -848,12 +848,73 @@ em{color:var(--mut);font-size:.93em}
 </tbody>
 </table>
 <p><em>Table 7 — Loop setpoints (°C) and duties of the room-scheduled channels at MOSFET 75 %. Between rooms interpolate linearly; outside 15–30 °C hold the end value.</em></p>
+<table>
+<colgroup>
+<col style="width: 19%" />
+<col style="width: 11%" />
+<col style="width: 15%" />
+<col style="width: 15%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Flange leg loop</strong></th>
+<th><strong>MOSFET cap</strong></th>
+<th><strong>Max power at cap</strong></th>
+<th><strong>Headroom at 15 °C</strong></th>
+<th><strong>Duty 15 °C</strong></th>
+<th><strong>Duty 22 °C</strong></th>
+<th><strong>Duty 30 °C</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Top (Z7T)</td>
+<td>84 %</td>
+<td>41.1 W</td>
+<td>1.50×</td>
+<td>67 %</td>
+<td>41 %</td>
+<td>16 %</td>
+</tr>
+<tr class="even">
+<td>Right (Z7R)</td>
+<td>100 %</td>
+<td>44.7 W</td>
+<td>1.42×</td>
+<td>70 %</td>
+<td>43 %</td>
+<td>17 %</td>
+</tr>
+<tr class="odd">
+<td>Bottom (Z7B)</td>
+<td>100 %</td>
+<td>58.2 W</td>
+<td>1.36×</td>
+<td>74 %</td>
+<td>44 %</td>
+<td>16 %</td>
+</tr>
+<tr class="even">
+<td>Left (Z7L)</td>
+<td>52 %</td>
+<td>12.1 W</td>
+<td>2.04×</td>
+<td>49 %</td>
+<td>21 %</td>
+<td>0 %</td>
+</tr>
+</tbody>
+</table>
+<p><em>Table 7b — Flange leg loops. The MOSFET cap limits each leg to about 1.5× its 15 °C need (left 2×; bottom and right are at their wire maximum, 1.36× and 1.42×), so the four loops run at similar duty and respond alike. Duty = loop output at the cap, with the measured leg losses.</em></p>
 <h2 id="heater-build-table">7.2 Heater build table</h2>
 <ul>
 <li><p><strong>Wires.</strong> Only three wires are used: 5, 8 and 15 Ω/m. Power at 48 V = MOSFET² × duty × 48² / R.</p></li>
-<li><p><strong>400 W electrical limit.</strong> With every heater on at MOSFET 100 % and duty 100 % the machine draws 400 W: flange legs 206 W, autoport elements 30 W, wall and door channels 149 W, left wall centre 15 W (reserve, normally off).</p></li>
+<li><p><strong>400 W electrical limit.</strong> With every heater on at MOSFET 100 % and duty 100 % (no caps) the machine draws 400 W: flange legs 206 W, autoport elements 30 W, wall and door channels 149 W, left wall centre 15 W (reserve, normally off).</p></li>
 <li><p><strong>Installed vs used.</strong> Once the chamber is at 37 °C a heater only replaces the heat that leaks through the insulation, so it draws a fraction of its installed wattage (Tables 8 and 11). The wall and door channels need 48 W in a 15 °C room: 3.1× that at MOSFET 100 %, 1.7× at the starting MOSFET 75 %.</p></li>
-<li><p><strong>Flange legs.</strong> 4 passes of 15 Ω/m on each leg return; this fixes their resistance, so their wattage at full output is set by the leg length. Each leg is a closed loop at MOSFET 100 %.</p></li>
+<li><p><strong>Flange legs.</strong> Each leg keeps its own wire (4 passes of 15 Ω/m on its return) and its own loop. The wire's full-output wattage is set by the leg length, so each loop's MOSFET cap trims it to about 1.5× the leg's 15 °C need (Table 7b): 156 W for the whole flange instead of 206 W. With the caps, all heaters on draw 350 W; even with the caps lost the total stays at 400 W.</p></li>
 </ul>
 <table>
 <colgroup>
@@ -867,7 +928,7 @@ em{color:var(--mut);font-size:.93em}
 <tr class="header">
 <th><strong>Channel</strong></th>
 <th><strong>Installed at MOSFET 100 % (W)</strong></th>
-<th><strong>Start MOSFET</strong></th>
+<th><strong>Start MOSFET (legs: cap)</strong></th>
 <th><strong>Drawn at 15 °C (W)</strong></th>
 <th><strong>Duty 15 / 22 / 30 °C</strong></th>
 </tr>
@@ -904,16 +965,16 @@ em{color:var(--mut);font-size:.93em}
 <tr class="odd">
 <td>CH5 flange left leg</td>
 <td>45</td>
-<td>100 %</td>
+<td>52 %</td>
 <td>5.9</td>
-<td>13 % / 6 % / 0 %</td>
+<td>49 % / 21 % / 0 %</td>
 </tr>
 <tr class="even">
 <td>CH6 flange top leg</td>
 <td>58</td>
-<td>100 %</td>
+<td>84 %</td>
 <td>27.4</td>
-<td>47 % / 29 % / 11 %</td>
+<td>67 % / 41 % / 16 %</td>
 </tr>
 <tr class="odd">
 <td>CH7 flange bottom leg</td>
@@ -946,7 +1007,7 @@ em{color:var(--mut);font-size:.93em}
 <tr class="odd">
 <td>CH11 left wall centre</td>
 <td>15</td>
-<td>75 %</td>
+<td>off (reserve)</td>
 <td>0.0</td>
 <td>0 % / 0 % / 0 %</td>
 </tr>
@@ -1251,7 +1312,7 @@ em{color:var(--mut);font-size:.93em}
 <td>17.5</td>
 </tr>
 <tr class="odd">
-<td colspan="12"><strong>CH5 flange left leg — 183.7 Ω · 0.26 A · 13 W at MOSFET 100 % (loop)</strong></td>
+<td colspan="12"><strong>CH5 flange left leg — 51.6 Ω · 0.93 A · 45 W at MOSFET 100 % (loop) · MOSFET cap 52 % → 12.1 W max</strong></td>
 </tr>
 <tr class="even">
 <td>Z7L</td>
@@ -1268,7 +1329,7 @@ em{color:var(--mut);font-size:.93em}
 <td>13.0</td>
 </tr>
 <tr class="odd">
-<td colspan="12"><strong>CH6 flange top leg — 39.7 Ω · 1.21 A · 58 W at MOSFET 100 % (loop)</strong></td>
+<td colspan="12"><strong>CH6 flange top leg — 39.6 Ω · 1.21 A · 58 W at MOSFET 100 % (loop) · MOSFET cap 84 % → 41.1 W max</strong></td>
 </tr>
 <tr class="even">
 <td>Z7T</td>
@@ -1285,7 +1346,7 @@ em{color:var(--mut);font-size:.93em}
 <td>22.0</td>
 </tr>
 <tr class="odd">
-<td colspan="12"><strong>CH7 flange bottom leg — 25.4 Ω · 1.89 A · 91 W at MOSFET 100 % (loop)</strong></td>
+<td colspan="12"><strong>CH7 flange bottom leg — 39.6 Ω · 1.21 A · 58 W at MOSFET 100 % (loop) · MOSFET cap 100 % → 58.2 W max</strong></td>
 </tr>
 <tr class="even">
 <td>Z7B</td>
@@ -1302,7 +1363,7 @@ em{color:var(--mut);font-size:.93em}
 <td>22.0</td>
 </tr>
 <tr class="odd">
-<td colspan="12"><strong>CH8 flange right leg — 34.6 Ω · 1.39 A · 67 W at MOSFET 100 % (loop)</strong></td>
+<td colspan="12"><strong>CH8 flange right leg — 51.6 Ω · 0.93 A · 45 W at MOSFET 100 % (loop) · MOSFET cap 100 % → 44.7 W max</strong></td>
 </tr>
 <tr class="even">
 <td>Z7R</td>
