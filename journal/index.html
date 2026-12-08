@@ -22,7 +22,7 @@ em{color:var(--mut);font-size:.93em}
 .viewer{margin:10px 0 26px}.viewer iframe{width:100%;height:600px;border:1px solid var(--line);border-radius:6px}
 .hint{font-size:.85em;color:var(--mut);margin:4px 0}a{color:var(--acc)}
 @media(max-width:900px){.wrap{display:block}aside{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line)}main{padding:18px}}
-</style></head><body><div class=wrap><aside><b>Contents</b><a class="l1" href="#summary">1. Summary</a><a class="l1" href="#requirement-and-acceptance">2. Requirement and acceptance</a><a class="l1" href="#method">3. Method</a><a class="l2" href="#why-elmer-fem">3.1 Why Elmer FEM</a><a class="l2" href="#from-cad-to-simulation">3.2 From CAD to simulation</a><a class="l2" href="#model-check-against-the-prototype">3.3 Model check against the prototype</a><a class="l1" href="#original-heater-layout-and-its-problem">4. Original heater layout and its problem</a><a class="l2" href="#where-the-heat-goes">4.1 Where the heat goes</a><a class="l2" href="#what-goes-wrong">4.2 What goes wrong</a><a class="l1" href="#tuned-layout">5. Tuned layout</a><a class="l2" href="#heater-zones-on-the-real-tub">5.1 Heater zones on the real tub</a><a class="l2" href="#control-structure">5.2 Control structure</a><a class="l2" href="#how-it-was-tuned">5.3 How it was tuned</a><a class="l1" href="#results">6. Results</a><a class="l2" href="#all-rooms">6.1 All rooms</a><a class="l2" href="#room-15-c">6.2 Room 15 °C</a><a class="l2" href="#room-22-c">6.3 Room 22 °C</a><a class="l2" href="#room-30-c">6.4 Room 30 °C</a><a class="l1" href="#implementation">7. Implementation</a><a class="l2" href="#firmware-settings">7.1 Firmware settings</a><a class="l2" href="#heater-build-table">7.2 Heater build table</a><a class="l1" href="#open-items">8. Open items</a></aside><main><p><em>Research journal · rev 8 · 8 December 2026</em></p>
+</style></head><body><div class=wrap><aside><b>Contents</b><a class="l1" href="#summary">1. Summary</a><a class="l1" href="#requirement-and-acceptance">2. Requirement and acceptance</a><a class="l1" href="#method">3. Method</a><a class="l2" href="#why-elmer-fem">3.1 Why Elmer FEM</a><a class="l2" href="#from-cad-to-simulation">3.2 From CAD to simulation</a><a class="l2" href="#model-check-against-the-prototype">3.3 Model check against the prototype</a><a class="l1" href="#original-heater-layout-and-its-problem">4. Original heater layout and its problem</a><a class="l2" href="#where-the-heat-goes">4.1 Where the heat goes</a><a class="l2" href="#what-goes-wrong">4.2 What goes wrong</a><a class="l1" href="#tuned-layout">5. Tuned layout</a><a class="l2" href="#heater-zones-on-the-real-tub">5.1 Heater zones on the real tub</a><a class="l2" href="#control-structure">5.2 Control structure</a><a class="l2" href="#how-it-was-tuned">5.3 How it was tuned</a><a class="l1" href="#results">6. Results</a><a class="l2" href="#all-rooms">6.1 All rooms</a><a class="l2" href="#room-15-c">6.2 Room 15 °C</a><a class="l2" href="#room-22-c">6.3 Room 22 °C</a><a class="l2" href="#room-30-c">6.4 Room 30 °C</a><a class="l1" href="#implementation">7. Implementation</a><a class="l2" href="#firmware-settings">7.1 Firmware settings</a><a class="l2" href="#heater-build-table">7.2 Heater build table</a><a class="l1" href="#open-items">8. Open items</a></aside><main><p><em>Research journal · rev 9 · 8 Dec 2026</em></p>
 <table>
 <colgroup>
 <col style="width: 29%" />
@@ -707,9 +707,9 @@ em{color:var(--mut);font-size:.93em}
 <td>43.9</td>
 <td>34.8</td>
 <td>34.6</td>
-<td>77 %</td>
-<td>77 %</td>
-<td>77 %</td>
+<td>34 %</td>
+<td>31 %</td>
+<td>61 %</td>
 </tr>
 <tr class="even">
 <td>22 °C</td>
@@ -717,9 +717,9 @@ em{color:var(--mut);font-size:.93em}
 <td>39.9</td>
 <td>35.6</td>
 <td>35.6</td>
-<td>50 %</td>
-<td>44 %</td>
-<td>58 %</td>
+<td>22 %</td>
+<td>18 %</td>
+<td>46 %</td>
 </tr>
 <tr class="odd">
 <td>30 °C</td>
@@ -727,28 +727,124 @@ em{color:var(--mut);font-size:.93em}
 <td>37.1</td>
 <td>35.9</td>
 <td>36.4</td>
-<td>22 %</td>
-<td>7 %</td>
-<td>20 %</td>
+<td>9 %</td>
+<td>3 %</td>
+<td>16 %</td>
 </tr>
 </tbody>
 </table>
 <p><em>Table 7 — Loop setpoints (°C) and duties of the room-scheduled channels at MOSFET 75 %. Between rooms interpolate linearly; outside 15–30 °C hold the end value.</em></p>
 <h2 id="heater-build-table">7.2 Heater build table</h2>
-<p>Only three wires are used: 5, 8 and 15 Ω/m. Power at 48 V = MOSFET² × duty × 48² / R. Every MOSFET starts at 75 % unless the table gives another value (flange legs: the wire length is fixed by the leg, so the MOSFET sets the power).</p>
+<ul>
+<li><p><strong>Wires.</strong> Only three wires are used: 5, 8 and 15 Ω/m. Power at 48 V = MOSFET² × duty × 48² / R.</p></li>
+<li><p><strong>Installed vs used.</strong> Once the chamber is at 37 °C a heater only replaces the heat that leaks through the insulation, so the power it draws is a fraction of its installed wattage (Table 8a). The wall wires are sized about three times above their 15 °C need at MOSFET 75 %, and over five times at 100 %, so the walls can warm the chamber up and recover after a door opening.</p></li>
+<li><p><strong>400 W ceiling.</strong> Wall and door channels at MOSFET 100 %, flange legs at their MOSFET caps and the two 15 W autoport elements together draw at most 400 W. At the starting MOSFET values (walls and door 75 %) the peak is 302 W.</p></li>
+<li><p><strong>Flange legs.</strong> 4 passes of 15 Ω/m on each leg return; each leg is a closed loop whose MOSFET cap (Table 8) is 1.35 × its 15 °C need.</p></li>
+</ul>
+<table>
+<colgroup>
+<col style="width: 28%" />
+<col style="width: 18%" />
+<col style="width: 15%" />
+<col style="width: 15%" />
+<col style="width: 21%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Channel</strong></th>
+<th><strong>Installed at MOSFET 100 % (W)</strong></th>
+<th><strong>Cap / start MOSFET</strong></th>
+<th><strong>Drawn at 15 °C (W)</strong></th>
+<th><strong>Duty 15 / 22 / 30 °C</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>CH1 back group</td>
+<td>80</td>
+<td>75 %</td>
+<td>15.1</td>
+<td>34 % / 22 % / 9 %</td>
+</tr>
+<tr class="even">
+<td>CH2 top + sides</td>
+<td>60</td>
+<td>75 %</td>
+<td>10.1</td>
+<td>30 % / 19 % / 2 %</td>
+</tr>
+<tr class="odd">
+<td>CH3 floor group</td>
+<td>34</td>
+<td>75 %</td>
+<td>5.9</td>
+<td>31 % / 18 % / 3 %</td>
+</tr>
+<tr class="even">
+<td>CH4 door panel</td>
+<td>50</td>
+<td>75 %</td>
+<td>17.2</td>
+<td>61 % / 46 % / 16 %</td>
+</tr>
+<tr class="odd">
+<td>CH5 flange left leg</td>
+<td>45</td>
+<td>42 %</td>
+<td>5.9</td>
+<td>75 % / 33 % / 0 %</td>
+</tr>
+<tr class="even">
+<td>CH6 flange top leg</td>
+<td>58</td>
+<td>80 %</td>
+<td>27.4</td>
+<td>74 % / 45 % / 17 %</td>
+</tr>
+<tr class="odd">
+<td>CH7 flange bottom leg</td>
+<td>58</td>
+<td>100 %</td>
+<td>42.8</td>
+<td>74 % / 44 % / 16 %</td>
+</tr>
+<tr class="even">
+<td>CH8 flange right leg</td>
+<td>45</td>
+<td>98 %</td>
+<td>31.5</td>
+<td>73 % / 44 % / 17 %</td>
+</tr>
+<tr class="odd">
+<td>CH9 autoport door top</td>
+<td>15</td>
+<td>100 %</td>
+<td>3.6</td>
+<td>24 % / 14 % / 0 %</td>
+</tr>
+<tr class="even">
+<td>CH10 autoport door bottom</td>
+<td>15</td>
+<td>100 %</td>
+<td>10.6</td>
+<td>71 % / 44 % / 7 %</td>
+</tr>
+</tbody>
+</table>
+<p><em>Table 8a — Installed wattage per channel and what it draws in each room.</em></p>
 <table style="width:100%;">
 <colgroup>
-<col style="width: 5%" />
-<col style="width: 5%" />
-<col style="width: 26%" />
+<col style="width: 6%" />
+<col style="width: 6%" />
+<col style="width: 22%" />
 <col style="width: 7%" />
 <col style="width: 7%" />
+<col style="width: 9%" />
 <col style="width: 7%" />
 <col style="width: 7%" />
+<col style="width: 6%" />
 <col style="width: 7%" />
-<col style="width: 7%" />
-<col style="width: 8%" />
-<col style="width: 8%" />
+<col style="width: 10%" />
 </colgroup>
 <thead>
 <tr class="header">
@@ -771,12 +867,12 @@ em{color:var(--mut);font-size:.93em}
 <td>Z5</td>
 <td>Back wall centre</td>
 <td>5.6</td>
-<td>5</td>
-<td>1</td>
-<td>5.42</td>
-<td>5.42</td>
-<td>54</td>
-<td>27.1</td>
+<td>8</td>
+<td>2</td>
+<td>2.70</td>
+<td>5.40</td>
+<td>55</td>
+<td>10.8</td>
 <td>75 %</td>
 </tr>
 <tr class="even">
@@ -784,12 +880,12 @@ em{color:var(--mut);font-size:.93em}
 <td>EBT</td>
 <td>Edge back-top</td>
 <td>2.2</td>
-<td>5</td>
-<td>1</td>
-<td>2.15</td>
-<td>2.15</td>
+<td>8</td>
+<td>2</td>
+<td>1.07</td>
+<td>2.14</td>
 <td>39</td>
-<td>10.8</td>
+<td>4.3</td>
 <td>75 %</td>
 </tr>
 <tr class="odd">
@@ -797,12 +893,12 @@ em{color:var(--mut);font-size:.93em}
 <td>EBR</td>
 <td>Edge back-right</td>
 <td>2.8</td>
-<td>5</td>
-<td>1</td>
-<td>2.72</td>
-<td>2.72</td>
+<td>8</td>
+<td>2</td>
+<td>1.35</td>
+<td>2.70</td>
 <td>34</td>
-<td>13.6</td>
+<td>5.4</td>
 <td>75 %</td>
 </tr>
 <tr class="even">
@@ -811,11 +907,11 @@ em{color:var(--mut);font-size:.93em}
 <td>Edge back-left</td>
 <td>1.5</td>
 <td>5</td>
-<td>1</td>
-<td>1.44</td>
-<td>1.44</td>
-<td>59</td>
-<td>7.2</td>
+<td>2</td>
+<td>1.15</td>
+<td>2.29</td>
+<td>37</td>
+<td>2.9</td>
 <td>75 %</td>
 </tr>
 <tr class="odd">
@@ -823,12 +919,12 @@ em{color:var(--mut);font-size:.93em}
 <td>Z10</td>
 <td>Bottom-back corner + back strip (EBB combined): corner radius</td>
 <td>2.9</td>
-<td>8</td>
+<td>5</td>
 <td>2</td>
-<td>2.70</td>
-<td>5.40</td>
-<td>22</td>
-<td>13.7</td>
+<td>1.72</td>
+<td>3.44</td>
+<td>35</td>
+<td>5.5</td>
 <td>75 %</td>
 </tr>
 <tr class="even">
@@ -838,9 +934,9 @@ em{color:var(--mut);font-size:.93em}
 <td></td>
 <td></td>
 <td></td>
-<td>0.72</td>
-<td>1.44</td>
-<td>42</td>
+<td>0.46</td>
+<td>0.92</td>
+<td>66</td>
 <td></td>
 <td></td>
 </tr>
@@ -850,11 +946,11 @@ em{color:var(--mut);font-size:.93em}
 <td>Top wall centre</td>
 <td>3.6</td>
 <td>8</td>
-<td>1</td>
-<td>4.78</td>
-<td>4.78</td>
-<td>54</td>
-<td>38.2</td>
+<td>2</td>
+<td>3.40</td>
+<td>6.80</td>
+<td>38</td>
+<td>13.6</td>
 <td>75 %</td>
 </tr>
 <tr class="even">
@@ -863,11 +959,11 @@ em{color:var(--mut);font-size:.93em}
 <td>Right wall centre</td>
 <td>2.2</td>
 <td>5</td>
-<td>1</td>
-<td>4.73</td>
-<td>4.73</td>
-<td>70</td>
-<td>23.6</td>
+<td>2</td>
+<td>3.37</td>
+<td>6.73</td>
+<td>49</td>
+<td>8.4</td>
 <td>75 %</td>
 </tr>
 <tr class="odd">
@@ -876,11 +972,11 @@ em{color:var(--mut);font-size:.93em}
 <td>Edge top-right</td>
 <td>1.0</td>
 <td>5</td>
-<td>1</td>
-<td>2.11</td>
-<td>2.11</td>
-<td>55</td>
-<td>10.5</td>
+<td>2</td>
+<td>1.50</td>
+<td>3.00</td>
+<td>39</td>
+<td>3.8</td>
 <td>75 %</td>
 </tr>
 <tr class="even">
@@ -888,12 +984,12 @@ em{color:var(--mut);font-size:.93em}
 <td>ETL</td>
 <td>Edge top-left</td>
 <td>1.5</td>
-<td>5</td>
-<td>1</td>
-<td>3.24</td>
-<td>3.24</td>
-<td>39</td>
-<td>16.2</td>
+<td>8</td>
+<td>2</td>
+<td>1.44</td>
+<td>2.88</td>
+<td>44</td>
+<td>5.8</td>
 <td>75 %</td>
 </tr>
 <tr class="odd">
@@ -901,12 +997,12 @@ em{color:var(--mut);font-size:.93em}
 <td>ELF</td>
 <td>Edge left-front</td>
 <td>1.8</td>
-<td>15</td>
+<td>5</td>
 <td>1</td>
-<td>1.29</td>
-<td>1.29</td>
-<td>35</td>
-<td>19.3</td>
+<td>1.38</td>
+<td>1.38</td>
+<td>33</td>
+<td>6.9</td>
 <td>75 %</td>
 </tr>
 <tr class="even">
@@ -914,12 +1010,12 @@ em{color:var(--mut);font-size:.93em}
 <td>Z4</td>
 <td>Bottom wall centre</td>
 <td>3.8</td>
-<td>15</td>
+<td>8</td>
 <td>1</td>
-<td>7.90</td>
-<td>7.90</td>
-<td>30</td>
-<td>118.6</td>
+<td>5.49</td>
+<td>5.49</td>
+<td>44</td>
+<td>43.9</td>
 <td>75 %</td>
 </tr>
 <tr class="odd">
@@ -928,11 +1024,11 @@ em{color:var(--mut);font-size:.93em}
 <td>Edge bottom-right</td>
 <td>0.1</td>
 <td>5</td>
-<td>2</td>
-<td>1.22</td>
-<td>2.44</td>
-<td>41</td>
-<td>3.0</td>
+<td>3</td>
+<td>0.68</td>
+<td>2.03</td>
+<td>49</td>
+<td>1.1</td>
 <td>75 %</td>
 </tr>
 <tr class="even">
@@ -940,12 +1036,12 @@ em{color:var(--mut);font-size:.93em}
 <td>EDF</td>
 <td>Edge bottom-front</td>
 <td>0.6</td>
-<td>15</td>
+<td>8</td>
 <td>1</td>
-<td>1.32</td>
-<td>1.32</td>
-<td>22</td>
-<td>19.8</td>
+<td>0.92</td>
+<td>0.92</td>
+<td>31</td>
+<td>7.3</td>
 <td>75 %</td>
 </tr>
 <tr class="odd">
@@ -955,10 +1051,10 @@ em{color:var(--mut);font-size:.93em}
 <td>0.1</td>
 <td>5</td>
 <td>3</td>
-<td>0.91</td>
-<td>2.74</td>
-<td>39</td>
-<td>1.5</td>
+<td>0.34</td>
+<td>1.02</td>
+<td>105</td>
+<td>0.6</td>
 <td>75 %</td>
 </tr>
 <tr class="even">
@@ -966,12 +1062,12 @@ em{color:var(--mut);font-size:.93em}
 <td>Z6</td>
 <td>Autoport flange wire</td>
 <td>1.3</td>
-<td>15</td>
+<td>8</td>
 <td>1</td>
-<td>2.74</td>
-<td>2.74</td>
-<td>37</td>
-<td>41.0</td>
+<td>1.90</td>
+<td>1.90</td>
+<td>53</td>
+<td>15.2</td>
 <td>75 %</td>
 </tr>
 <tr class="odd">
@@ -979,12 +1075,12 @@ em{color:var(--mut);font-size:.93em}
 <td>Z8</td>
 <td>Inner door panel</td>
 <td>6.2</td>
-<td>8</td>
+<td>5</td>
 <td>2</td>
-<td>5.68</td>
-<td>11.37</td>
-<td>46</td>
-<td>22.8</td>
+<td>6.61</td>
+<td>13.22</td>
+<td>40</td>
+<td>16.5</td>
 <td>75 %</td>
 </tr>
 <tr class="even">
@@ -994,10 +1090,10 @@ em{color:var(--mut);font-size:.93em}
 <td>11.0</td>
 <td>8</td>
 <td>1</td>
-<td>5.08</td>
-<td>5.08</td>
-<td>39</td>
-<td>40.7</td>
+<td>3.69</td>
+<td>3.69</td>
+<td>53</td>
+<td>29.6</td>
 <td>75 %</td>
 </tr>
 <tr class="odd">
@@ -1006,12 +1102,12 @@ em{color:var(--mut);font-size:.93em}
 <td>Front flange return, left leg</td>
 <td>5.9</td>
 <td>15</td>
-<td>2 passes</td>
-<td>1.72</td>
-<td>1.72</td>
-<td>16</td>
-<td>25.8</td>
-<td>28 %</td>
+<td>4 passes</td>
+<td>0.86</td>
+<td>3.44</td>
+<td>8</td>
+<td>51.6</td>
+<td>42 %</td>
 </tr>
 <tr class="even">
 <td>CH6</td>
@@ -1019,12 +1115,12 @@ em{color:var(--mut);font-size:.93em}
 <td>Front flange return, top leg</td>
 <td>27.4</td>
 <td>15</td>
-<td>2 passes</td>
-<td>1.32</td>
-<td>1.32</td>
-<td>16</td>
-<td>19.8</td>
-<td>53 %</td>
+<td>4 passes</td>
+<td>0.66</td>
+<td>2.64</td>
+<td>8</td>
+<td>39.6</td>
+<td>80 %</td>
 </tr>
 <tr class="odd">
 <td>CH7</td>
@@ -1032,12 +1128,12 @@ em{color:var(--mut);font-size:.93em}
 <td>Front flange return, bottom leg</td>
 <td>42.8</td>
 <td>15</td>
-<td>3 passes</td>
-<td>1.98</td>
-<td>1.98</td>
-<td>10</td>
-<td>29.7</td>
-<td>81 %</td>
+<td>4 passes</td>
+<td>0.66</td>
+<td>2.64</td>
+<td>8</td>
+<td>39.6</td>
+<td>100 %</td>
 </tr>
 <tr class="even">
 <td>CH8</td>
@@ -1045,42 +1141,42 @@ em{color:var(--mut);font-size:.93em}
 <td>Front flange return, right leg</td>
 <td>31.5</td>
 <td>15</td>
-<td>2 passes</td>
-<td>1.72</td>
-<td>1.72</td>
-<td>16</td>
-<td>25.8</td>
-<td>65 %</td>
+<td>4 passes</td>
+<td>0.86</td>
+<td>3.44</td>
+<td>8</td>
+<td>51.6</td>
+<td>98 %</td>
 </tr>
 <tr class="odd">
 <td>CH9</td>
 <td>Z11</td>
 <td>Autoport door top element</td>
 <td>3.6</td>
-<td>element</td>
+<td>15 W</td>
 <td></td>
 <td></td>
 <td></td>
 <td></td>
-<td>301</td>
-<td>75 %</td>
+<td>154</td>
+<td>100 %</td>
 </tr>
 <tr class="even">
 <td>CH10</td>
 <td>Z12</td>
 <td>Autoport door bottom element</td>
 <td>10.6</td>
-<td>element</td>
+<td>15 W</td>
 <td></td>
 <td></td>
 <td></td>
 <td></td>
-<td>102</td>
-<td>75 %</td>
+<td>154</td>
+<td>100 %</td>
 </tr>
 </tbody>
 </table>
-<p><em>Table 8 — Every zone's wire. Runs = parallel runs of the same wire (flange legs: passes along the leg return, in series). Total m = all runs together. Wires sized so all heaters together can draw at most 360 W (budget 400 W); about 84 % duty in a 15 °C room.</em></p>
+<p><em>Table 8 — Every zone's wire. Runs = parallel runs of the same wire (flange legs: passes along the leg return, in series; per run = one pass). Total m = all runs together. W at 15 °C = power drawn in a 15 °C room (not the installed wattage, Table 8a).</em></p>
 <table>
 <colgroup>
 <col style="width: 40%" />
@@ -1095,15 +1191,15 @@ em{color:var(--mut);font-size:.93em}
 <tbody>
 <tr class="odd">
 <td>5 Ω/m</td>
-<td>27.0 m</td>
+<td>34.0 m</td>
 </tr>
 <tr class="even">
 <td>8 Ω/m</td>
-<td>28.1 m</td>
+<td>31.9 m</td>
 </tr>
 <tr class="odd">
 <td>15 Ω/m</td>
-<td>20.0 m</td>
+<td>12.2 m</td>
 </tr>
 <tr class="even">
 <td>Elements</td>
@@ -1114,8 +1210,8 @@ em{color:var(--mut);font-size:.93em}
 <p><em>Table 9 — Wire to buy (before spare).</em></p>
 <h1 id="open-items">8. Open items</h1>
 <ul>
-<li><p><strong>Bottom flange leg.</strong> Needs three passes of 15 Ω/m on its return to stay under 27.5 W/m; confirm the 31 mm return takes three passes. The likely cause of its large loss (base enclosure panel cooler than modelled) can be confirmed with one reading on the base panel under the bottom leg.</p></li>
-<li><p><strong>Autoport door elements.</strong> Z12 needs 10.6 W at 15 °C; a 15 W element gives at most 8.4 W at MOSFET 75 %, so MOSFET 100 % on that channel or a larger element.</p></li>
+<li><p><strong>Flange legs.</strong> 4 passes of 15 Ω/m on each leg return (the earlier build used 4 passes, so the 31 mm return has room). The likely cause of the bottom leg's large loss (base enclosure panel cooler than modelled) can be confirmed with one reading on the base panel under the bottom leg.</p></li>
+<li><p><strong>Autoport door elements.</strong> Back to 15 W per door element, each on its own closed loop (Z12 draws 10.6 W in a 15 °C room).</p></li>
 <li><p><strong>15 °C margin.</strong> Needs heat closer to the cold spots (glass edge, back wall corners) or less loss there.</p></li>
 <li><p><strong>Steam vaporizer.</strong> The left tub wall reaches 64–66 °C next to it (floor about 42 °C): a standoff or insulation is needed; worth a touch check on the prototype.</p></li>
 </ul>
