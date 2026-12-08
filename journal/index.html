@@ -22,7 +22,7 @@ em{color:var(--mut);font-size:.93em}
 .viewer{margin:10px 0 26px}.viewer iframe{width:100%;height:600px;border:1px solid var(--line);border-radius:6px}
 .hint{font-size:.85em;color:var(--mut);margin:4px 0}a{color:var(--acc)}
 @media(max-width:900px){.wrap{display:block}aside{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line)}main{padding:18px}}
-</style></head><body><div class=wrap><aside><b>Contents</b><a class="l1" href="#summary">1. Summary</a><a class="l1" href="#requirement-and-acceptance">2. Requirement and acceptance</a><a class="l1" href="#method">3. Method</a><a class="l2" href="#why-elmer-fem">3.1 Why Elmer FEM</a><a class="l2" href="#from-cad-to-simulation">3.2 From CAD to simulation</a><a class="l2" href="#model-check-against-the-prototype">3.3 Model check against the prototype</a><a class="l1" href="#original-heater-layout-and-its-problem">4. Original heater layout and its problem</a><a class="l2" href="#where-the-heat-goes">4.1 Where the heat goes</a><a class="l2" href="#what-goes-wrong">4.2 What goes wrong</a><a class="l1" href="#tuned-layout">5. Tuned layout</a><a class="l2" href="#heater-zones-on-the-real-tub">5.1 Heater zones on the real tub</a><a class="l2" href="#control-structure">5.2 Control structure</a><a class="l2" href="#how-it-was-tuned">5.3 How it was tuned</a><a class="l1" href="#results">6. Results</a><a class="l2" href="#all-rooms">6.1 All rooms</a><a class="l2" href="#room-15-c">6.2 Room 15 °C</a><a class="l2" href="#room-22-c">6.3 Room 22 °C</a><a class="l2" href="#room-30-c">6.4 Room 30 °C</a><a class="l2" href="#front-flange-original-vs-tuned-22-c-room">6.5 Front flange: original vs tuned, 22 °C room</a><a class="l1" href="#implementation">7. Implementation</a><a class="l2" href="#firmware-settings">7.1 Firmware settings</a><a class="l2" href="#heater-build-table">7.2 Heater build table</a><a class="l2" href="#wire-to-install-on-the-tub">7.3 Wire to install on the tub</a><a class="l2" href="#power-of-every-zone-in-each-room">7.4 Power of every zone in each room</a><a class="l1" href="#open-items">8. Open items</a></aside><main><p><em>Research journal · rev 15 · 8 Dec 2026</em></p>
+</style></head><body><div class=wrap><aside><b>Contents</b><a class="l1" href="#summary">1. Summary</a><a class="l1" href="#requirement-and-acceptance">2. Requirement and acceptance</a><a class="l1" href="#method">3. Method</a><a class="l2" href="#why-elmer-fem">3.1 Why Elmer FEM</a><a class="l2" href="#from-cad-to-simulation">3.2 From CAD to simulation</a><a class="l2" href="#model-check-against-the-prototype">3.3 Model check against the prototype</a><a class="l1" href="#original-heater-layout-and-its-problem">4. Original heater layout and its problem</a><a class="l2" href="#where-the-heat-goes">4.1 Where the heat goes</a><a class="l2" href="#what-goes-wrong">4.2 What goes wrong</a><a class="l1" href="#tuned-layout">5. Tuned layout</a><a class="l2" href="#heater-zones-on-the-real-tub">5.1 Heater zones on the real tub</a><a class="l2" href="#control-structure">5.2 Control structure</a><a class="l2" href="#how-it-was-tuned">5.3 How it was tuned</a><a class="l1" href="#results">6. Results</a><a class="l2" href="#all-rooms">6.1 All rooms</a><a class="l2" href="#room-15-c">6.2 Room 15 °C</a><a class="l2" href="#room-22-c">6.3 Room 22 °C</a><a class="l2" href="#room-30-c">6.4 Room 30 °C</a><a class="l2" href="#front-flange-original-vs-tuned-22-c-room">6.5 Front flange: original vs tuned, 22 °C room</a><a class="l1" href="#implementation">7. Implementation</a><a class="l2" href="#firmware-settings">7.1 Firmware settings</a><a class="l2" href="#heater-build-table">7.2 Heater build table</a><a class="l2" href="#wiring-series-and-parallel">7.3 Wiring: series and parallel</a><a class="l2" href="#wire-to-install-on-the-tub">7.4 Wire to install on the tub</a><a class="l2" href="#power-of-every-zone-in-each-room">7.5 Power of every zone in each room</a><a class="l1" href="#open-items">8. Open items</a></aside><main><p><em>Research journal · rev 16 · 8 Dec 2026</em></p>
 <table>
 <colgroup>
 <col style="width: 29%" />
@@ -1014,7 +1014,18 @@ em{color:var(--mut);font-size:.93em}
 </tbody>
 </table>
 <p><em>Table 8 — Installed wattage per channel and what it draws in each room.</em></p>
-<h2 id="wire-to-install-on-the-tub">7.3 Wire to install on the tub</h2>
+<h2 id="wiring-series-and-parallel">7.3 Wiring: series and parallel</h2>
+<ul>
+<li><p><strong>One channel = one MOSFET output.</strong> The zones on a channel are wired in series: one current flows through all of them, and the power splits by each zone's resistance. That split is the zone balance, so each zone must get exactly its wire and length (Table 9); swapping wires between zones changes the balance.</p></li>
+<li><p><strong>Parallel runs inside a zone.</strong> Where a zone has 2 or 3 runs (∥ in Fig. 7.1), the runs are the same wire and length, laid side by side, each covering its share of the patch, and joined together at the zone's two terminals.</p></li>
+<li><p><strong>Series order.</strong> Inside a channel the order of the zones does not matter electrically; route it to keep the leads short.</p></li>
+<li><p><strong>Flange legs.</strong> Each leg is one continuous wire laid as 4 passes along its return (the passes are in series), on its own channel with its own sensor at mid-leg.</p></li>
+<li><p><strong>Autoport doors and Z2.</strong> Z11 and Z12 are one 15 W element each, each on its own channel and loop. Z2 (left wall centre) is a 15 Ω/m wire on its own channel CH11, normally off.</p></li>
+<li><p><strong>Check after installing.</strong> Measure each zone's resistance and each channel's total and compare with Fig. 7.1 / Table 9 before connecting the controller.</p></li>
+</ul>
+<p><img src="media/fig_0c73840dd3.png" style="width:6.69291in;height:6.22272in" /></p>
+<p><em>Fig. 7.1 — Wiring of every channel: zones in series from +48 V through the channel's MOSFET; ∥ = parallel runs inside a zone. Each box gives the wire, runs × run length and the zone resistance.</em></p>
+<h2 id="wire-to-install-on-the-tub">7.4 Wire to install on the tub</h2>
 <table>
 <colgroup>
 <col style="width: 6%" />
@@ -1464,7 +1475,7 @@ em{color:var(--mut);font-size:.93em}
 </tbody>
 </table>
 <p><em>Table 10 — Wire to buy (before spare).</em></p>
-<h2 id="power-of-every-zone-in-each-room">7.4 Power of every zone in each room</h2>
+<h2 id="power-of-every-zone-in-each-room">7.5 Power of every zone in each room</h2>
 <table>
 <colgroup>
 <col style="width: 6%" />
