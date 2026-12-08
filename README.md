@@ -5,6 +5,12 @@ chamber wall temperatures vs the dew point at 37 °C / 90 %RH, airflow streamlin
 
 **Open it:** https://yogisetiawan-eng.github.io/yogisetiawan-eng-incv6-heater-play/
 
+**Final heater setup (8 Dec, journal rev 16):** https://yogisetiawan-eng.github.io/yogisetiawan-eng-incv6-heater-play/journal/ —
+400 W electrical limit with every heater on (350 W with the flange leg caps); four front-flange leg loops with MOSFET caps
+for balanced headroom; reserve wire Z2 on the left wall centre (normally off); wiring diagram (which zones are in series,
+which runs are in parallel), wire to install per zone, power of every zone in each room, and the front flange original vs
+tuned in a 22 °C room.
+
 **Original vs tuned heaters, by room (7 Dec, final layout C):** https://yogisetiawan-eng.github.io/yogisetiawan-eng-incv6-heater-play/rooms/ —
 one page per room (15, 22 and 30 °C): original heater layout against the tuned layout (wall zones + corner strips, four
 front-flange leg loops, room-scheduled channels), full Elmer runs on the fixed heat mesh. Buttons: Original / Tuned /
