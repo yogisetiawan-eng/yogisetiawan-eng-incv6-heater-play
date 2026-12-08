@@ -1,226 +1,692 @@
 <!DOCTYPE html><html lang=en><head><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><title>INCV6 chamber heating — journal</title><style>
-body{font-family:Calibri,Segoe UI,Helvetica,Arial,sans-serif;max-width:920px;margin:0 auto;padding:24px 20px 80px;color:#1f2d3d;line-height:1.5}
-h1{font-size:1.8em;border-bottom:2px solid #1f2d3d;padding-bottom:6px}h2{font-size:1.35em;margin-top:2em}h3{font-size:1.1em;margin-top:1.4em}
-img{max-width:100%;height:auto;display:block;margin:8px auto}table{border-collapse:collapse;margin:10px 0;font-size:.85em;width:100%}
-td,th{border:1px solid #c9d3dd;padding:3px 6px;text-align:left}tr:first-child td{background:#dce6f0;font-weight:bold}
-em{color:#444}.viewer{margin:8px 0 22px}.viewer iframe{width:100%;height:560px;border:1px solid #c9d3dd;border-radius:6px}
-.hint{font-size:.8em;color:#555;margin:4px 0}a{color:#1f5fa8}
-nav{position:sticky;top:0;background:#fff;border-bottom:1px solid #dde4ea;padding:6px 0;font-size:.85em;z-index:5}
-nav a{margin-right:12px}
-</style></head><body><nav><a href="#summary">1. Summary</a><a href="#simulation-method">2. Simulation method</a><a href="#original-heater-layout-and-its-problem">3. Original heater layout and its problem</a><a href="#the-fix">4. The fix</a><a href="#comparison-in-each-room">5. Comparison in each room</a><a href="#settings-for-the-firmware-and-wiring">6. Settings for the firmware and wiring</a><a href="#open-items">7. Open items</a></nav><p><em>Journal rev 7 · 7 December 2026 · chamber 37 °C / 90 %RH / 5 % CO₂</em></p>
-<p>Interactive 3D results (rotate, click a wall for its temperature, switch original / tuned / difference): <a href="https://yogisetiawan-eng.github.io/yogisetiawan-eng-incv6-heater-play/rooms/"><u>open the result site</u></a> — room pages for 15, 22 and 30 °C.</p>
-<h1 id="summary">1. Summary</h1>
-<ul>
-<li><p><strong>Requirement.</strong> At 37 °C and 90 %RH the dew point is 35.08 °C. Every chamber-side surface must stay at or above 35.68 °C (0.6 K margin), with the air held at 37.0 °C, in any room from 15 to 30 °C.</p></li>
-<li><p><strong>Original heaters fail.</strong> Most heat goes to the front flange and door. In a 22 °C room the back, top and right walls fall to 32.8 °C and 35.9 % of the chamber wall is below the limit, while the glass runs up to 46 °C.</p></li>
-<li><p><strong>Tuned layout.</strong> Heat moved to the walls and corners, the flange split into four legs on their own loops, and setpoints that follow the room. Air 37.00 °C at 15 °C, 37.00 °C at 22 °C, 36.94 °C at 30 °C. Coldest wall 35.28 °C at 15 °C, 35.58 °C at 22 °C, 35.52 °C at 30 °C; share of the wall below the limit 3.4 %, 0.3 %, 0.5 %; every point above the 35.08 °C dew point. The remaining spots below the limit are small and local (see the maps). In a 30 °C room the original heaters overheat the air to 42.9 °C; the tuned layout holds 37 °C.</p></li>
-<li><p><strong>15 °C is the hardest room.</strong> Coldest wall 35.28 °C, above the 35.08 °C dew point. With the present zone positions no power split reaches 35.68 °C there (best about 35.54 °C); more margin needs heat closer to the cold spots or less loss there.</p></li>
-<li><p><strong>Method.</strong> Full 3D model of the machine from the production CAD, solved with Elmer FEM (airflow, conduction, radiation, room losses) with the control loops in the loop; calibrated against prototype thermocouples.</p></li>
-</ul>
-<h1 id="simulation-method">2. Simulation method</h1>
-<h2 id="why-elmer">2.1 Why Elmer</h2>
-<ul>
-<li><p><strong>Covers every physics in one solver.</strong> Heat conduction through the steel, glass, insulation and enclosure; the chamber airflow from the blower (Navier–Stokes with buoyancy); heat carried by that air; radiation between surfaces (T⁴); and heat loss to the room by natural convection and radiation.</p></li>
-<li><p><strong>Scriptable and reproducible.</strong> Elmer reads plain-text case files. Our Python code (ihsim) writes them from the CAD-based mesh and the heater table, so every run can be repeated exactly, changed one input at a time, and wrapped in the control-loop iteration. Over 100 full runs were made this way.</p></li>
-<li><p><strong>Open source, no licence limits.</strong> Elmer FEM (CSC – IT Center for Science, Finland) is free to run on any number of machines and unattended in batch. Commercial tools cover the same physics but need paid seats and GUI-driven setup.</p></li>
-<li><p><strong>Fits the model size.</strong> The full machine (2.6 M cells) solves on one computer in about 0.5–1 h per steady state.</p></li>
-</ul>
-<h2 id="from-cad-to-simulation">2.2 From CAD to simulation</h2>
-<p><img src="media/image1.png" style="width:6.49606in;height:3.07945in" /></p>
-<p><em>Fig. 1 — From the production CAD to a checked heater design.</em></p>
-<ul>
-<li><p><strong>Geometry.</strong> The STEP of the complete machine is used as is; each part is classified by name (solid with its material, blower, or left out). Robot, hotels, caddies and motors are kept as solid blocks of their real volume; screws and electronics boards are left out. Contacts, welds and thin gaps are modelled where they carry heat.</p></li>
-<li><p><strong>Mesh.</strong> Cartesian hexahedral cells: 2.6 M for heat, 0.35 M for airflow. Fig. 2a shows one cut through the heat mesh.</p></li>
-<li><p><strong>Heaters and sensors.</strong> Each heater zone is a set of tub-outside faces with its rated power, MOSFET weight and loop (power = MOSFET² × duty × 48² / R). Sensors sit at the prototype's positions.</p></li>
-<li><p><strong>Airflow, then heat.</strong> The blower (35 m³/h, measured 0.4 m/s at the HEPA) and venturi drive the chamber air. The flow field is solved once, averaged and frozen; the heat solve then uses it, with the outside film recomputed from the skin temperature.</p></li>
-<li><p><strong>Control loops.</strong> Each loop changes its duty until its sensor holds the setpoint, exactly as the firmware would; the result is the steady state the machine would reach.</p></li>
-<li><p><strong>Fixed heat sources.</strong> Steam vaporizer 13.1 W (measured duty × cartridge rating) and electronics 30 W.</p></li>
-</ul>
-<p><img src="media/image2.png" style="width:6.69291in;height:3.16647in" /></p>
-<p><em>Fig. 2 — (a) The heat mesh cut at mid depth: chamber, hotels with plates, insulation, enclosure and the autoport cabinet on the left. (b) The solved temperature in the same cut (tuned layout, 22 °C room, earlier iteration).</em></p>
-<h2 id="how-far-the-model-can-be-trusted">2.3 How far the model can be trusted</h2>
+:root{--ink:#1f2d3d;--mut:#5b6b7b;--line:#d5dde5;--head:#e6eef6;--acc:#1f5fa8}
+*{box-sizing:border-box}
+body{font-family:Calibri,"Segoe UI",Helvetica,Arial,sans-serif;color:var(--ink);line-height:1.55;margin:0;background:#fbfcfd}
+.wrap{display:grid;grid-template-columns:250px minmax(0,1fr);max-width:1240px;margin:0 auto}
+aside{position:sticky;top:0;height:100vh;overflow:auto;padding:22px 14px 40px 18px;border-right:1px solid var(--line);background:#fff;font-size:.9em}
+aside b{display:block;margin-bottom:8px;font-size:1.05em}
+aside a{display:block;color:var(--ink);text-decoration:none;padding:2px 0}
+aside a.l2{padding-left:14px;color:var(--mut);font-size:.95em}
+aside a:hover{color:var(--acc)}
+main{padding:26px 40px 90px;max-width:980px;background:#fff}
+h1{font-size:1.55em;margin:1.9em 0 .5em;padding-bottom:6px;border-bottom:2px solid var(--ink)}
+h1:first-of-type{margin-top:.2em;font-size:1.9em}
+h2{font-size:1.22em;margin:1.6em 0 .4em;color:#24476b}
+p{margin:.4em 0 .7em}
+img{max-width:100%;height:auto;display:block;margin:12px auto;border:1px solid #eef1f4}
+table{border-collapse:collapse;margin:12px 0 4px;font-size:.95em;width:100%}
+td,th{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+tr:first-child td{background:var(--head);font-weight:bold}
+tr:nth-child(even) td{background:#f7f9fb}
+em{color:var(--mut);font-size:.93em}
+.viewer{margin:10px 0 26px}.viewer iframe{width:100%;height:600px;border:1px solid var(--line);border-radius:6px}
+.hint{font-size:.85em;color:var(--mut);margin:4px 0}a{color:var(--acc)}
+@media(max-width:900px){.wrap{display:block}aside{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line)}main{padding:18px}}
+</style></head><body><div class=wrap><aside><b>Contents</b><a class="l1" href="#summary">1. Summary</a><a class="l1" href="#requirement-and-acceptance">2. Requirement and acceptance</a><a class="l1" href="#method">3. Method</a><a class="l2" href="#why-elmer-fem">3.1 Why Elmer FEM</a><a class="l2" href="#from-cad-to-simulation">3.2 From CAD to simulation</a><a class="l2" href="#model-check-against-the-prototype">3.3 Model check against the prototype</a><a class="l1" href="#original-heater-layout-and-its-problem">4. Original heater layout and its problem</a><a class="l2" href="#where-the-heat-goes">4.1 Where the heat goes</a><a class="l2" href="#what-goes-wrong">4.2 What goes wrong</a><a class="l1" href="#tuned-layout">5. Tuned layout</a><a class="l2" href="#heater-zones-on-the-real-tub">5.1 Heater zones on the real tub</a><a class="l2" href="#control-structure">5.2 Control structure</a><a class="l2" href="#how-it-was-tuned">5.3 How it was tuned</a><a class="l1" href="#results">6. Results</a><a class="l2" href="#all-rooms">6.1 All rooms</a><a class="l2" href="#room-15-c">6.2 Room 15 °C</a><a class="l2" href="#room-22-c">6.3 Room 22 °C</a><a class="l2" href="#room-30-c">6.4 Room 30 °C</a><a class="l1" href="#implementation">7. Implementation</a><a class="l2" href="#firmware-settings">7.1 Firmware settings</a><a class="l2" href="#heater-build-table">7.2 Heater build table</a><a class="l1" href="#open-items">8. Open items</a></aside><main><p><em>Research journal · rev 8 · 8 December 2026</em></p>
 <table>
 <colgroup>
-<col style="width: 51%" />
-<col style="width: 23%" />
-<col style="width: 25%" />
+<col style="width: 29%" />
+<col style="width: 70%" />
 </colgroup>
 <thead>
 <tr class="header">
-<th><strong>Point (original heaters)</strong></th>
-<th><strong>Measured</strong></th>
-<th><strong>Model</strong></th>
+<th><strong>Item</strong></th>
+<th><strong>Value</strong></th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>Right wall middle, 18 °C room</td>
-<td>36.5</td>
-<td>36.8</td>
+<td>Machine</td>
+<td>INCV6 CO₂ incubator (production CAD, BETA system assembly)</td>
 </tr>
 <tr class="even">
-<td>Top wall middle, 18 °C room</td>
-<td>36.5</td>
-<td>36.1</td>
+<td>Chamber condition</td>
+<td>37.0 °C air, 90 %RH, 5 % CO₂</td>
 </tr>
 <tr class="odd">
-<td>Back-right corner, 18 °C room</td>
-<td>35.5</td>
-<td>35.5 → 35.1</td>
+<td>Requirement</td>
+<td>every chamber-side surface ≥ 35.68 °C (dew point 35.08 °C + 0.6 K) in any room 15–30 °C</td>
 </tr>
 <tr class="even">
-<td>Glass top-right / bottom-right, 18 °C room</td>
-<td>35.1</td>
-<td>35.3 / 35.2</td>
+<td>Method</td>
+<td>full 3D Elmer FEM model of the machine (airflow, conduction, radiation, room losses) with the control loops solved in the loop; checked against prototype thermocouples</td>
 </tr>
 <tr class="odd">
-<td>Bottom-back corner, 18 °C room</td>
-<td>36–37</td>
-<td>36.1</td>
-</tr>
-<tr class="even">
-<td>Front flange top / right / left leg, 22.8 °C room</td>
-<td>37.3 / 36.1 / 45.5</td>
-<td>38.7 / 35.4 / 42.8</td>
-</tr>
-<tr class="odd">
-<td>Front flange bottom leg, 22.8 °C room</td>
-<td>35.1</td>
-<td>40.5</td>
+<td>Results in this revision</td>
+<td>full runs: original heaters at 15 / 22.8 / 30 °C; tuned layout (v38) at 15 / 22 / 30 °C</td>
 </tr>
 </tbody>
 </table>
-<p><em>°C. Walls, corners and glass within about 0.4 K; flange legs within 0.7–2.7 K except the bottom leg (+5.4 K, open item: the model loses too little heat at the bottom front).</em></p>
-<h1 id="original-heater-layout-and-its-problem">3. Original heater layout and its problem</h1>
-<p><img src="media/image3.png" style="width:6.69291in;height:4.36229in" /></p>
-<p><em>Fig. 3 — Heater zones on the tub, unfolded and seen from outside: (a) original, (b) tuned. Powers in a 22 °C room.</em></p>
-<ul>
-<li><p><strong>Where the heat goes.</strong> In a 22 °C room the original heaters draw 111 W. The front flange takes 4 × 16 W (always on) and the door panel Z8 30 W; the five tub walls get only about 6 W.</p></li>
-<li><p><strong>Why the walls get so little.</strong> The walls are on the air loop. The front heat already warms the air, so the air loop runs at only 6 %. The door loop is stuck at 100 % because its sensor sits in the cold gap between the glass and the main door.</p></li>
-<li><p><strong>Result.</strong> Front and glass hot (glass up to 46 °C), back, top and right walls cold (32.8, 32.9, 32.9 °C): 36 % of the chamber wall below the limit, 26 % below the dew point. Raising the air setpoint cannot fix this: the air is already at 37 °C.</p></li>
-<li><p><strong>The flange is passive.</strong> Z7 is one series wire, always on, 16.25 W on every leg whatever the leg needs. Measured in a 22.8 °C room the legs sit at 37.3 (top), 36.1 (right), 35.1 (bottom) and 45.5 °C (left). The hot left leg pushes heat into the left glass edge and the left side of the tub, and that heat ends up in the air.</p></li>
-<li><p><strong>Across rooms.</strong> In a cold room the walls get colder still; in a warm room the always-on front heat overheats the air, because the loops can only reduce the wall heaters.</p></li>
-</ul>
-<h1 id="the-fix">4. The fix</h1>
-<ul>
-<li><p><strong>Heat where the losses are.</strong> Each wall has a centre zone plus edge strips along the corners, where the walls lose most heat. EBB is combined into Z10 (one bottom-back corner zone, one wire).</p></li>
-<li><p><strong>Front flange closed loop, four legs.</strong> The heat sits on the return of the welded flange (not pressed by the enclosure), split into top, left, right and bottom legs. Each leg has its own sensor and loop and all four share one setpoint, so they run at the same temperature and give the glass edge and tub sides only the heat they need.</p></li>
-<li><p><strong>Why the legs need different power.</strong> Each leg sits on a different heat sink: the bottom leg lies flat on the base enclosure panel (about 365 cm²), the right and top legs on their enclosure panels (about 470 and 370 cm²), the left leg on none. The leg powers include the measured extra loss of each leg (fitted to the 22.8 °C readings): bottom 43 W, top 27 W, right 31 W, left 6 W in a 15 °C room.</p></li>
-<li><p><strong>Autoport door.</strong> Z11 and Z12 (15 W elements) each get their own sensor and loop.</p></li>
-<li><p><strong>Control.</strong> Air loop on the top + side walls (sensor_1, 37.0 °C). Back, floor and door-panel groups run at a duty set from the room temperature. Flange-leg and Z11/Z12 setpoints also follow the room.</p></li>
-<li><p><strong>Tuning target.</strong> First lift the coldest wall as high as possible, then push down every wall point above 37 °C, then use the least power. Each room was planned, run in full, re-planned around its own result and run again to verify.</p></li>
-</ul>
-<h1 id="comparison-in-each-room">5. Comparison in each room</h1>
-<p><img src="media/image4.png" style="width:6.69291in;height:2.30012in" /></p>
-<p><em>Fig. 4 — Original (grey) vs tuned (blue): (a) coldest chamber wall, (b) share of the wall below the limit, (c) air, (d) heater power. Full runs.</em></p>
+<p>Interactive 3D results (rotate, click a wall for its temperature, switch original / tuned / difference): <a href="https://yogisetiawan-eng.github.io/yogisetiawan-eng-incv6-heater-play/rooms/"><u>result site</u></a> · web version of this journal: <a href="https://yogisetiawan-eng.github.io/yogisetiawan-eng-incv6-heater-play/journal/"><u>journal page</u></a></p>
+<h1 id="summary">1. Summary</h1>
 <table>
 <colgroup>
-<col style="width: 8%" />
 <col style="width: 9%" />
-<col style="width: 10%" />
-<col style="width: 10%" />
-<col style="width: 9%" />
-<col style="width: 7%" />
-<col style="width: 9%" />
-<col style="width: 10%" />
-<col style="width: 10%" />
-<col style="width: 9%" />
-<col style="width: 7%" />
+<col style="width: 11%" />
+<col style="width: 14%" />
+<col style="width: 11%" />
+<col style="width: 14%" />
+<col style="width: 14%" />
+<col style="width: 24%" />
 </colgroup>
 <thead>
 <tr class="header">
 <th><strong>Room</strong></th>
-<th><strong>Orig. air</strong></th>
-<th><strong>Orig. coldest</strong></th>
-<th><strong>Orig. below limit</strong></th>
-<th><strong>Orig. |T−37| K</strong></th>
-<th><strong>Orig. W</strong></th>
+<th><strong>Original air</strong></th>
+<th><strong>Original coldest wall</strong></th>
 <th><strong>Tuned air</strong></th>
-<th><strong>Tuned coldest</strong></th>
-<th><strong>Tuned below limit</strong></th>
-<th><strong>Tuned |T−37| K</strong></th>
-<th><strong>Tuned W</strong></th>
+<th><strong>Tuned coldest wall</strong></th>
+<th><strong>Tuned wall below limit</strong></th>
+<th><strong>Tuned verdict</strong></th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td>15 °C</td>
-<td>36.98</td>
+<td>37.0</td>
 <td>32.17</td>
-<td>11.2 %</td>
-<td>0.79</td>
-<td>139</td>
-<td>37.00</td>
+<td>37.0</td>
 <td>35.28</td>
 <td>3.4 %</td>
-<td>0.73</td>
-<td>156</td>
+<td>above dew; 0.40 K short of the limit</td>
 </tr>
 <tr class="even">
-<td>22 °C</td>
-<td>36.99*</td>
-<td>32.79*</td>
-<td>35.9 %*</td>
-<td>1.61*</td>
-<td>111*</td>
-<td>37.00</td>
+<td>22 °C*</td>
+<td>37.0</td>
+<td>32.79</td>
+<td>37.0</td>
 <td>35.58</td>
 <td>0.3 %</td>
-<td>0.58</td>
-<td>97</td>
+<td>above dew; 0.10 K short of the limit</td>
 </tr>
 <tr class="odd">
 <td>30 °C</td>
-<td>42.88</td>
+<td>42.9</td>
 <td>38.02</td>
-<td>0.0 %</td>
-<td>5.28</td>
-<td>107</td>
-<td>36.94</td>
+<td>36.9</td>
 <td>35.52</td>
 <td>0.5 %</td>
+<td>above dew; 0.16 K short of the limit</td>
+</tr>
+</tbody>
+</table>
+<p><em>Table 1 — Results at a glance (°C). Limit 35.68 °C, dew point 35.08 °C. * original heaters at 22.8 °C, the run checked against the prototype readings.</em></p>
+<ul>
+<li><p><strong>Original heaters fail in every room.</strong> Cold rooms: back, top and right walls and the glass fall to 32.2–32.8 °C, far below the limit, while the front and the glass are hot. Warm room: the always-on front heat overheats the air to 42.9 °C with every loop at zero.</p></li>
+<li><p><strong>Tuned layout.</strong> Heat moved to the walls and their corners, the front flange split into four closed-loop legs, and every setpoint and duty follows the room. The air holds 37 °C in every room (36.94 °C at 30 °C, see section 6) and every chamber point stays above the dew point; the coldest wall is 35.28 °C at 15 °C, 35.58 °C at 22 °C, 35.52 °C at 30 °C.</p></li>
+<li><p><strong>15 °C is the hardest room.</strong> The wall heat cannot reach the coldest spots well enough: with the present zone positions the best any power split reaches is about 35.54 °C.</p></li>
+<li><p><strong>Front flange.</strong> Measured on the prototype, the equal, always-on flange wire leaves the legs 10 K apart (left 45.5 °C, bottom 35.1 °C) because each leg sits on a different heat sink. Four leg loops hold them at one temperature.</p></li>
+</ul>
+<h1 id="requirement-and-acceptance">2. Requirement and acceptance</h1>
+<table>
+<colgroup>
+<col style="width: 19%" />
+<col style="width: 24%" />
+<col style="width: 55%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Criterion</strong></th>
+<th><strong>Value</strong></th>
+<th><strong>Why</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Chamber air</td>
+<td>37.0 °C</td>
+<td>cell-culture setpoint</td>
+</tr>
+<tr class="even">
+<td>Humidity</td>
+<td>90 %RH</td>
+<td>operating condition (water pan)</td>
+</tr>
+<tr class="odd">
+<td>Dew point</td>
+<td>35.08 °C</td>
+<td>at 37 °C and 90 %RH</td>
+</tr>
+<tr class="even">
+<td>Wall limit</td>
+<td>≥ 35.68 °C</td>
+<td>dew point + 0.6 K margin for sensor and model error</td>
+</tr>
+<tr class="odd">
+<td>Room range</td>
+<td>15–30 °C</td>
+<td>lab conditions</td>
+</tr>
+<tr class="even">
+<td>Heater budget</td>
+<td>400 W</td>
+<td>wires sized for 360 W rated (10 % reserve)</td>
+</tr>
+<tr class="odd">
+<td>Uniformity</td>
+<td>walls as close to 37 °C as possible</td>
+<td>no cold spot and no hot spot</td>
+</tr>
+</tbody>
+</table>
+<p><em>Table 2 — What the design must meet.</em></p>
+<h1 id="method">3. Method</h1>
+<h2 id="why-elmer-fem">3.1 Why Elmer FEM</h2>
+<ul>
+<li><p><strong>Every physics in one solver.</strong> Conduction through steel, glass, insulation and enclosure; the chamber airflow (Navier–Stokes with buoyancy); heat carried by the air; surface-to-surface radiation (T⁴); natural convection and radiation to the room.</p></li>
+<li><p><strong>Scriptable and reproducible.</strong> Plain-text case files written by our Python code (ihsim) from the CAD-based mesh and the heater table: every run can be repeated exactly and changed one input at a time. Over 100 full runs.</p></li>
+<li><p><strong>Open source.</strong> No licence seats; runs unattended in batch on any machine.</p></li>
+<li><p><strong>Fits the model size.</strong> 2.6 M heat cells solve in about 0.5–1 h per steady state on one computer.</p></li>
+</ul>
+<h2 id="from-cad-to-simulation">3.2 From CAD to simulation</h2>
+<p><img src="media/image1.png" style="width:6.49606in;height:3.07945in" /></p>
+<p><em>Fig. 1 — From the production CAD to a checked heater design.</em></p>
+<table>
+<colgroup>
+<col style="width: 19%" />
+<col style="width: 80%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Step</strong></th>
+<th><strong>What is done</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1 Geometry</td>
+<td>STEP of the complete machine; each part classified by name (solid with its material, blower, or left out). Robot, hotels, caddies and motors kept as solid blocks; screws and boards left out.</td>
+</tr>
+<tr class="even">
+<td>2 Mesh</td>
+<td>Cartesian hexahedral cells: 2.6 M for heat, 0.35 M for airflow; contacts, welds and thin gaps kept where they carry heat.</td>
+</tr>
+<tr class="odd">
+<td>3 Heaters, sensors</td>
+<td>Each zone = a set of tub-outside faces with its power rule (MOSFET² × duty × 48² / R) and loop; sensors at the prototype positions.</td>
+</tr>
+<tr class="even">
+<td>4 Airflow</td>
+<td>Blower 35 m³/h (0.4 m/s measured at the HEPA) and venturi; flow solved once, averaged, frozen.</td>
+</tr>
+<tr class="odd">
+<td>5 Heat</td>
+<td>Steady heat solve on the frozen flow; outside film from the skin temperature; vaporizer 13.1 W and electronics 30 W as fixed sources.</td>
+</tr>
+<tr class="even">
+<td>6 Control</td>
+<td>Each loop changes its duty until its sensor holds the setpoint, as the firmware would.</td>
+</tr>
+<tr class="odd">
+<td>7 Check</td>
+<td>Wall, corner, glass and flange points against prototype thermocouples (Table 3).</td>
+</tr>
+</tbody>
+</table>
+<p><em>Table 3a — The simulation chain.</em></p>
+<p><img src="media/image2.png" style="width:6.69291in;height:3.16647in" /></p>
+<p><em>Fig. 2 — (a) Heat mesh cut at mid depth: chamber, hotels, insulation, enclosure and the autoport cabinet on the left. (b) Solved temperature in the same cut (tuned layout, 22 °C room).</em></p>
+<h2 id="model-check-against-the-prototype">3.3 Model check against the prototype</h2>
+<table>
+<colgroup>
+<col style="width: 35%" />
+<col style="width: 11%" />
+<col style="width: 15%" />
+<col style="width: 18%" />
+<col style="width: 18%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Point (original heaters)</strong></th>
+<th><strong>Room</strong></th>
+<th><strong>Measured</strong></th>
+<th><strong>Model</strong></th>
+<th><strong>Difference</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Right wall middle</td>
+<td>18 °C</td>
+<td>36.5</td>
+<td>36.8</td>
+<td>+0.3</td>
+</tr>
+<tr class="even">
+<td>Top wall middle</td>
+<td>18 °C</td>
+<td>36.5</td>
+<td>36.1</td>
+<td>−0.4</td>
+</tr>
+<tr class="odd">
+<td>Back-right corner</td>
+<td>18 °C</td>
+<td>35.5</td>
+<td>35.5 → 35.1</td>
+<td>0 to −0.4</td>
+</tr>
+<tr class="even">
+<td>Glass top-right / bottom-right</td>
+<td>18 °C</td>
+<td>35.1</td>
+<td>35.3 / 35.2</td>
+<td>+0.2 / +0.1</td>
+</tr>
+<tr class="odd">
+<td>Bottom-back corner</td>
+<td>18 °C</td>
+<td>36–37</td>
+<td>36.1</td>
+<td>within</td>
+</tr>
+<tr class="even">
+<td>Front flange top leg</td>
+<td>22.8 °C</td>
+<td>37.3</td>
+<td>38.7</td>
+<td>+1.4</td>
+</tr>
+<tr class="odd">
+<td>Front flange right leg</td>
+<td>22.8 °C</td>
+<td>36.1</td>
+<td>35.4</td>
+<td>−0.7</td>
+</tr>
+<tr class="even">
+<td>Front flange left leg</td>
+<td>22.8 °C</td>
+<td>45.5</td>
+<td>42.8</td>
+<td>−2.7</td>
+</tr>
+<tr class="odd">
+<td>Front flange bottom leg</td>
+<td>22.8 °C</td>
+<td>35.1</td>
+<td>40.5</td>
+<td>+5.4</td>
+</tr>
+</tbody>
+</table>
+<p><em>Table 3 — °C. Walls, corners and glass agree within 0.4 K. The flange legs are within 0.7–2.7 K except the bottom leg; the leg sizing in section 7 uses the measured values.</em></p>
+<h1 id="original-heater-layout-and-its-problem">4. Original heater layout and its problem</h1>
+<h2 id="where-the-heat-goes">4.1 Where the heat goes</h2>
+<table>
+<colgroup>
+<col style="width: 44%" />
+<col style="width: 23%" />
+<col style="width: 32%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Heater</strong></th>
+<th><strong>Power (22.8 °C room)</strong></th>
+<th><strong>Control</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Front flange Z7 (one series wire, 4 legs)</td>
+<td>4 × 16.2 W</td>
+<td>always on</td>
+</tr>
+<tr class="even">
+<td>Inner door panel Z8</td>
+<td>30 W</td>
+<td>door loop, stuck at 100 %</td>
+</tr>
+<tr class="odd">
+<td>Five tub walls (Z1–Z5, Z10)</td>
+<td>6 W</td>
+<td>air loop at 6 %</td>
+</tr>
+<tr class="even">
+<td>Autoport door Z11 / Z12</td>
+<td>5.0 / 5.8 W</td>
+<td>fixed</td>
+</tr>
+<tr class="odd">
+<td>All heaters</td>
+<td>111 W</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><em>Table 4 — Original heater powers, 22.8 °C room.</em></p>
+<h2 id="what-goes-wrong">4.2 What goes wrong</h2>
+<ul>
+<li><p><strong>Front heat starves the walls.</strong> The always-on flange and door heat already warm the air, so the air loop, which drives the walls, runs at only 6 %.</p></li>
+<li><p><strong>Result.</strong> Back, top and right walls at 32.8–32.9 °C; 36 % of the chamber wall below the limit, 26 % below the dew point, while the glass reaches 46 °C. Raising the air setpoint cannot fix it.</p></li>
+<li><p><strong>Warm rooms overheat.</strong> The loops can only turn the wall heaters down; the fixed front heat stays on and pushes the air above 37 °C.</p></li>
+<li><p><strong>Unequal flange legs.</strong> Measured at 22.8 °C: top 37.3, right 36.1, bottom 35.1, left 45.5 °C. The bottom leg lies flat on the base enclosure panel (about 365 cm²), the right and top legs on their enclosure panels (about 470 and 370 cm²), the left leg on none. The hot left leg heats the left glass edge and tub side.</p></li>
+</ul>
+<p><img src="media/image3.png" style="width:6.69291in;height:4.36229in" /></p>
+<p><em>Fig. 3 — Heater zones on the tub, unfolded and seen from outside: (a) original, (b) tuned. Powers in a 22 °C room.</em></p>
+<h1 id="tuned-layout">5. Tuned layout</h1>
+<h2 id="heater-zones-on-the-real-tub">5.1 Heater zones on the real tub</h2>
+<p>The final zones drawn on the production CAD of the tub. Each colour is one zone; each label gives the zone, its power in a 15 °C room and its wire (type and length, Table 8).</p>
+<p><img src="media/image4.png" style="width:6.69291in;height:4.6242in" /></p>
+<p><em>Fig. 4a — Tuned heater zones on the real tub: back, right and top walls.</em></p>
+<p><img src="media/image5.png" style="width:6.69291in;height:4.6242in" /></p>
+<p><em>Fig. 4b — Tuned heater zones on the real tub: left (autoport) side and top.</em></p>
+<p><img src="media/image6.png" style="width:6.69291in;height:4.6242in" /></p>
+<p><em>Fig. 4c — Tuned heater zones on the real tub: front, doors removed.</em></p>
+<p><img src="media/image7.png" style="width:6.69291in;height:4.6242in" /></p>
+<p><em>Fig. 4d — Tuned heater zones on the real tub: floor, from below.</em></p>
+<h2 id="control-structure">5.2 Control structure</h2>
+<table>
+<colgroup>
+<col style="width: 7%" />
+<col style="width: 27%" />
+<col style="width: 30%" />
+<col style="width: 34%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Ch</strong></th>
+<th><strong>Group</strong></th>
+<th><strong>Zones (series)</strong></th>
+<th><strong>Control</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>CH1</td>
+<td>back group</td>
+<td>Z5, EBT, EBR, EBL, Z10</td>
+<td>duty from the room temperature</td>
+</tr>
+<tr class="even">
+<td>CH2</td>
+<td>top + sides</td>
+<td>Z1, Z3, ETR, ETL, ELF</td>
+<td>air loop (sensor_1, 37.0 °C)</td>
+</tr>
+<tr class="odd">
+<td>CH3</td>
+<td>floor group</td>
+<td>Z4, EDR, EDF, EDL, Z6</td>
+<td>duty from the room temperature</td>
+</tr>
+<tr class="even">
+<td>CH4</td>
+<td>door panel</td>
+<td>Z8, Z8R</td>
+<td>duty from the room temperature</td>
+</tr>
+<tr class="odd">
+<td>CH5</td>
+<td>flange left leg</td>
+<td>Z7L</td>
+<td>closed loop, own sensor</td>
+</tr>
+<tr class="even">
+<td>CH6</td>
+<td>flange top leg</td>
+<td>Z7T</td>
+<td>closed loop, own sensor</td>
+</tr>
+<tr class="odd">
+<td>CH7</td>
+<td>flange bottom leg</td>
+<td>Z7B</td>
+<td>closed loop, own sensor</td>
+</tr>
+<tr class="even">
+<td>CH8</td>
+<td>flange right leg</td>
+<td>Z7R</td>
+<td>closed loop, own sensor</td>
+</tr>
+<tr class="odd">
+<td>CH9</td>
+<td>autoport door top</td>
+<td>Z11</td>
+<td>closed loop, own sensor</td>
+</tr>
+<tr class="even">
+<td>CH10</td>
+<td>autoport door bottom</td>
+<td>Z12</td>
+<td>closed loop, own sensor</td>
+</tr>
+</tbody>
+</table>
+<p><em>Table 5 — Channels. Zones on one channel are wired in series, so the wire resistances fix their power split.</em></p>
+<h2 id="how-it-was-tuned">5.3 How it was tuned</h2>
+<ul>
+<li><p><strong>Target.</strong> Air at 37 °C; lift the coldest wall as high as possible; then push down every wall point above 37 °C; then use the least power.</p></li>
+<li><p><strong>Per room.</strong> Each room was planned with the linear model, run in full, re-planned around its own full run and run again to verify. The response to the room is not linear (outer film follows the skin-to-room difference).</p></li>
+<li><p><strong>Power split.</strong> Zone ratios inside each channel kept from the 18 °C tuning; each room changes only the channel duty. A split optimised at 15 °C was also verified and not used (Table 6).</p></li>
+<li><p><strong>Front flange legs.</strong> All four legs share one setpoint; the leg powers include the measured extra loss of each leg. At 15 °C: bottom 43 W, top 27 W, right 31 W, left 6 W.</p></li>
+</ul>
+<h1 id="results">6. Results</h1>
+<h2 id="all-rooms">6.1 All rooms</h2>
+<p><img src="media/image8.png" style="width:6.29921in;height:5.82835in" /></p>
+<p><em>Fig. 5 — Original heaters (grey) vs tuned layout (blue), full runs. The 22 °C original column is the 22.8 °C run checked against the prototype.</em></p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 13%" />
+<col style="width: 28%" />
+<col style="width: 14%" />
+<col style="width: 28%" />
+<col style="width: 14%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Room</strong></th>
+<th><strong>Coldest wall, split from the 18 °C tuning (used)</strong></th>
+<th><strong>Below limit</strong></th>
+<th><strong>Coldest wall, split optimised at 15 °C</strong></th>
+<th><strong>Below limit</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>15 °C</td>
+<td>35.28</td>
+<td>3.4 %</td>
+<td>35.36</td>
+<td>9.8 %</td>
+</tr>
+<tr class="even">
+<td>22 °C</td>
+<td>35.58</td>
+<td>0.3 %</td>
+<td>35.60</td>
+<td>0.9 %</td>
+</tr>
+<tr class="odd">
+<td>30 °C</td>
+<td>35.52</td>
+<td>0.5 %</td>
+<td>not run</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><em>Table 6 — Two wire-resistance sets for the same zones, full runs. The split optimised at 15 °C lifts the single coldest point by less than 0.1 K but leaves about three times more wall below the limit, so the split from the 18 °C tuning is used.</em></p>
+<p>How to read the maps: every wall is drawn as seen from inside the chamber, unfolded around the back wall (top above, floor and water pan below, autoport and right walls at the sides); the inner glass door is on the right. White is 37 °C, blue colder, red warmer, same scale in every map. Hatched areas inside a black line are below 35.68 °C.</p>
+<h2 id="room-15-c">6.2 Room 15 °C</h2>
+<table>
+<colgroup>
+<col style="width: 35%" />
+<col style="width: 32%" />
+<col style="width: 32%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Quantity</strong></th>
+<th><strong>Original heaters</strong></th>
+<th><strong>Tuned layout</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Air (°C)</td>
+<td>36.98</td>
+<td>37.00</td>
+</tr>
+<tr class="even">
+<td>Air-loop output</td>
+<td>44 %</td>
+<td>50 %</td>
+</tr>
+<tr class="odd">
+<td>Coldest chamber wall (°C)</td>
+<td>32.17</td>
+<td>35.28</td>
+</tr>
+<tr class="even">
+<td>Where</td>
+<td>inner glass door</td>
+<td>autoport door</td>
+</tr>
+<tr class="odd">
+<td>Wall below the limit</td>
+<td>11.2 %</td>
+<td>3.4 %</td>
+</tr>
+<tr class="even">
+<td>Mean distance from 37 °C (K)</td>
+<td>0.79</td>
+<td>0.73</td>
+</tr>
+<tr class="odd">
+<td>Heater power (W)</td>
+<td>139</td>
+<td>156</td>
+</tr>
+</tbody>
+</table>
+<p><img src="media/image9.png" style="width:6.10236in;height:6.27481in" /></p>
+<p><em>Fig. 6.1 — Room 15 °C: original heaters (top) and tuned layout (bottom).</em></p>
+<p>3D view: <a href="https://yogisetiawan-eng.github.io/yogisetiawan-eng-incv6-heater-play/rooms/15C/"><u>room 15 °C, original vs tuned</u></a></p><div class="viewer"><iframe src="../rooms/15C/" loading="lazy" title="3D viewer, room 15 °C"></iframe><p class="hint">Drag to rotate, scroll to zoom, click a wall for its temperature; buttons switch original / tuned / difference. <a href="../rooms/15C/" target="_blank">Open full screen</a>.</p></div>
+<h2 id="room-22-c">6.3 Room 22 °C</h2>
+<table>
+<colgroup>
+<col style="width: 35%" />
+<col style="width: 32%" />
+<col style="width: 32%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Quantity</strong></th>
+<th><strong>Original heaters (22.8 °C run)</strong></th>
+<th><strong>Tuned layout</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Air (°C)</td>
+<td>36.99</td>
+<td>37.00</td>
+</tr>
+<tr class="even">
+<td>Air-loop output</td>
+<td>6 %</td>
+<td>50 %</td>
+</tr>
+<tr class="odd">
+<td>Coldest chamber wall (°C)</td>
+<td>32.79</td>
+<td>35.58</td>
+</tr>
+<tr class="even">
+<td>Where</td>
+<td>back wall</td>
+<td>autoport door</td>
+</tr>
+<tr class="odd">
+<td>Wall below the limit</td>
+<td>35.9 %</td>
+<td>0.3 %</td>
+</tr>
+<tr class="even">
+<td>Mean distance from 37 °C (K)</td>
+<td>1.61</td>
+<td>0.58</td>
+</tr>
+<tr class="odd">
+<td>Heater power (W)</td>
+<td>111</td>
+<td>97</td>
+</tr>
+</tbody>
+</table>
+<p><img src="media/image10.png" style="width:6.10236in;height:6.27481in" /></p>
+<p><em>Fig. 6.2 — Room 22 °C: original heaters (top) and tuned layout (bottom).</em></p>
+<p>3D view: <a href="https://yogisetiawan-eng.github.io/yogisetiawan-eng-incv6-heater-play/rooms/22C/"><u>room 22 °C, original vs tuned</u></a></p><div class="viewer"><iframe src="../rooms/22C/" loading="lazy" title="3D viewer, room 22 °C"></iframe><p class="hint">Drag to rotate, scroll to zoom, click a wall for its temperature; buttons switch original / tuned / difference. <a href="../rooms/22C/" target="_blank">Open full screen</a>.</p></div>
+<h2 id="room-30-c">6.4 Room 30 °C</h2>
+<table>
+<colgroup>
+<col style="width: 35%" />
+<col style="width: 32%" />
+<col style="width: 32%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Quantity</strong></th>
+<th><strong>Original heaters</strong></th>
+<th><strong>Tuned layout</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Air (°C)</td>
+<td>42.88</td>
+<td>36.94</td>
+</tr>
+<tr class="even">
+<td>Air-loop output</td>
+<td>0 %</td>
+<td>100 %</td>
+</tr>
+<tr class="odd">
+<td>Coldest chamber wall (°C)</td>
+<td>38.02</td>
+<td>35.52</td>
+</tr>
+<tr class="even">
+<td>Where</td>
+<td>back wall</td>
+<td>autoport door</td>
+</tr>
+<tr class="odd">
+<td>Wall below the limit</td>
+<td>0.0 %</td>
+<td>0.5 %</td>
+</tr>
+<tr class="even">
+<td>Mean distance from 37 °C (K)</td>
+<td>5.28</td>
 <td>0.74</td>
+</tr>
+<tr class="odd">
+<td>Heater power (W)</td>
+<td>107</td>
 <td>30</td>
 </tr>
 </tbody>
 </table>
-<p><em>Air and coldest chamber wall (°C), share of the wall below 35.68 °C, mean distance of the wall from 37 °C, heater power (W). Red: below the limit. * original heaters at 22.8 °C: the run checked against the prototype readings.</em></p>
-<p>How to read the maps: every wall is drawn as seen from inside the chamber, unfolded around the back wall (top above, floor and water pan below, autoport and right walls at the sides); the inner glass door is on the right. White is 37 °C, blue colder, red warmer, same scale in every map. Hatched areas inside a black line are below 35.68 °C.</p>
-<h2 id="room-15-c">Room 15 °C</h2>
-<ul>
-<li><p><strong>Original:</strong> air 36.98 °C (air loop 44 %, door loop 100 %); coldest 32.17 °C; 11.2 % of the wall below the limit; 139 W.</p></li>
-<li><p><strong>Tuned:</strong> air 37.00 °C (air loop 50 %); coldest 35.28 °C; 3.4 % below the limit; 156 W.</p></li>
-</ul>
-<p><img src="media/image5.png" style="width:6.29921in;height:6.47722in" /></p>
-<p><em>Fig. 5.1 — Room 15 °C, original (top) and tuned (bottom). Original: coldest 32.17 °C, 11.2 % below the limit. Tuned: coldest 35.28 °C, 3.4 % of the wall below the limit (hatched), all above the dew point.</em></p>
-<p>3D view: <a href="https://yogisetiawan-eng.github.io/yogisetiawan-eng-incv6-heater-play/rooms/15C/"><u>room 15 °C, original vs tuned</u></a></p><div class="viewer"><iframe src="../rooms/15C/" loading="lazy" title="3D viewer, room 15 °C"></iframe><p class="hint">Drag to rotate, scroll to zoom, click a wall for its temperature; buttons switch original / tuned / difference. <a href="../rooms/15C/" target="_blank">Open full screen</a>.</p></div>
-<h2 id="room-22-c">Room 22 °C</h2>
-<ul>
-<li><p><strong>Original:</strong> air 36.99 °C (air loop 6 %, door loop 100 %); coldest 32.79 °C; 35.9 % of the wall below the limit; 111 W. (22.8 °C run)</p></li>
-<li><p><strong>Tuned:</strong> air 37.00 °C (air loop 50 %); coldest 35.58 °C; 0.3 % below the limit; 97 W.</p></li>
-</ul>
-<p><img src="media/image6.png" style="width:6.29921in;height:6.47722in" /></p>
-<p><em>Fig. 5.2 — Room 22 °C, original (top) and tuned (bottom). Original: coldest 32.79 °C, 35.9 % below the limit. Tuned: coldest 35.58 °C, 0.3 % of the wall below the limit (hatched), all above the dew point.</em></p>
-<p>3D view: <a href="https://yogisetiawan-eng.github.io/yogisetiawan-eng-incv6-heater-play/rooms/22C/"><u>room 22 °C, original vs tuned</u></a></p><div class="viewer"><iframe src="../rooms/22C/" loading="lazy" title="3D viewer, room 22 °C"></iframe><p class="hint">Drag to rotate, scroll to zoom, click a wall for its temperature; buttons switch original / tuned / difference. <a href="../rooms/22C/" target="_blank">Open full screen</a>.</p></div>
-<h2 id="room-30-c">Room 30 °C</h2>
-<ul>
-<li><p><strong>Original:</strong> air 42.88 °C (air loop 0 %, door loop 100 %); coldest 38.02 °C; 0.0 % of the wall below the limit; 107 W.</p></li>
-<li><p><strong>Tuned:</strong> air 36.94 °C (air loop 100 %); coldest 35.52 °C; 0.5 % below the limit; 30 W. The air-loop channel hit its simulated cap (twice the planned power); the real wire is sized for 15 °C and has more headroom.</p></li>
-</ul>
-<p><img src="media/image7.png" style="width:6.29921in;height:6.47722in" /></p>
-<p><em>Fig. 5.3 — Room 30 °C, original (top) and tuned (bottom). Original: air 42.9 °C, the always-on front heat overheats the chamber. Tuned: coldest 35.52 °C, 0.5 % of the wall below the limit (hatched), all above the dew point.</em></p>
+<p>The tuned air-loop channel reached its simulated cap (twice its planned power for this room); the real wire is sized for the 15 °C room and has more headroom.</p>
+<p><img src="media/image11.png" style="width:6.10236in;height:6.27481in" /></p>
+<p><em>Fig. 6.3 — Room 30 °C: original heaters (top) and tuned layout (bottom).</em></p>
 <p>3D view: <a href="https://yogisetiawan-eng.github.io/yogisetiawan-eng-incv6-heater-play/rooms/30C/"><u>room 30 °C, original vs tuned</u></a></p><div class="viewer"><iframe src="../rooms/30C/" loading="lazy" title="3D viewer, room 30 °C"></iframe><p class="hint">Drag to rotate, scroll to zoom, click a wall for its temperature; buttons switch original / tuned / difference. <a href="../rooms/30C/" target="_blank">Open full screen</a>.</p></div>
-<h1 id="settings-for-the-firmware-and-wiring">6. Settings for the firmware and wiring</h1>
+<h1 id="implementation">7. Implementation</h1>
+<h2 id="firmware-settings">7.1 Firmware settings</h2>
 <table>
 <colgroup>
+<col style="width: 10%" />
 <col style="width: 9%" />
-<col style="width: 9%" />
-<col style="width: 14%" />
-<col style="width: 11%" />
-<col style="width: 11%" />
-<col style="width: 14%" />
-<col style="width: 14%" />
-<col style="width: 14%" />
+<col style="width: 12%" />
+<col style="width: 10%" />
+<col style="width: 10%" />
+<col style="width: 15%" />
+<col style="width: 15%" />
+<col style="width: 15%" />
 </colgroup>
 <thead>
 <tr class="header">
@@ -267,196 +733,390 @@ nav a{margin-right:12px}
 </tr>
 </tbody>
 </table>
-<p><em>Setpoints (°C) of the closed loops and duties of the room-scheduled channels (at MOSFET 75 %). Between rooms the firmware interpolates linearly; outside 15–30 °C it holds the end value. The response to room temperature is not linear, so these come from a full run at each room.</em></p>
-<table>
+<p><em>Table 7 — Loop setpoints (°C) and duties of the room-scheduled channels at MOSFET 75 %. Between rooms interpolate linearly; outside 15–30 °C hold the end value.</em></p>
+<h2 id="heater-build-table">7.2 Heater build table</h2>
+<p>Only three wires are used: 5, 8 and 15 Ω/m. Power at 48 V = MOSFET² × duty × 48² / R. Every MOSFET starts at 75 % unless the table gives another value (flange legs: the wire length is fixed by the leg, so the MOSFET sets the power).</p>
+<table style="width:100%;">
 <colgroup>
+<col style="width: 5%" />
+<col style="width: 5%" />
+<col style="width: 26%" />
 <col style="width: 7%" />
 <col style="width: 7%" />
-<col style="width: 11%" />
-<col style="width: 9%" />
-<col style="width: 64%" />
+<col style="width: 7%" />
+<col style="width: 7%" />
+<col style="width: 7%" />
+<col style="width: 7%" />
+<col style="width: 8%" />
+<col style="width: 8%" />
 </colgroup>
 <thead>
 <tr class="header">
 <th><strong>Ch</strong></th>
 <th><strong>Zone</strong></th>
+<th><strong>Where</strong></th>
 <th><strong>W at 15 °C</strong></th>
-<th><strong>R (Ω)</strong></th>
-<th><strong>Wire</strong></th>
+<th><strong>Wire Ω/m</strong></th>
+<th><strong>Runs</strong></th>
+<th><strong>Per run m</strong></th>
+<th><strong>Total m</strong></th>
+<th><strong>Pitch mm</strong></th>
+<th><strong>R Ω</strong></th>
+<th><strong>MOSFET</strong></th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td>CH1</td>
 <td>Z5</td>
+<td>Back wall centre</td>
 <td>5.6</td>
+<td>5</td>
+<td>1</td>
+<td>5.42</td>
+<td>5.42</td>
+<td>54</td>
 <td>27.1</td>
-<td>5 Ω/m ×1: 5.42 m @ 54 mm</td>
+<td>75 %</td>
 </tr>
 <tr class="even">
 <td>CH1</td>
 <td>EBT</td>
+<td>Edge back-top</td>
 <td>2.2</td>
+<td>5</td>
+<td>1</td>
+<td>2.15</td>
+<td>2.15</td>
+<td>39</td>
 <td>10.8</td>
-<td>5 Ω/m ×1: 2.15 m @ 39 mm</td>
+<td>75 %</td>
 </tr>
 <tr class="odd">
 <td>CH1</td>
 <td>EBR</td>
+<td>Edge back-right</td>
 <td>2.8</td>
+<td>5</td>
+<td>1</td>
+<td>2.72</td>
+<td>2.72</td>
+<td>34</td>
 <td>13.6</td>
-<td>5 Ω/m ×1: 2.72 m @ 34 mm</td>
+<td>75 %</td>
 </tr>
 <tr class="even">
 <td>CH1</td>
 <td>EBL</td>
+<td>Edge back-left</td>
 <td>1.5</td>
+<td>5</td>
+<td>1</td>
+<td>1.44</td>
+<td>1.44</td>
+<td>59</td>
 <td>7.2</td>
-<td>5 Ω/m ×1: 1.44 m @ 59 mm</td>
+<td>75 %</td>
 </tr>
 <tr class="odd">
 <td>CH1</td>
 <td>Z10</td>
+<td>Bottom-back corner + back strip (EBB combined): corner radius</td>
 <td>2.9</td>
+<td>8</td>
+<td>2</td>
+<td>2.70</td>
+<td>5.40</td>
+<td>22</td>
 <td>13.7</td>
-<td>8 Ω/m ×2: corner radius 5.4 m @ 22 mm; back strip (was EBB) 1.44 m @ 42 mm</td>
+<td>75 %</td>
 </tr>
 <tr class="even">
+<td></td>
+<td></td>
+<td>back strip (was EBB)</td>
+<td></td>
+<td></td>
+<td></td>
+<td>0.72</td>
+<td>1.44</td>
+<td>42</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
 <td>CH2</td>
 <td>Z1</td>
+<td>Top wall centre</td>
 <td>3.6</td>
+<td>8</td>
+<td>1</td>
+<td>4.78</td>
+<td>4.78</td>
+<td>54</td>
 <td>38.2</td>
-<td>8 Ω/m ×1: 4.78 m @ 54 mm</td>
+<td>75 %</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>CH2</td>
 <td>Z3</td>
+<td>Right wall centre</td>
 <td>2.2</td>
+<td>5</td>
+<td>1</td>
+<td>4.73</td>
+<td>4.73</td>
+<td>70</td>
 <td>23.6</td>
-<td>5 Ω/m ×1: 4.73 m @ 70 mm</td>
+<td>75 %</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>CH2</td>
 <td>ETR</td>
+<td>Edge top-right</td>
 <td>1.0</td>
+<td>5</td>
+<td>1</td>
+<td>2.11</td>
+<td>2.11</td>
+<td>55</td>
 <td>10.5</td>
-<td>5 Ω/m ×1: 2.11 m @ 55 mm</td>
+<td>75 %</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>CH2</td>
 <td>ETL</td>
+<td>Edge top-left</td>
 <td>1.5</td>
+<td>5</td>
+<td>1</td>
+<td>3.24</td>
+<td>3.24</td>
+<td>39</td>
 <td>16.2</td>
-<td>5 Ω/m ×1: 3.24 m @ 39 mm</td>
+<td>75 %</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>CH2</td>
 <td>ELF</td>
+<td>Edge left-front</td>
 <td>1.8</td>
+<td>15</td>
+<td>1</td>
+<td>1.29</td>
+<td>1.29</td>
+<td>35</td>
 <td>19.3</td>
-<td>15 Ω/m ×1: 1.29 m @ 35 mm</td>
+<td>75 %</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>CH3</td>
 <td>Z4</td>
+<td>Bottom wall centre</td>
 <td>3.8</td>
+<td>15</td>
+<td>1</td>
+<td>7.90</td>
+<td>7.90</td>
+<td>30</td>
 <td>118.6</td>
-<td>15 Ω/m ×1: 7.9 m @ 30 mm</td>
+<td>75 %</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>CH3</td>
 <td>EDR</td>
+<td>Edge bottom-right</td>
 <td>0.1</td>
+<td>5</td>
+<td>2</td>
+<td>1.22</td>
+<td>2.44</td>
+<td>41</td>
 <td>3.0</td>
-<td>5 Ω/m ×2: 2.44 m @ 41 mm</td>
+<td>75 %</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>CH3</td>
 <td>EDF</td>
+<td>Edge bottom-front</td>
 <td>0.6</td>
+<td>15</td>
+<td>1</td>
+<td>1.32</td>
+<td>1.32</td>
+<td>22</td>
 <td>19.8</td>
-<td>15 Ω/m ×1: 1.32 m @ 22 mm</td>
+<td>75 %</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>CH3</td>
 <td>EDL</td>
+<td>Edge bottom-left</td>
 <td>0.1</td>
+<td>5</td>
+<td>3</td>
+<td>0.91</td>
+<td>2.74</td>
+<td>39</td>
 <td>1.5</td>
-<td>5 Ω/m ×3: 2.74 m @ 39 mm</td>
+<td>75 %</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>CH3</td>
 <td>Z6</td>
+<td>Autoport flange wire</td>
 <td>1.3</td>
+<td>15</td>
+<td>1</td>
+<td>2.74</td>
+<td>2.74</td>
+<td>37</td>
 <td>41.0</td>
-<td>15 Ω/m ×1: 2.74 m @ 37 mm</td>
+<td>75 %</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>CH4</td>
 <td>Z8</td>
+<td>Inner door panel</td>
 <td>6.2</td>
+<td>8</td>
+<td>2</td>
+<td>5.68</td>
+<td>11.37</td>
+<td>46</td>
 <td>22.8</td>
-<td>8 Ω/m ×2: 11.37 m @ 46 mm</td>
+<td>75 %</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>CH4</td>
 <td>Z8R</td>
+<td>Inner door panel right band</td>
 <td>11.0</td>
+<td>8</td>
+<td>1</td>
+<td>5.08</td>
+<td>5.08</td>
+<td>39</td>
 <td>40.7</td>
-<td>8 Ω/m ×1: 5.08 m @ 39 mm</td>
+<td>75 %</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>CH5</td>
 <td>Z7L</td>
+<td>Front flange return, left leg</td>
 <td>5.9</td>
-<td>183.7</td>
-<td>107 Ω/m, 2 passes × 0.86 m; or 15 Ω/m at MOSFET 28 %</td>
+<td>15</td>
+<td>2 passes</td>
+<td>1.72</td>
+<td>1.72</td>
+<td>16</td>
+<td>25.8</td>
+<td>28 %</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>CH6</td>
 <td>Z7T</td>
+<td>Front flange return, top leg</td>
 <td>27.4</td>
-<td>39.7</td>
-<td>30 Ω/m, 2 passes × 0.66 m; or 15 Ω/m at MOSFET 53 %</td>
+<td>15</td>
+<td>2 passes</td>
+<td>1.32</td>
+<td>1.32</td>
+<td>16</td>
+<td>19.8</td>
+<td>53 %</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>CH7</td>
 <td>Z7B</td>
+<td>Front flange return, bottom leg</td>
 <td>42.8</td>
-<td>25.4</td>
-<td>19 Ω/m, 2 passes × 0.66 m; or 15 Ω/m at MOSFET 66 %</td>
-</tr>
-<tr class="odd">
-<td>CH8</td>
-<td>Z7R</td>
-<td>31.5</td>
-<td>34.6</td>
-<td>20 Ω/m, 2 passes × 0.86 m; or 15 Ω/m at MOSFET 65 %</td>
+<td>15</td>
+<td>3 passes</td>
+<td>1.98</td>
+<td>1.98</td>
+<td>10</td>
+<td>29.7</td>
+<td>81 %</td>
 </tr>
 <tr class="even">
-<td>CH9</td>
-<td>Z11</td>
-<td>3.6</td>
-<td>301.4</td>
-<td>element 301 Ω (8 W at 100 %)</td>
+<td>CH8</td>
+<td>Z7R</td>
+<td>Front flange return, right leg</td>
+<td>31.5</td>
+<td>15</td>
+<td>2 passes</td>
+<td>1.72</td>
+<td>1.72</td>
+<td>16</td>
+<td>25.8</td>
+<td>65 %</td>
 </tr>
 <tr class="odd">
+<td>CH9</td>
+<td>Z11</td>
+<td>Autoport door top element</td>
+<td>3.6</td>
+<td>element</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>301</td>
+<td>75 %</td>
+</tr>
+<tr class="even">
 <td>CH10</td>
 <td>Z12</td>
+<td>Autoport door bottom element</td>
 <td>10.6</td>
-<td>102.3</td>
-<td>element 102 Ω (22 W at 100 %)</td>
+<td>element</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>102</td>
+<td>75 %</td>
 </tr>
 </tbody>
 </table>
-<p><em>Heater build table: wires sized so all heaters together can draw at most 360 W (budget 400 W); every MOSFET starts at 75 %, giving about 84 % duty in a 15 °C room.</em></p>
-<h1 id="open-items">7. Open items</h1>
+<p><em>Table 8 — Every zone's wire. Runs = parallel runs of the same wire (flange legs: passes along the leg return, in series). Total m = all runs together. Wires sized so all heaters together can draw at most 360 W (budget 400 W); about 84 % duty in a 15 °C room.</em></p>
+<table>
+<colgroup>
+<col style="width: 40%" />
+<col style="width: 60%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Wire</strong></th>
+<th><strong>Total length to install</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>5 Ω/m</td>
+<td>27.0 m</td>
+</tr>
+<tr class="even">
+<td>8 Ω/m</td>
+<td>28.1 m</td>
+</tr>
+<tr class="odd">
+<td>15 Ω/m</td>
+<td>20.0 m</td>
+</tr>
+<tr class="even">
+<td>Elements</td>
+<td>Z11, Z12 (autoport door)</td>
+</tr>
+</tbody>
+</table>
+<p><em>Table 9 — Wire to buy (before spare).</em></p>
+<h1 id="open-items">8. Open items</h1>
 <ul>
-<li><p><strong>Next step, running.</strong> Re-split the wire resistances inside each channel (same zones and wiring, one resistance set for all rooms). Predicted coldest wall 35.51 °C at 15 °C, 35.70 °C at 22 °C, 35.79 °C at 30 °C. Full verification runs are in progress; the next revision reports them.</p></li>
-<li><p>Front-flange legs (31 mm deep return, at most two passes): the bottom leg needs more length than two passes give (load above the 27.5 W/m of the original wire); a third pass or more length on that leg.</p></li>
-<li><p>Z11/Z12: a 15 W element gives at most 8.4 W at MOSFET 75 %; Z12 needs 12.6 W at 15 °C. MOSFET 100 % on those two channels or a larger element.</p></li>
-<li><p>15 °C margin: needs heat that reaches the glass and back wall, or less loss there.</p></li>
-<li><p>Steam vaporizer: the left tub wall reaches 64–66 °C next to it (floor about 42 °C); a standoff or insulation is needed. Worth checking by touch on the prototype.</p></li>
-<li><p>Bottom flange leg: measured 5.4 K colder than the model. The leg sizing uses the measurement; the likely cause, a base enclosure panel cooler than modelled near the flange, can be confirmed with one reading on the base panel under the bottom leg.</p></li>
+<li><p><strong>Bottom flange leg.</strong> Needs three passes of 15 Ω/m on its return to stay under 27.5 W/m; confirm the 31 mm return takes three passes. The likely cause of its large loss (base enclosure panel cooler than modelled) can be confirmed with one reading on the base panel under the bottom leg.</p></li>
+<li><p><strong>Autoport door elements.</strong> Z12 needs 10.6 W at 15 °C; a 15 W element gives at most 8.4 W at MOSFET 75 %, so MOSFET 100 % on that channel or a larger element.</p></li>
+<li><p><strong>15 °C margin.</strong> Needs heat closer to the cold spots (glass edge, back wall corners) or less loss there.</p></li>
+<li><p><strong>Steam vaporizer.</strong> The left tub wall reaches 64–66 °C next to it (floor about 42 °C): a standoff or insulation is needed; worth a touch check on the prototype.</p></li>
 </ul>
-</body></html>
+</main></div></body></html>
