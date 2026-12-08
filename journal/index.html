@@ -22,7 +22,7 @@ em{color:var(--mut);font-size:.93em}
 .viewer{margin:10px 0 26px}.viewer iframe{width:100%;height:600px;border:1px solid var(--line);border-radius:6px}
 .hint{font-size:.85em;color:var(--mut);margin:4px 0}a{color:var(--acc)}
 @media(max-width:900px){.wrap{display:block}aside{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line)}main{padding:18px}}
-</style></head><body><div class=wrap><aside><b>Contents</b><a class="l1" href="#summary">1. Summary</a><a class="l1" href="#requirement-and-acceptance">2. Requirement and acceptance</a><a class="l1" href="#method">3. Method</a><a class="l2" href="#why-elmer-fem">3.1 Why Elmer FEM</a><a class="l2" href="#from-cad-to-simulation">3.2 From CAD to simulation</a><a class="l2" href="#model-check-against-the-prototype">3.3 Model check against the prototype</a><a class="l1" href="#original-heater-layout-and-its-problem">4. Original heater layout and its problem</a><a class="l2" href="#where-the-heat-goes">4.1 Where the heat goes</a><a class="l2" href="#what-goes-wrong">4.2 What goes wrong</a><a class="l1" href="#tuned-layout">5. Tuned layout</a><a class="l2" href="#heater-zones-on-the-real-tub">5.1 Heater zones on the real tub</a><a class="l2" href="#control-structure">5.2 Control structure</a><a class="l2" href="#how-it-was-tuned">5.3 How it was tuned</a><a class="l1" href="#results">6. Results</a><a class="l2" href="#all-rooms">6.1 All rooms</a><a class="l2" href="#room-15-c">6.2 Room 15 °C</a><a class="l2" href="#room-22-c">6.3 Room 22 °C</a><a class="l2" href="#room-30-c">6.4 Room 30 °C</a><a class="l2" href="#front-flange-original-vs-tuned-22-c-room">6.5 Front flange: original vs tuned, 22 °C room</a><a class="l1" href="#implementation">7. Implementation</a><a class="l2" href="#firmware-settings">7.1 Firmware settings</a><a class="l2" href="#heater-build-table">7.2 Heater build table</a><a class="l2" href="#wiring-series-and-parallel">7.3 Wiring: series and parallel</a><a class="l2" href="#wire-to-install-on-the-tub">7.4 Wire to install on the tub</a><a class="l2" href="#power-of-every-zone-in-each-room">7.5 Power of every zone in each room</a><a class="l1" href="#open-items">8. Open items</a></aside><main><p><em>Research journal · rev 17 · 8 Dec 2026</em></p>
+</style></head><body><div class=wrap><aside><b>Contents</b><a class="l1" href="#summary">1. Summary</a><a class="l1" href="#requirement-and-acceptance">2. Requirement and acceptance</a><a class="l1" href="#method">3. Method</a><a class="l2" href="#why-elmer-fem">3.1 Why Elmer FEM</a><a class="l2" href="#from-cad-to-simulation">3.2 From CAD to simulation</a><a class="l2" href="#model-check-against-the-prototype">3.3 Model check against the prototype</a><a class="l1" href="#original-heater-layout-and-its-problem">4. Original heater layout and its problem</a><a class="l2" href="#where-the-heat-goes">4.1 Where the heat goes</a><a class="l2" href="#what-goes-wrong">4.2 What goes wrong</a><a class="l1" href="#tuned-layout">5. Tuned layout</a><a class="l2" href="#heater-zones-on-the-real-tub">5.1 Heater zones on the real tub</a><a class="l2" href="#control-structure">5.2 Control structure</a><a class="l2" href="#how-it-was-tuned">5.3 How it was tuned</a><a class="l1" href="#results">6. Results</a><a class="l2" href="#all-rooms">6.1 All rooms</a><a class="l2" href="#room-15-c">6.2 Room 15 °C</a><a class="l2" href="#room-22-c">6.3 Room 22 °C</a><a class="l2" href="#room-30-c">6.4 Room 30 °C</a><a class="l2" href="#front-flange-original-vs-tuned-22-c-room">6.5 Front flange: original vs tuned, 22 °C room</a><a class="l1" href="#implementation">7. Implementation</a><a class="l2" href="#firmware-settings">7.1 Firmware settings</a><a class="l2" href="#heater-build-table">7.2 Heater build table</a><a class="l2" href="#wiring-series-and-parallel">7.3 Wiring: series and parallel</a><a class="l2" href="#wire-to-install-on-the-tub">7.4 Wire to install on the tub</a><a class="l2" href="#power-of-every-zone-in-each-room">7.5 Power of every zone in each room</a><a class="l2" href="#wire-layout-on-the-real-tub-in-progress">7.6 Wire layout on the real tub (in progress)</a><a class="l1" href="#open-items">8. Open items</a></aside><main><p><em>Research journal · rev 18 · 8 December 2026</em></p>
 <table>
 <colgroup>
 <col style="width: 29%" />
@@ -1767,11 +1767,325 @@ em{color:var(--mut);font-size:.93em}
 </tbody>
 </table>
 <p><em>Table 11 — Average power each zone draws at steady state (chamber 37 °C) in each room, from the verified runs, and its share of the installed wattage. The rest is reserve for warm-up and door recovery.</em></p>
+<h2 id="wire-layout-on-the-real-tub-in-progress">7.6 Wire layout on the real tub (in progress)</h2>
+<p>Each zone's wire is laid out by a router on the real tub CAD, flattened zone by zone. The rules every layout must meet: (1) both ends of every run meet at one terminal, at the zone point nearest the front-left corner (electronics board); (2) at least 5 mm clearance from every hole and CAD part, 2 mm from sheet edges, and no crossing of any stiffener (the top-wall and bottom-tub stiffeners are 15 mm and 27 mm tall, Fig. 7.4); (3) uniform pitch, no two wire stretches closer than 0.85 × pitch, bends at least 10 mm radius, leads not crossing the wire; (4) coverage: less than 5 % of the zone farther from the wire than half the pitch that gives a 0.2 K dip (fin model of the 1 mm SS304 sheet), and the worst predicted dip at most 0.6 K; (5) the zone resistance exactly as specified.</p>
+<p>Full coverage with only the stock wire (5, 8 and 15 Ω/m) needed new zone resistances. Zones on one MOSFET are in series, so a zone's share of the channel power depends only on its resistance relative to the others. Each zone's resistance is therefore set to one channel scale × the tuned zone power: every zone keeps exactly the tuned power at 15, 22 and 30 °C room (the tune keeps the power ratios inside a channel the same in all rooms), and only the channel duty changes. No new temperature simulation is needed for this. Zones the tune gives almost no power (EDR 0.10 W, EDL 0.05 W at 15 °C) still get wire, in series with the left wall centre (Z2) on a reserve channel, normally off, so every part of the tub can be heated if needed. The bottom pan (Z9) keeps its own heater and sensor.</p>
+<p><img src="media/fig_cd3da07d8e.png" style="width:6.69291in;height:6.31446in" /></p>
+<p><em>Fig. 7.2 — Tub outer skin with the wire laid so far. Green: zone passes all five checks; orange: laid, a check still fails; red: still being solved. Blue wire belongs to a passing zone.</em></p>
+<table>
+<colgroup>
+<col style="width: 7%" />
+<col style="width: 10%" />
+<col style="width: 8%" />
+<col style="width: 13%" />
+<col style="width: 10%" />
+<col style="width: 11%" />
+<col style="width: 8%" />
+<col style="width: 11%" />
+<col style="width: 19%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Zone</strong></th>
+<th><strong>Channel</strong></th>
+<th><strong>Wire Ω/m</strong></th>
+<th><strong>Runs × m</strong></th>
+<th><strong>Zone R Ω</strong></th>
+<th><strong>Pitch</strong></th>
+<th><strong>Bare %</strong></th>
+<th><strong>Worst dip K</strong></th>
+<th><strong>Result</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Z5</td>
+<td>CH1 back group</td>
+<td>15</td>
+<td>2 × 5.01</td>
+<td>37.56</td>
+<td>28.0 mm</td>
+<td>1.1</td>
+<td>0.52</td>
+<td>pass</td>
+</tr>
+<tr class="even">
+<td>EBT</td>
+<td>CH1 back group</td>
+<td>5</td>
+<td>1 × 2.98</td>
+<td>14.92</td>
+<td>19.5 mm</td>
+<td>0.6</td>
+<td>0.37</td>
+<td>pass</td>
+</tr>
+<tr class="odd">
+<td>EBR</td>
+<td>CH1 back group</td>
+<td>5</td>
+<td>1 × 3.77</td>
+<td>18.85</td>
+<td>21.6 mm</td>
+<td>0.3</td>
+<td>0.49</td>
+<td>pass</td>
+</tr>
+<tr class="even">
+<td>EBL</td>
+<td>CH1 back group</td>
+<td>15</td>
+<td>2 × 1.32</td>
+<td>9.92</td>
+<td>19.4 mm</td>
+<td>15.4</td>
+<td>1.59</td>
+<td>laid, check fails</td>
+</tr>
+<tr class="odd">
+<td>Z10</td>
+<td>CH1 back group</td>
+<td>5</td>
+<td>1 × 3.80</td>
+<td>18.98</td>
+<td>22.0 mm</td>
+<td>3.5</td>
+<td>1.34</td>
+<td>laid, check fails</td>
+</tr>
+<tr class="even">
+<td>Z1</td>
+<td>CH2 top + sides</td>
+<td>5</td>
+<td>1 × 7.51</td>
+<td>37.57</td>
+<td>34.9 mm</td>
+<td>0.8</td>
+<td>0.22</td>
+<td>pass</td>
+</tr>
+<tr class="odd">
+<td>Z3</td>
+<td>CH2 top + sides</td>
+<td>8</td>
+<td>2 × 5.81</td>
+<td>23.25</td>
+<td>27.2 mm</td>
+<td>0.2</td>
+<td>0.26</td>
+<td>pass</td>
+</tr>
+<tr class="even">
+<td>ETR</td>
+<td>CH2 top + sides</td>
+<td>8</td>
+<td>2 × 2.60</td>
+<td>10.42</td>
+<td></td>
+<td></td>
+<td></td>
+<td>being solved</td>
+</tr>
+<tr class="odd">
+<td>ETL</td>
+<td>CH2 top + sides</td>
+<td>5</td>
+<td>1 × 3.20</td>
+<td>15.99</td>
+<td>19.3 mm</td>
+<td>18.5</td>
+<td>1.06</td>
+<td>laid, check fails</td>
+</tr>
+<tr class="even">
+<td>ELF</td>
+<td>CH2 top + sides</td>
+<td>15</td>
+<td>1 × 1.27</td>
+<td>19.05</td>
+<td></td>
+<td></td>
+<td></td>
+<td>being solved</td>
+</tr>
+<tr class="odd">
+<td>Z4</td>
+<td>CH3 floor group</td>
+<td>8</td>
+<td>1 × 3.27</td>
+<td>26.19</td>
+<td></td>
+<td></td>
+<td></td>
+<td>being solved</td>
+</tr>
+<tr class="even">
+<td>EDF</td>
+<td>CH3 floor group</td>
+<td>5</td>
+<td>1 × 0.88</td>
+<td>4.40</td>
+<td></td>
+<td></td>
+<td></td>
+<td>being solved</td>
+</tr>
+<tr class="odd">
+<td>Z6</td>
+<td>CH3 floor group</td>
+<td>8</td>
+<td>1 × 1.13</td>
+<td>9.07</td>
+<td></td>
+<td></td>
+<td></td>
+<td>being solved</td>
+</tr>
+<tr class="even">
+<td>EDR</td>
+<td>CH11 reserve</td>
+<td>8</td>
+<td>1 × 4.36</td>
+<td>34.88</td>
+<td>20.7 mm</td>
+<td>0.0</td>
+<td>0.02</td>
+<td>pass</td>
+</tr>
+<tr class="odd">
+<td>EDL</td>
+<td>CH11 reserve</td>
+<td>8</td>
+<td>1 × 4.79</td>
+<td>38.31</td>
+<td>20.6 mm</td>
+<td>0.0</td>
+<td>0.01</td>
+<td>pass</td>
+</tr>
+<tr class="even">
+<td>Z2</td>
+<td>CH11 reserve</td>
+<td>8</td>
+<td>1 × 8.37</td>
+<td>66.94</td>
+<td>19.9 mm</td>
+<td>0.0</td>
+<td>0.00</td>
+<td>pass</td>
+</tr>
+<tr class="odd">
+<td>Z8</td>
+<td>CH4 door panel</td>
+<td>8</td>
+<td>2 × 7.44</td>
+<td>29.74</td>
+<td>27.8 mm</td>
+<td>1.0</td>
+<td>0.50</td>
+<td>pass</td>
+</tr>
+<tr class="even">
+<td>Z8R</td>
+<td>CH4 door panel</td>
+<td>15</td>
+<td>1 × 3.55</td>
+<td>53.25</td>
+<td></td>
+<td></td>
+<td></td>
+<td>being solved</td>
+</tr>
+</tbody>
+</table>
+<p><em>Table 12 — Full-coverage wire per zone and the layout check result (8 Dec). Bare = share of the zone farther from the wire than the 0.2 K-dip half pitch. Flange legs are laid last (4 passes per leg, unchanged).</em></p>
+<table>
+<colgroup>
+<col style="width: 10%" />
+<col style="width: 41%" />
+<col style="width: 10%" />
+<col style="width: 12%" />
+<col style="width: 24%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Channel</strong></th>
+<th><strong>Zones (in series)</strong></th>
+<th><strong>R Ω</strong></th>
+<th><strong>W at 100 %</strong></th>
+<th><strong>Duty % at 15 / 22 / 30 °C room</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>CH1 back group</td>
+<td>Z5, EBT, EBR, EBL, Z10</td>
+<td>100.2</td>
+<td>23.0</td>
+<td>66 / 43 / 18</td>
+</tr>
+<tr class="even">
+<td>CH2 top + sides</td>
+<td>Z1, Z3, ETR, ETL, ELF</td>
+<td>106.3</td>
+<td>21.7</td>
+<td>47 / 29 / 2</td>
+</tr>
+<tr class="odd">
+<td>CH3 floor group</td>
+<td>Z4, EDF, Z6</td>
+<td>39.7</td>
+<td>58.1</td>
+<td>10 / 6 / 1</td>
+</tr>
+<tr class="even">
+<td>CH4 door panel</td>
+<td>Z8, Z8R</td>
+<td>83.0</td>
+<td>27.8</td>
+<td>62 / 46 / 16</td>
+</tr>
+<tr class="odd">
+<td>CH11 reserve</td>
+<td>EDR, EDL, Z2</td>
+<td>140.1</td>
+<td>16.4</td>
+<td>0 / 0 / 0</td>
+</tr>
+<tr class="even">
+<td>CH5–CH8</td>
+<td>flange legs Z7L, Z7T, Z7B, Z7R</td>
+<td>unchanged</td>
+<td>Table 7b</td>
+<td>Table 7b</td>
+</tr>
+<tr class="odd">
+<td>CH9, CH10</td>
+<td>autoport door elements Z11, Z12</td>
+<td>153.6 each</td>
+<td>15.0 each</td>
+<td>loops</td>
+</tr>
+</tbody>
+</table>
+<p><em>Table 13 — MOSFET channels with the full-coverage wire: 11 MOSFETs (10 in use, CH11 reserve). No two wall channels share the same 15 / 22 / 30 °C power ratios, so none can be merged without a power error; the highest channel current is 1.2 A at 48 V.</em></p>
+<p><img src="media/fig_217d805a70.png" style="width:5.90551in;height:5.90551in" /></p>
+<p><em>Fig. 7.3 — Top wall (Z1) as laid: one 5 Ω/m run folded so both ends meet at the terminal, lanes parallel to the stiffener rails, and the U-turns between bands taken round the rail ends (outside the zone, on the edge strips). Violet: stiffeners and parts; pink: holes; orange: bare area.</em></p>
+<p><img src="media/fig_d12f1227f7.png" style="width:5.51181in;height:2.20472in" /></p>
+<p><em>Fig. 7.4 — Section through one pair of top-wall stiffeners, to scale, with the 3 mm wire: the wire cannot cross them, so it goes round their ends.</em></p>
+<p><img src="media/fig_57a8f255ef.png" style="width:5.11811in;height:6.31666in" /></p>
+<p><em>Fig. 7.5 — Z5 as laid, with its check result.</em></p>
+<p><img src="media/fig_d8aceb2dd9.png" style="width:5.11811in;height:5.27013in" /></p>
+<p><em>Fig. 7.6 — Z3 as laid, with its check result.</em></p>
+<p><img src="media/fig_ca361327e3.png" style="width:5.11811in;height:5.7482in" /></p>
+<p><em>Fig. 7.7 — Z8 as laid, with its check result.</em></p>
+<p><img src="media/fig_f08fa44588.png" style="width:5.11811in;height:5.54645in" /></p>
+<p><em>Fig. 7.8 — Z2 as laid, with its check result.</em></p>
 <h1 id="open-items">8. Open items</h1>
 <ul>
 <li><p><strong>Flange legs.</strong> 4 passes of 15 Ω/m on each leg return (the earlier build used 4 passes, so the 31 mm return has room). The likely cause of the bottom leg's large loss (base enclosure panel cooler than modelled) can be confirmed with one reading on the base panel under the bottom leg.</p></li>
 <li><p><strong>Left wall centre (Z2).</strong> No heat is needed there in the verified runs: the left compartment (power supply and boards, 30 W estimated, and the 13.1 W vaporizer) keeps it warm. Because that heat is an estimate and a fan on the electronics would remove it, a 15 W wire (15 Ω/m, 10.24 m, about 21 mm pitch over the grey area of Fig. 4b) is installed on its own channel CH11, normally off; switch it on, on the air loop, if the left wall runs cold.</p></li>
-<li><p><strong>Auto wire layout (in progress).</strong> A router lays each zone's wire on the real tub CAD (both ends at the point nearest the front-left, 5 mm clearance to every hole and part, uniform pitch). It may pick a longer wire of lower ohm/m or more parallel runs at the same zone resistance, so power and balance do not change. Adopted so far, from passing layouts: Z5 8 Ω/m 2 × 4.62 m (30 mm pitch), Z3 5 Ω/m 2 × 6.47 m (20 mm), EBL 15 Ω/m 3 × 0.98 m (22 mm), EDR 5 Ω/m 3 × 1.26 m (24 mm). The edge strips, floor, autoport ring, door band and Z2 are still being solved; their wire is unchanged.</p></li>
+<li><p><strong>Wire layout (in progress).</strong> Section 7.6: the full-coverage wire (Tables 12, 13) replaces Tables 9 and 10 once every zone passes. Still being solved: the narrow edge strips with holes (ETR, ETL, ELF, EDF, EBL, Z10), the autoport ring (Z6), the door band with studs (Z8R), the floor between the bottom-tub stiffeners (Z4) and the flange legs.</p></li>
 <li><p><strong>Autoport door elements.</strong> Back to 15 W per door element, each on its own closed loop (Z12 draws 10.6 W in a 15 °C room).</p></li>
 <li><p><strong>15 °C margin.</strong> Needs heat closer to the cold spots (glass edge, back wall corners) or less loss there.</p></li>
 <li><p><strong>Steam vaporizer.</strong> The left tub wall reaches 64–66 °C next to it (floor about 42 °C): a standoff or insulation is needed; worth a touch check on the prototype.</p></li>
