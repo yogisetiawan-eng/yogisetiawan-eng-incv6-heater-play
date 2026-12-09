@@ -22,7 +22,7 @@ em{color:var(--mut);font-size:.93em}
 .viewer{margin:10px 0 26px}.viewer iframe{width:100%;height:600px;border:1px solid var(--line);border-radius:6px}
 .hint{font-size:.85em;color:var(--mut);margin:4px 0}a{color:var(--acc)}
 @media(max-width:900px){.wrap{display:block}aside{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line)}main{padding:18px}}
-</style></head><body><div class=wrap><aside><b>Contents</b><a class="l1" href="#summary">1. Summary</a><a class="l1" href="#requirement-and-acceptance">2. Requirement and acceptance</a><a class="l1" href="#method">3. Method</a><a class="l2" href="#why-elmer-fem">3.1 Why Elmer FEM</a><a class="l2" href="#from-cad-to-simulation">3.2 From CAD to simulation</a><a class="l2" href="#model-check-against-the-prototype">3.3 Model check against the prototype</a><a class="l1" href="#original-heater-layout-and-its-problem">4. Original heater layout and its problem</a><a class="l2" href="#where-the-heat-goes">4.1 Where the heat goes</a><a class="l2" href="#what-goes-wrong">4.2 What goes wrong</a><a class="l1" href="#tuned-layout">5. Tuned layout</a><a class="l2" href="#heater-zones-on-the-real-tub">5.1 Heater zones on the real tub</a><a class="l2" href="#control-structure">5.2 Control structure</a><a class="l2" href="#how-it-was-tuned">5.3 How it was tuned</a><a class="l1" href="#results">6. Results</a><a class="l2" href="#all-rooms">6.1 All rooms</a><a class="l2" href="#room-15-c">6.2 Room 15 °C</a><a class="l2" href="#room-22-c">6.3 Room 22 °C</a><a class="l2" href="#room-30-c">6.4 Room 30 °C</a><a class="l2" href="#front-flange-original-vs-tuned-22-c-room">6.5 Front flange: original vs tuned, 22 °C room</a><a class="l1" href="#implementation">7. Implementation</a><a class="l2" href="#firmware-settings">7.1 Firmware settings</a><a class="l2" href="#heater-build-table">7.2 Heater build table</a><a class="l2" href="#wiring-series-and-parallel">7.3 Wiring: series and parallel</a><a class="l2" href="#wire-to-install-on-the-tub">7.4 Wire to install on the tub</a><a class="l2" href="#power-of-every-zone-in-each-room">7.5 Power of every zone in each room</a><a class="l2" href="#wire-layout-on-the-real-tub">7.6 Wire layout on the real tub</a><a class="l1" href="#open-items">8. Open items</a></aside><main><p><em>Research journal · rev 25 · 9 December 2026</em></p>
+</style></head><body><div class=wrap><aside><b>Contents</b><a class="l1" href="#summary">1. Summary</a><a class="l1" href="#requirement-and-acceptance">2. Requirement and acceptance</a><a class="l1" href="#method">3. Method</a><a class="l2" href="#why-elmer-fem">3.1 Why Elmer FEM</a><a class="l2" href="#from-cad-to-simulation">3.2 From CAD to simulation</a><a class="l2" href="#model-check-against-the-prototype">3.3 Model check against the prototype</a><a class="l1" href="#original-heater-layout-and-its-problem">4. Original heater layout and its problem</a><a class="l2" href="#where-the-heat-goes">4.1 Where the heat goes</a><a class="l2" href="#what-goes-wrong">4.2 What goes wrong</a><a class="l1" href="#tuned-layout">5. Tuned layout</a><a class="l2" href="#heater-zones-on-the-real-tub">5.1 Heater zones on the real tub</a><a class="l2" href="#control-structure">5.2 Control structure</a><a class="l2" href="#how-it-was-tuned">5.3 How it was tuned</a><a class="l1" href="#results">6. Results</a><a class="l2" href="#all-rooms">6.1 All rooms</a><a class="l2" href="#room-15-c">6.2 Room 15 °C</a><a class="l2" href="#room-22-c">6.3 Room 22 °C</a><a class="l2" href="#room-30-c">6.4 Room 30 °C</a><a class="l2" href="#front-flange-original-vs-tuned-22-c-room">6.5 Front flange: original vs tuned, 22 °C room</a><a class="l1" href="#implementation">7. Implementation</a><a class="l2" href="#firmware-settings">7.1 Firmware settings</a><a class="l2" href="#heater-build-table">7.2 Heater build table</a><a class="l2" href="#wiring-series-and-parallel">7.3 Wiring: series and parallel</a><a class="l2" href="#wire-to-install-on-the-tub">7.4 Wire to install on the tub</a><a class="l2" href="#power-of-every-zone-in-each-room">7.5 Power of every zone in each room</a><a class="l2" href="#wire-layout-on-the-real-tub">7.6 Wire layout on the real tub</a><a class="l2" href="#installation-jigs">7.7 Installation jigs</a><a class="l1" href="#open-items">8. Open items</a></aside><main><p><em>Research journal · rev 26 · 9 December 2026</em></p>
 <table>
 <colgroup>
 <col style="width: 29%" />
@@ -2139,14 +2139,206 @@ em{color:var(--mut);font-size:.93em}
 <p>Flange legs (Z7L, Z7T, Z7B, Z7R). The gasket and door sit on the flange returns, so the legs are wrapped, not routed: 4 lengthwise passes of 15 Ω/m on each return, both ends at one end of the leg. The returns are 36–56 mm wide; 4 passes at about 9.7 mm pitch leave 6.7 mm between wires. Each pass is 849 mm on the 861 mm side legs (3.44 m, 51.6 Ω) and 649 mm on the 660 mm top and bottom legs (2.64 m, 39.6 Ω). At 48 V a leg gives at most 44.7 W (side) or 58.2 W (top, bottom), above the tuned 15 °C power (bottom 42.8 W, the highest). The U-turns at the leg ends are about 5 mm radius, tighter than the 10 mm used everywhere else; accepted for the legs, as on the earlier build.</p>
 <p><img src="media/fig_1e8365682a.png" style="width:5.90551in;height:2.08964in" /></p>
 <p><em>Fig. 7.24 — Flange leg return, to scale: 4 passes fit only with tight U-turns; with 10 mm turns the turns would cross.</em></p>
-<p>Installation jigs. Each wall zone has one laser-cut marking jig, 1 mm PETG, in one piece (it may run onto a neighbouring zone; the jigs go on one at a time), with its zone name and place cut through it. Windows 2 mm round every part on the skin let it drop over the parts and lift straight off; the wire line is cut as dashed slots to mark through. Each jig is set by what is on the tub: snug 0.5 mm windows round rigid parts (stiffeners, rails, bosses, the round port); datum edges where the jig is brought out to a real tub edge or sharp corner (the plain walls run about 65-70 mm past their zone borders before the corner, so those jigs reach past their zones); and fold lines on the sharp corners the back edge strips cross. Only Z8R also needs a pin in a real tub hole. The two autoport sleeve rings have wrap-round bands (691 × 50 mm): root edge on the flange face, ticks on the four sleeve corners, ring line 26 mm out. The laser files (DXF) and 1 mm plates (STEP, for Onshape) are in the private simulation repository, docs/jigs, with a README; the flange legs have no jig yet.</p>
+<h2 id="installation-jigs">7.7 Installation jigs</h2>
+<p>Each wall zone has one laser-cut marking jig in 1 mm PETG, in one piece. A jig may run onto a neighbouring zone, since the jigs go on one at a time. It drops over the parts on the skin through 2 mm windows, is set on the tub by what is already there, and carries the wire line as dashed slots: mark through the slots, lift the jig off, lay the wire on the line. Its zone name and place are cut through it, so every piece can be told apart straight off the laser. The laser files (DXF) and the 1 mm plates as STEP (for Onshape) are in the private simulation repository, docs/jigs, with a README; they are not published here.</p>
 <p><img src="media/fig_6e42663917.png" style="width:6.69291in;height:5.01969in" /></p>
 <p><em>Fig. 7.25 — Installation jigs, one piece per zone, name cut through. Red: marking slots; grey: parts on the skin; blue: references (snug window round a part, datum edge on a tub edge or corner); green: fold on a corner; yellow: terminal.</em></p>
+<p>Cutting.</p>
+<ul>
+<li><p><strong>Material:</strong> 1 mm PETG or PP: flexible, so the jig follows the radius corners and folds over the sharp corners and the door panel's side walls. The largest jig is Z8, 566 × 999 mm.</p></li>
+<li><p><strong>CUT (red):</strong> outline, windows round the parts, terminal hole, and the zone name as stencil letters (small bridges keep the inside of O, 4, 8 and R in place).</p></li>
+<li><p><strong>SLOT (blue):</strong> the wire line as slots 1.6 mm wide and 26.6 mm long with round ends, and 3.4 mm of uncut sheet between them, which keeps the jig in one piece (Fig. 7.26).</p></li>
+<li><p><strong>PERF (green):</strong> fold lines, perforated 4 mm cut / 4 mm gap.</p></li>
+<li><p><strong>ENGRAVE:</strong> optional: IN/OUT at the terminal, datum ticks, notes.</p></li>
+</ul>
+<p><img src="media/fig_d2f2a70090.png" style="width:6.29921in;height:3.14961in" /></p>
+<p><em>Fig. 7.26 — Jig slots, EDL jig: pink is the sheet, grey is cut through (the tub steel shows through). Each dash is a slot the marker tip goes through; the bridges are not cut.</em></p>
+<p>References. Each jig is set by what is on the tub, no extra tools, in this order:</p>
+<ul>
+<li><p><strong>Snug window round a part,</strong> 0.5 mm clear: a stiffener, a top-wall rail, a boss, a bracket or the round port. Push the jig down so the part sits in its window; two parts far apart fix it.</p></li>
+<li><p><strong>Datum edge on a real tub edge.</strong> Where a plain wall runs into a sharp corner or the sheet ends, the jig is brought out to that edge (round any parts) and its edge is butted against it. The walls run about 65-70 mm past their zone borders before the corner, so the plain-wall jigs are larger than their zones; the back wall (Z5) uses all four edges.</p></li>
+<li><p><strong>Fold on a corner.</strong> Where a jig crosses a sharp corner (EBT, EBR, Z10, EDF), fold it on the perforation and seat the fold on the corner. Shallow steps in the sheet (under 45°, the floor steps) need no fold: the PETG flexes over them.</p></li>
+<li><p><strong>Pin,</strong> only where nothing else gives two references: Z8R has one snug window and one pin hole cut to a real tub hole (push a drill bit of that size through both).</p></li>
+</ul>
+<p>The back-left edge strip (EBL) has no single clean corner line (a sloped band round the autoport sleeves); its jig uses two datum edges at its ends and is cut to its zone border along the long sides, which lie on that corner.</p>
+<p>Installing a zone.</p>
+<ul>
+<li><p>Clean and degrease the zone, outside the tub, insulation off.</p></li>
+<li><p>Put the jig on, name the right way up (the arrow on the label: UP on the walls, FRONT on the floor, top and back edges). Seat the references: parts in their snug windows, datum edges against the tub edge or corner, folds on the corner. Tape it down at the corners.</p></li>
+<li><p>Mark through every slot with a fine marker or paint marker (tip 1.2 mm or less, so it reaches the steel); mark the terminal through its hole.</p></li>
+<li><p>Lift the jig straight off, join the dashes, and lay the wire on the line from the terminal (U-turns at 10 mm radius; the flange legs about 5 mm). Tape it down and check the zone resistance against the label.</p></li>
+</ul>
+<table>
+<colgroup>
+<col style="width: 9%" />
+<col style="width: 15%" />
+<col style="width: 59%" />
+<col style="width: 15%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Jig</strong></th>
+<th><strong>Size (mm)</strong></th>
+<th><strong>References on the tub</strong></th>
+<th><strong>Name cut (mm)</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Z1</td>
+<td>584 × 692</td>
+<td>2 snug windows, 3 datum edges</td>
+<td>28</td>
+</tr>
+<tr class="even">
+<td>Z2</td>
+<td>541 × 705</td>
+<td>1 snug window, 4 datum edges</td>
+<td>28</td>
+</tr>
+<tr class="odd">
+<td>Z3</td>
+<td>678 × 721</td>
+<td>4 datum edges</td>
+<td>28</td>
+</tr>
+<tr class="even">
+<td>Z4</td>
+<td>584 × 699</td>
+<td>2 snug windows, 5 datum edges</td>
+<td>28</td>
+</tr>
+<tr class="odd">
+<td>Z5</td>
+<td>599 × 799</td>
+<td>6 datum edges</td>
+<td>28</td>
+</tr>
+<tr class="even">
+<td>Z6</td>
+<td>306 × 665</td>
+<td>2 snug windows, 1 datum edge</td>
+<td>8</td>
+</tr>
+<tr class="odd">
+<td>Z8</td>
+<td>566 × 999</td>
+<td>2 snug windows, 4 datum edges</td>
+<td>10</td>
+</tr>
+<tr class="even">
+<td>Z8R</td>
+<td>141 × 886</td>
+<td>1 snug window, 1 pin</td>
+<td>8</td>
+</tr>
+<tr class="odd">
+<td>Z10</td>
+<td>668 × 210</td>
+<td>2 snug windows, 1 datum edge, 1 corner fold</td>
+<td>8</td>
+</tr>
+<tr class="even">
+<td>EBT</td>
+<td>594 × 159</td>
+<td>2 datum edges, 1 corner fold</td>
+<td>6</td>
+</tr>
+<tr class="odd">
+<td>EBR</td>
+<td>173 × 796</td>
+<td>1 datum edge, 1 corner fold</td>
+<td>13</td>
+</tr>
+<tr class="even">
+<td>EBL</td>
+<td>208 × 714</td>
+<td>2 datum edges, zone border on the long sides</td>
+<td>8</td>
+</tr>
+<tr class="odd">
+<td>ETL</td>
+<td>699 × 333</td>
+<td>2 snug windows, 3 datum edges</td>
+<td>17</td>
+</tr>
+<tr class="even">
+<td>ETR</td>
+<td>699 × 281</td>
+<td>2 snug windows, 6 datum edges</td>
+<td>28</td>
+</tr>
+<tr class="odd">
+<td>ELF</td>
+<td>131 × 695</td>
+<td>1 snug window, 1 datum edge</td>
+<td>8</td>
+</tr>
+<tr class="even">
+<td>EDF</td>
+<td>559 × 95</td>
+<td>1 snug window, 1 corner fold</td>
+<td>17</td>
+</tr>
+<tr class="odd">
+<td>EDL</td>
+<td>699 × 289</td>
+<td>2 snug windows, 5 datum edges</td>
+<td>22</td>
+</tr>
+<tr class="even">
+<td>EDR</td>
+<td>698 × 268</td>
+<td>2 snug windows, 4 datum edges</td>
+<td>13</td>
+</tr>
+</tbody>
+</table>
+<p><em>Table 14 — Installation jigs as cut: size, how each is set on the tub, and the height of the cut zone name.</em></p>
+<p><img src="media/fig_e718b18782.png" style="width:5.90551in;height:3.39782in" /></p>
+<p><em>Fig. 7.27 — Z1 jig. Top wall: on two stiffener rails and three edges.</em></p>
+<p><img src="media/fig_1ea12f12c3.png" style="width:5.90551in;height:3.40042in" /></p>
+<p><em>Fig. 7.28 — Z2 jig. Left wall.</em></p>
+<p><img src="media/fig_b8ab26c878.png" style="width:5.90551in;height:3.40302in" /></p>
+<p><em>Fig. 7.29 — Z3 jig. Right wall: on four real wall edges.</em></p>
+<p><img src="media/fig_5a6d27cd76.png" style="width:5.90551in;height:3.39262in" /></p>
+<p><em>Fig. 7.30 — Z4 jig. Floor: on two stiffeners and the floor edges.</em></p>
+<p><img src="media/fig_cd58fe6687.png" style="width:5.90551in;height:3.39522in" /></p>
+<p><em>Fig. 7.31 — Z5 jig. Back wall: on all four wall edges.</em></p>
+<p><img src="media/fig_f665b86173.png" style="width:4.33071in;height:2.48792in" /></p>
+<p><em>Fig. 7.32 — Z6 jig. Autoport face: snug on both sleeve openings.</em></p>
+<p><img src="media/fig_c7676cfc8d.png" style="width:5.90551in;height:3.37971in" /></p>
+<p><em>Fig. 7.33 — Z8 jig. Door panel: side walls fold over the edges.</em></p>
+<p><img src="media/fig_f38504244c.png" style="width:4.33071in;height:2.48413in" /></p>
+<p><em>Fig. 7.34 — Z8R jig. Door right band: one snug window and one pin.</em></p>
+<p><img src="media/fig_8cf9cda508.png" style="width:5.90551in;height:1.45498in" /></p>
+<p><em>Fig. 7.35 — Z10 jig. Bottom-back corner: fold on the corner.</em></p>
+<p><img src="media/fig_6021a9bdb3.png" style="width:5.90551in;height:1.74512in" /></p>
+<p><em>Fig. 7.36 — EBT jig. Back-top edge: fold on the corner, datum edges at both ends.</em></p>
+<p><img src="media/fig_43ad801971.png" style="width:4.33071in;height:2.48224in" /></p>
+<p><em>Fig. 7.37 — EBR jig. Back-right edge: fold on the corner.</em></p>
+<p><img src="media/fig_9484ad54a7.png" style="width:4.33071in;height:2.48224in" /></p>
+<p><em>Fig. 7.38 — EBL jig. Back-left edge.</em></p>
+<p><img src="media/fig_3c1cb7ab95.png" style="width:5.90551in;height:2.66759in" /></p>
+<p><em>Fig. 7.39 — ETL jig. Top-left edge.</em></p>
+<p><img src="media/fig_42ba9e7ea1.png" style="width:5.90551in;height:2.83357in" /></p>
+<p><em>Fig. 7.40 — ETR jig. Top-right edge.</em></p>
+<p><img src="media/fig_e2f1b7a65c.png" style="width:4.33071in;height:2.48602in" /></p>
+<p><em>Fig. 7.41 — ELF jig. Left-front edge: name on a tab.</em></p>
+<p><img src="media/fig_daf376638a.png" style="width:5.90551in;height:1.04906in" /></p>
+<p><em>Fig. 7.42 — EDF jig. Bottom-front edge: fold on the corner.</em></p>
+<p><img src="media/fig_790e2f81d7.png" style="width:5.90551in;height:2.32018in" /></p>
+<p><em>Fig. 7.43 — EDL jig. Bottom-left edge.</em></p>
+<p><img src="media/fig_b14dc86c65.png" style="width:5.90551in;height:2.47924in" /></p>
+<p><em>Fig. 7.44 — EDR jig. Bottom-right edge.</em></p>
+<p><img src="media/fig_d760bf9dd8.png" style="width:6.69291in;height:2.67717in" /></p>
+<p><em>Fig. 7.45 — Autoport sleeve ring bands (691 × 50 mm), name cut through: root edge on the flange face, V-notch at the middle of the top side, blue ticks on the four sleeve corners, ring line 26 mm out, two leg slots where the face loop climbs onto the sleeve.</em></p>
+<p>The flange legs (Z7L, Z7T, Z7B, Z7R) have no jig yet: the 4-pass wraps have no flat layout stored.</p>
 <h1 id="open-items">8. Open items</h1>
 <ul>
 <li><p><strong>Flange legs.</strong> 4 passes of 15 Ω/m on each leg return (the earlier build used 4 passes, so the 31 mm return has room). The likely cause of the bottom leg's large loss (base enclosure panel cooler than modelled) can be confirmed with one reading on the base panel under the bottom leg.</p></li>
 <li><p><strong>Left wall centre (Z2).</strong> No heat is needed there in the verified runs: the left compartment (power supply and boards, 30 W estimated, and the 13.1 W vaporizer) keeps it warm. Because that heat is an estimate and a fan on the electronics would remove it, a 15 W wire (15 Ω/m, 10.24 m, about 21 mm pitch over the grey area of Fig. 4b) is installed on its own channel CH11, normally off; switch it on, on the air loop, if the left wall runs cold.</p></li>
-<li><p><strong>Wire layout.</strong> Section 7.6: the full-coverage wire (Tables 12, 13) replaces Tables 9 and 10. All 18 wall zones pass the five checks (Table 12), and no two zones' wires come within 10 mm of each other; the flange legs are wrapped (4 passes of 15 Ω/m, length, spacing and power checked). Installation jigs are drawn for all 18 zones and the sleeve rings (end of 7.6); the flange legs still need one. The door's right side wall strip under the door front panel (Z8R, 24 % bare in 3D) cannot take wire with 5 mm clearance.</p></li>
+<li><p><strong>Wire layout.</strong> Section 7.6: the full-coverage wire (Tables 12, 13) replaces Tables 9 and 10. All 18 wall zones pass the five checks (Table 12), and no two zones' wires come within 10 mm of each other; the flange legs are wrapped (4 passes of 15 Ω/m, length, spacing and power checked). Installation jigs are drawn for all 18 zones and the sleeve rings (7.7); the flange legs still need one. The door's right side wall strip under the door front panel (Z8R, 24 % bare in 3D) cannot take wire with 5 mm clearance.</p></li>
 <li><p><strong>Autoport door elements.</strong> Back to 15 W per door element, each on its own closed loop (Z12 draws 10.6 W in a 15 °C room).</p></li>
 <li><p><strong>15 °C margin.</strong> Needs heat closer to the cold spots (glass edge, back wall corners) or less loss there.</p></li>
 <li><p><strong>Steam vaporizer.</strong> The left tub wall reaches 64–66 °C next to it (floor about 42 °C): a standoff or insulation is needed; worth a touch check on the prototype.</p></li>
