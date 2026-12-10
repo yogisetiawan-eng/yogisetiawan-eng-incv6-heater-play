@@ -26,7 +26,7 @@ td.d6,tr:first-child td.d6,tr:nth-child(even) td.d6{background:#fff1b8}
 .d6m{color:#c2410c;font-weight:bold}
 mark{background:transparent;color:inherit}
 @media(max-width:900px){.wrap{display:block}aside{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line)}main{padding:18px}}
-</style></head><body><div class=wrap><aside><b>Contents</b><a class="l1" href="#summary">1. Summary</a><a class="l1" href="#requirement-and-acceptance">2. Requirement and acceptance</a><a class="l1" href="#method">3. Method</a><a class="l2" href="#why-elmer-fem">3.1 Why Elmer FEM</a><a class="l2" href="#from-cad-to-simulation">3.2 From CAD to simulation</a><a class="l2" href="#model-check-against-the-prototype">3.3 Model check against the prototype</a><a class="l1" href="#original-heater-layout-and-its-problem">4. Original heater layout and its problem</a><a class="l2" href="#where-the-heat-goes">4.1 Where the heat goes</a><a class="l2" href="#what-goes-wrong">4.2 What goes wrong</a><a class="l1" href="#tuned-layout">5. Tuned layout</a><a class="l2" href="#heater-zones-on-the-real-tub">5.1 Heater zones on the real tub</a><a class="l2" href="#control-structure">5.2 Control structure</a><a class="l2" href="#how-it-was-tuned">5.3 How it was tuned</a><a class="l1" href="#results">6. Results</a><a class="l2" href="#all-rooms">6.1 All rooms</a><a class="l2" href="#room-15-c">6.2 Room 15 °C</a><a class="l2" href="#room-22-c">6.3 Room 22 °C</a><a class="l2" href="#room-30-c">6.4 Room 30 °C</a><a class="l2" href="#front-flange-original-vs-tuned-22-c-room">6.5 Front flange: original vs tuned, 22 °C room</a><a class="l1" href="#implementation">7. Implementation</a><a class="l2" href="#firmware-settings">7.1 Firmware settings</a><a class="l2" href="#heater-build-table">7.2 Heater build table</a><a class="l2" href="#wiring-series-and-parallel">7.3 Wiring: series and parallel</a><a class="l2" href="#wire-to-install-on-the-tub">7.4 Wire to install on the tub</a><a class="l2" href="#power-of-every-zone-in-each-room">7.5 Power of every zone in each room</a><a class="l2" href="#wire-layout-on-the-real-tub">7.6 Wire layout on the real tub</a><a class="l2" href="#installation-jigs">7.7 Installation jigs</a><a class="l1" href="#open-items">8. Open items</a><a class="l1" href="#alternative-build-6-mosfet-outputs-r1r">9. Alternative build: 6 MOSFET outputs (R1r)</a><a class="l2" href="#what-differs-from-the-11-mosfet-build">9.0 What differs from the 11-MOSFET build</a><a class="l2" href="#summary-1">9.1 Summary</a><a class="l2" href="#heater-zones-on-the-tub">9.2 Heater zones on the tub</a><a class="l2" href="#electrical-wiring-series-parallel-and-the-resistor">9.3 Electrical wiring: series, parallel and the resistor</a><a class="l2" href="#wire-to-install-zone-by-zone">9.4 Wire to install, zone by zone</a><a class="l2" href="#controller-settings-and-power-in-each-room">9.5 Controller settings and power in each room</a><a class="l2" href="#wire-layout-on-the-tub">9.6 Wire layout on the tub</a><a class="l2" href="#installation-jigs-1">9.7 Installation jigs</a><a class="l2" href="#for-the-electronics-team">9.8 For the electronics team</a><a class="l2" href="#full-simulation-runs">9.9 Full simulation runs</a><a class="l2" href="#open-items-for-this-build">9.10 Open items for this build</a></aside><main><p><em>Research journal · rev 39 · 10 December 2026</em></p>
+</style></head><body><div class=wrap><aside><b>Contents</b><a class="l1" href="#summary">1. Summary</a><a class="l1" href="#requirement-and-acceptance">2. Requirement and acceptance</a><a class="l1" href="#method">3. Method</a><a class="l2" href="#why-elmer-fem">3.1 Why Elmer FEM</a><a class="l2" href="#from-cad-to-simulation">3.2 From CAD to simulation</a><a class="l2" href="#model-check-against-the-prototype">3.3 Model check against the prototype</a><a class="l1" href="#original-heater-layout-and-its-problem">4. Original heater layout and its problem</a><a class="l2" href="#where-the-heat-goes">4.1 Where the heat goes</a><a class="l2" href="#what-goes-wrong">4.2 What goes wrong</a><a class="l1" href="#tuned-layout">5. Tuned layout</a><a class="l2" href="#heater-zones-on-the-real-tub">5.1 Heater zones on the real tub</a><a class="l2" href="#control-structure">5.2 Control structure</a><a class="l2" href="#how-it-was-tuned">5.3 How it was tuned</a><a class="l1" href="#results">6. Results</a><a class="l2" href="#all-rooms">6.1 All rooms</a><a class="l2" href="#room-15-c">6.2 Room 15 °C</a><a class="l2" href="#room-22-c">6.3 Room 22 °C</a><a class="l2" href="#room-30-c">6.4 Room 30 °C</a><a class="l2" href="#front-flange-original-vs-tuned-22-c-room">6.5 Front flange: original vs tuned, 22 °C room</a><a class="l1" href="#implementation">7. Implementation</a><a class="l2" href="#firmware-settings">7.1 Firmware settings</a><a class="l2" href="#heater-build-table">7.2 Heater build table</a><a class="l2" href="#wiring-series-and-parallel">7.3 Wiring: series and parallel</a><a class="l2" href="#wire-to-install-on-the-tub">7.4 Wire to install on the tub</a><a class="l2" href="#power-of-every-zone-in-each-room">7.5 Power of every zone in each room</a><a class="l2" href="#wire-layout-on-the-real-tub">7.6 Wire layout on the real tub</a><a class="l2" href="#installation-jigs">7.7 Installation jigs</a><a class="l1" href="#open-items">8. Open items</a><a class="l1" href="#alternative-build-6-mosfet-outputs-r1r">9. Alternative build: 6 MOSFET outputs (R1r)</a><a class="l2" href="#what-differs-from-the-11-mosfet-build">9.0 What differs from the 11-MOSFET build</a><a class="l2" href="#summary-1">9.1 Summary</a><a class="l2" href="#heater-zones-on-the-tub">9.2 Heater zones on the tub</a><a class="l2" href="#electrical-wiring-series-parallel-and-the-resistor">9.3 Electrical wiring: series, parallel and the resistor</a><a class="l2" href="#wire-to-install-zone-by-zone">9.4 Wire to install, zone by zone</a><a class="l2" href="#controller-settings-and-power-in-each-room">9.5 Controller settings and power in each room</a><a class="l2" href="#wire-layout-on-the-tub">9.6 Wire layout on the tub</a><a class="l2" href="#installation-jigs-1">9.7 Installation jigs</a><a class="l2" href="#for-the-electronics-team">9.8 For the electronics team</a><a class="l2" href="#full-simulation-runs">9.9 Full simulation runs</a><a class="l2" href="#open-items-for-this-build">9.10 Open items for this build</a></aside><main><p><em>Research journal · rev 40 · 10 December 2026</em></p>
 <table>
 <colgroup>
 <col style="width: 29%" />
@@ -2634,8 +2634,8 @@ mark{background:transparent;color:inherit}
 <tr class="odd">
 <td>Z2, EDR, EDL</td>
 <td>reserve channel CH11, normally off</td>
-<td class="d6"><strong><span class="d6m">◆</span></strong> not connected: leads open and insulated</td>
-<td>9.2</td>
+<td class="d6"><strong><span class="d6m">◆</span></strong> planned fallback on M2: wired to the M2 terminals through a removable link, open by default</td>
+<td>9.3</td>
 </tr>
 <tr class="even">
 <td>Sensors used</td>
@@ -2690,7 +2690,7 @@ mark{background:transparent;color:inherit}
 </tr>
 <tr class="even">
 <td>Heated zones</td>
-<td class="d6"><strong><span class="d6m">◆</span></strong> 18 wall zones, 4 flange legs, 2 autoport door elements; Z2, EDR, EDL installed and left unconnected</td>
+<td class="d6"><strong><span class="d6m">◆</span></strong> 18 wall zones, 4 flange legs, 2 autoport door elements; Z2, EDR, EDL installed as a fallback string on M2 behind a removable link, open by default (9.3)</td>
 </tr>
 <tr class="odd">
 <td>Wire</td>
@@ -2715,14 +2715,14 @@ mark{background:transparent;color:inherit}
 </tbody>
 </table>
 <h2 id="heater-zones-on-the-tub">9.2 Heater zones on the tub</h2>
-<p>Each colour is one zone. Each label gives the zone, its output (M1–M6, or open for the unconnected zones), its power in a 15 °C room and its wire.</p>
-<p><img src="media/fig_271cd8bf6e.png" style="width:6.69291in;height:4.6242in" /></p>
+<p>Each colour is one zone. Each label gives the zone, its output (M1–M6; “M2 link” for the fallback zones, off while the link is open), its power in a 15 °C room and its wire.</p>
+<p><img src="media/fig_15eb10861b.png" style="width:6.69291in;height:4.6242in" /></p>
 <p><em>Fig. 9.1a — Heater zones of the 6-output build: back, right and top walls.</em></p>
-<p><img src="media/fig_6d7d24ef58.png" style="width:6.69291in;height:4.6242in" /></p>
+<p><img src="media/fig_d0259440d3.png" style="width:6.69291in;height:4.6242in" /></p>
 <p><em>Fig. 9.1b — Heater zones of the 6-output build: left (autoport) side and top.</em></p>
-<p><img src="media/fig_74b09782b3.png" style="width:6.69291in;height:4.6242in" /></p>
+<p><img src="media/fig_6e14ada534.png" style="width:6.69291in;height:4.6242in" /></p>
 <p><em>Fig. 9.1c — Heater zones of the 6-output build: front, doors removed.</em></p>
-<p><img src="media/fig_e1ed9c4604.png" style="width:6.69291in;height:4.6242in" /></p>
+<p><img src="media/fig_253a52de63.png" style="width:6.69291in;height:4.6242in" /></p>
 <p><em>Fig. 9.1d — Heater zones of the 6-output build: floor, from below.</em></p>
 <table>
 <colgroup>
@@ -2915,30 +2915,30 @@ mark{background:transparent;color:inherit}
 <tr class="even">
 <td>EDR</td>
 <td>Edge bottom-right</td>
-<td class="d6"><strong><span class="d6m">◆</span></strong> open (not connected)</td>
+<td class="d6"><strong><span class="d6m">◆</span></strong> M2, link open</td>
 <td>—</td>
 <td>630 × 157</td>
-<td class="d6"><strong><span class="d6m">◆</span></strong> not connected (11 MOSFET: reserve channel)</td>
+<td class="d6"><strong><span class="d6m">◆</span></strong> fallback string on M2 behind a link, open by default (11 MOSFET: reserve channel CH11, off)</td>
 </tr>
 <tr class="odd">
 <td>EDL</td>
 <td>Edge bottom-left</td>
-<td class="d6"><strong><span class="d6m">◆</span></strong> open (not connected)</td>
+<td class="d6"><strong><span class="d6m">◆</span></strong> M2, link open</td>
 <td>—</td>
 <td>631 × 169</td>
-<td class="d6"><strong><span class="d6m">◆</span></strong> not connected (11 MOSFET: reserve channel)</td>
+<td class="d6"><strong><span class="d6m">◆</span></strong> fallback string on M2 behind a link, open by default (11 MOSFET: reserve channel CH11, off)</td>
 </tr>
 <tr class="even">
 <td>Z2</td>
 <td>Left wall centre</td>
-<td class="d6"><strong><span class="d6m">◆</span></strong> open (not connected)</td>
+<td class="d6"><strong><span class="d6m">◆</span></strong> M2, link open</td>
 <td>—</td>
 <td>grey area ≈2200 cm² (Fig. 9.1b)</td>
-<td class="d6"><strong><span class="d6m">◆</span></strong> not connected (11 MOSFET: reserve channel)</td>
+<td class="d6"><strong><span class="d6m">◆</span></strong> fallback string on M2 behind a link, open by default (11 MOSFET: reserve channel CH11, off)</td>
 </tr>
 </tbody>
 </table>
-<p><em>Table 9.2 — Zones and the output each one is wired to. Open = wire installed on the tub with its two leads brought to the controller, but not connected to any output (spare, insulated ends). Patch = heated area of the zone (length × developed width, ±10 mm).</em></p>
+<p><em>Table 9.2 — Zones and the output each one is wired to. M2, link open = the fallback string (9.3): wired to the M2 terminals through a removable link that is left open unless the left wall runs cold. Patch = heated area of the zone (length × developed width, ±10 mm).</em></p>
 <h2 id="electrical-wiring-series-parallel-and-the-resistor">9.3 Electrical wiring: series, parallel and the resistor</h2>
 <ul>
 <li><p><strong>Strings.</strong> A string is a set of zones wired in series: one current flows through them and the power splits by each zone's resistance, so each zone must get exactly its wire and length (Table 9.4).</p></li>
@@ -2948,11 +2948,11 @@ mark{background:transparent;color:inherit}
 <li class="d6p"><p><mark><strong><span class="d6m">◆</span> Z11 resistor.</strong> Z11 needs about a third of Z12's power. A 120 Ω resistor (≥ 10 W) in series with Z11, on the controller side, sets that split on the shared output M6.</mark></p></li>
 <li><p><strong>Parallel runs inside a zone.</strong> Where a zone has 2 runs (∥ in Fig. 9.2), they are the same wire and length, laid side by side, each covering half the patch, joined at the zone's two terminals.</p></li>
 <li class="d6p"><p><mark><strong><span class="d6m">◆</span> Joins at the controller only.</strong> Every zone keeps its own two leads to the controller. Series joins inside a string and the parallel joins between strings are made at the controller terminals, so a string can be measured, and changed, without opening the machine.</mark></p></li>
-<li class="d6p"><p><mark><strong><span class="d6m">◆</span> Unconnected zones.</strong> Z2 (left wall centre), EDR and EDL are installed on their jigs with their leads brought to the controller, left open and insulated.</mark></p></li>
+<li class="d6p"><p><mark><strong><span class="d6m">◆</span> Fallback string on M2 (left wall and bottom edges).</strong> Z2 (left wall centre), EDR and EDL are installed on their jigs and wired in series (140.1 Ω) as a third parallel string on M2, through a removable link at the controller terminals. The link is open by default: the full runs need no heat there, because the left compartment (electronics, 30 W estimated, and the 13.1 W vaporizer) keeps the left wall warm. That heat is an estimate, not measured on the left wall, so the string is ready to use. With the link closed it takes 16.4 W at 100 % (Z2 7.9, EDR 4.1, EDL 4.5 W) and runs on the air loop, like the 11-MOSFET build's reserve channel; M2 then draws 1.14 A at 100 % (limit 1.21 A). Close it only if the left wall runs cold (test in 9.10): if the left compartment is as warm as estimated, the extra heat goes into the air, the air loop turns the other M2 zones down, and the coldest wall drops by about 0.81 / 0.59 / 0.25 K at 15 / 22 / 30 °C (planning model).</mark></p></li>
 <li><p><strong>Check after installing.</strong> Measure every zone and every string against Tables 9.3 and 9.4 (± 5 %) before connecting the controller.</p></li>
 </ul>
-<p><img src="media/fig_e1c3b8e98c.png" style="width:6.69291in;height:7.55197in" /></p>
-<p><em><strong>Fig. 9.2 — <span class="d6m">◆</span></strong> Wiring of the six outputs: strings in parallel from +48 V to the output's MOSFET; zones in series inside a string; each box gives the wire, runs × run length and the zone resistance.</em></p>
+<p><img src="media/fig_e20c7eadb2.png" style="width:6.69291in;height:8.16458in" /></p>
+<p><em><strong>Fig. 9.2 — <span class="d6m">◆</span></strong> Wiring of the six outputs: strings in parallel from +48 V to the output's MOSFET; dashed: the fallback string on M2 behind its open link; zones in series inside a string; each box gives the wire, runs × run length and the zone resistance.</em></p>
 <table>
 <colgroup>
 <col style="width: 7%" />
@@ -3012,6 +3012,15 @@ mark{background:transparent;color:inherit}
 <td></td>
 </tr>
 <tr class="odd">
+<td></td>
+<td class="d6"><strong><span class="d6m">◆</span></strong> fallback (link open)</td>
+<td>Z2 + EDR + EDL</td>
+<td>140.1</td>
+<td>0.343</td>
+<td>16.4</td>
+<td class="d6"><strong><span class="d6m">◆</span></strong> link closed: 1.14 A / 54.4 W</td>
+</tr>
+<tr class="even">
 <td>M3</td>
 <td>bottom leg</td>
 <td>Z7B</td>
@@ -3020,7 +3029,7 @@ mark{background:transparent;color:inherit}
 <td>58.2</td>
 <td>1.21 A / 58.2 W</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>M4</td>
 <td>right leg</td>
 <td>Z7R</td>
@@ -3029,7 +3038,7 @@ mark{background:transparent;color:inherit}
 <td>44.7</td>
 <td>0.93 A / 44.7 W</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>M5</td>
 <td class="d6"><strong><span class="d6m">◆</span></strong> top + left leg</td>
 <td>Z7T + Z7L</td>
@@ -3038,7 +3047,7 @@ mark{background:transparent;color:inherit}
 <td>47.9</td>
 <td>1.00 A / 47.9 W</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>M6</td>
 <td class="d6"><strong><span class="d6m">◆</span></strong> Z11 + 120 Ω</td>
 <td>Z11</td>
@@ -3047,7 +3056,7 @@ mark{background:transparent;color:inherit}
 <td>8.4</td>
 <td>0.49 A / 23.4 W</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td></td>
 <td class="d6"><strong><span class="d6m">◆</span></strong> Z12</td>
 <td>Z12</td>
@@ -3404,7 +3413,7 @@ mark{background:transparent;color:inherit}
 <td></td>
 </tr>
 <tr class="even">
-<td colspan="11" class="d6"><strong><span class="d6m">◆</span> Installed, not connected (leads to the controller, open and insulated)</strong></td>
+<td colspan="11" class="d6"><strong><span class="d6m">◆</span> M2 · fallback string, link open by default — 140.1 Ω · 0.343 A · 16.4 W at 100 % with the link closed</strong></td>
 </tr>
 <tr class="odd">
 <td>EDR</td>
@@ -3416,7 +3425,7 @@ mark{background:transparent;color:inherit}
 <td>4.36</td>
 <td>20</td>
 <td>34.88</td>
-<td>open</td>
+<td>4.09</td>
 <td></td>
 </tr>
 <tr class="even">
@@ -3429,7 +3438,7 @@ mark{background:transparent;color:inherit}
 <td>2.55</td>
 <td>22</td>
 <td>38.25</td>
-<td>open</td>
+<td>4.49</td>
 <td></td>
 </tr>
 <tr class="odd">
@@ -3442,7 +3451,7 @@ mark{background:transparent;color:inherit}
 <td>8.37</td>
 <td>20</td>
 <td>66.96</td>
-<td>open</td>
+<td>7.86</td>
 <td></td>
 </tr>
 </tbody>
@@ -4045,7 +4054,7 @@ mark{background:transparent;color:inherit}
 </tr>
 <tr class="even">
 <td>EDR</td>
-<td class="d6"><strong><span class="d6m">◆</span></strong> open</td>
+<td class="d6"><strong><span class="d6m">◆</span></strong> M2 link</td>
 <td>8</td>
 <td>1 × 4.36</td>
 <td>34.88</td>
@@ -4057,7 +4066,7 @@ mark{background:transparent;color:inherit}
 </tr>
 <tr class="odd">
 <td>EDL</td>
-<td class="d6"><strong><span class="d6m">◆</span></strong> open</td>
+<td class="d6"><strong><span class="d6m">◆</span></strong> M2 link</td>
 <td>15</td>
 <td>1 × 2.55</td>
 <td>38.25</td>
@@ -4069,7 +4078,7 @@ mark{background:transparent;color:inherit}
 </tr>
 <tr class="even">
 <td>Z2</td>
-<td class="d6"><strong><span class="d6m">◆</span></strong> open</td>
+<td class="d6"><strong><span class="d6m">◆</span></strong> M2 link</td>
 <td>8</td>
 <td>1 × 8.37</td>
 <td>66.96</td>
@@ -4098,7 +4107,7 @@ mark{background:transparent;color:inherit}
 <p><img src="media/fig_57a8f255ef.png" style="width:5.70866in;height:7.0455in" /></p>
 <p><em>Fig. 9.9 — Back wall (Z5), two parallel runs. Output M1.</em></p>
 <p><img src="media/fig_160796b391.png" style="width:4.92126in;height:5.33312in" /></p>
-<p><em>Fig. 9.10 — Left wall (Z2), not connected.</em></p>
+<p><em>Fig. 9.10 — Left wall (Z2), fallback string on M2 (link open by default).</em></p>
 <p><img src="media/fig_a612be9130.png" style="width:5.70866in;height:6.02538in" /></p>
 <p><em>Fig. 9.11 — Door inner panel (Z8), two runs; the side walls are opened out flat round the edge. Output M1.</em></p>
 <p><img src="media/fig_b6581f09d9.png" style="width:4.92126in;height:9.62051in" /></p>
@@ -4124,9 +4133,9 @@ mark{background:transparent;color:inherit}
 <p><img src="media/fig_8c4ee8dc8c.png" style="width:4.92126in;height:2.22276in" /></p>
 <p><em><strong>Fig. 9.22 — Edge bottom-front (EDF): one rectangular loop. Output M2. <span class="d6m">◆</span></strong> Laid with 15 Ω/m in this build.</em></p>
 <p><img src="media/fig_59e21a0647.png" style="width:4.92126in;height:3.16689in" /></p>
-<p><em>Fig. 9.23 — Edge bottom-left (EDL), not connected: two straight serpentine bands, 15 Ω/m × 2.55 m (the same 38.31 Ω as the 8 Ω/m spec). The floor wire (Z4) runs along its bottom strip, so the 8 Ω/m length no longer fitted at a 20 mm pitch.</em></p>
+<p><em>Fig. 9.23 — Edge bottom-left (EDL), fallback string on M2 (link open by default): two straight serpentine bands, 15 Ω/m × 2.55 m (the same 38.31 Ω as the 8 Ω/m spec). The floor wire (Z4) runs along its bottom strip, so the 8 Ω/m length no longer fitted at a 20 mm pitch.</em></p>
 <p><img src="media/fig_e3dd96ac20.png" style="width:4.92126in;height:2.96504in" /></p>
-<p><em>Fig. 9.24 — Edge bottom-right (EDR), not connected: straight lanes, both leads brought down the right edge to the corner terminal.</em></p>
+<p><em>Fig. 9.24 — Edge bottom-right (EDR), fallback string on M2 (link open by default): straight lanes, both leads brought down the right edge to the corner terminal.</em></p>
 <p>Flange legs. The gasket and door sit on the flange returns, so the legs are wrapped, not routed: lengthwise passes along each return, both ends at one end of the leg. Top, bottom and right legs: 4 passes of 15 Ω/m at about 9.7 mm pitch (2.64 m, 39.6 Ω on the 660 mm top and bottom legs; 3.44 m, 51.6 Ω on the 861 mm side leg). The U-turns at the leg ends are about 5 mm radius.</p>
 <p class="d6p"><mark><strong><span class="d6m">◆</span></strong> Left leg (Z7L): 2 passes of 5 Ω/m, 1.70 m, 8.5 Ω (11 MOSFET: 4 passes of 15 Ω/m). Proposed placement, to be confirmed: the two passes at a quarter and three quarters of the return's width, so the heat spreads over the return.</mark></p>
 <p><img src="media/fig_1e8365682a.png" style="width:5.90551in;height:2.08964in" /></p>
@@ -4411,7 +4420,7 @@ mark{background:transparent;color:inherit}
 <td>460 × 506</td>
 <td>flat</td>
 <td>279</td>
-<td>open</td>
+<td>M2 link</td>
 </tr>
 <tr class="odd">
 <td>Z3</td>
@@ -4516,14 +4525,14 @@ mark{background:transparent;color:inherit}
 <td>525 × 238</td>
 <td>1 (1 radius, 0 brake)</td>
 <td>81</td>
-<td>open</td>
+<td>M2 link</td>
 </tr>
 <tr class="even">
 <td>EDR</td>
 <td>598 × 197</td>
 <td>1 (1 radius, 0 brake)</td>
 <td>123</td>
-<td>open</td>
+<td>M2 link</td>
 </tr>
 </tbody>
 </table>
@@ -4578,6 +4587,7 @@ mark{background:transparent;color:inherit}
 <h2 id="for-the-electronics-team">9.8 For the electronics team</h2>
 <ul>
 <li class="d6p"><p><mark><strong><span class="d6m">◆</span></strong> Six heater outputs at 48 V. Current per output at full power: M1 1.06 A, M2 0.79 A, M3 1.21 A, M4 0.93 A, M5 1.00 A, M6 0.49 A; 5.5 A for all six.</mark></p></li>
+<li class="d6p"><p><mark><strong><span class="d6m">◆</span></strong> M2 fallback string (Z2 + EDR + EDL, 140.1 Ω): its two leads end on the M2 terminal block with a removable link (jumper), open as built. With the link closed M2 draws 1.14 A at full power: size the M2 fuse and wiring for that current.</mark></p></li>
 <li class="d6p"><p><mark><strong><span class="d6m">◆</span></strong> M1, M2 and M6 each carry two strings joined in parallel at the controller terminals; M3, M4 and M5 are single series strings (M5: top leg + left leg).</mark></p></li>
 <li class="d6p"><p><mark><strong><span class="d6m">◆</span></strong> Resistor: 120 Ω ± 5 %, 10 W or more (3.7 W at full output), on metal, away from the sensor electronics, in series with Z11 only.</mark></p></li>
 <li class="d6p"><p><mark><strong><span class="d6m">◆</span></strong> Sensors: sensor_1 (chamber air) for M2; one mid-leg sensor on each of the bottom, right and top flange legs for M3, M4, M5; the Z12 door sensor for M6. M1 runs from the room temperature.</mark></p></li>
@@ -4677,6 +4687,7 @@ mark{background:transparent;color:inherit}
 <li class="d6p"><p><mark><strong><span class="d6m">◆</span> Left flange leg.</strong> Placement of the two 5 Ω/m passes on the left leg return, to confirm.</mark></p></li>
 <li><p><strong>15 °C margin.</strong> Not reached (0.09 K of the 0.6 K needed), as in the 11-output build.</p></li>
 <li class="d6p"><p><mark><strong><span class="d6m">◆</span> Right wall at 30 °C.</strong> 330 cm² below the margin; the cause is not checked yet.</mark></p></li>
+<li class="d6p"><p><mark><strong><span class="d6m">◆</span> Fallback link on M2 (Z2, EDR, EDL).</strong> Decide on the prototype: in a 15 °C room, at steady state with the electronics running as in use (fan on), read the left wall centre (Z2 area). At or above 35.68 °C: leave the link open. Below: close the link. The planning-model numbers in 9.3 assume the 30 W electronics estimate; a full run with a lower electronics heat would show how much the left wall depends on it.</mark></p></li>
 <li><p><strong>Flange legs.</strong> No jig; wrapped by hand.</p></li>
 </ul>
 </main></div></body></html>
