@@ -26,7 +26,7 @@ td.d6,tr:first-child td.d6,tr:nth-child(even) td.d6{background:#fff1b8}
 .d6m{color:#c2410c;font-weight:bold}
 mark{background:transparent;color:inherit}
 @media(max-width:900px){.wrap{display:block}aside{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line)}main{padding:18px}}
-</style></head><body><div class=wrap><aside><b>Contents</b><a class="l1" href="#summary">1. Summary</a><a class="l1" href="#requirement-and-acceptance">2. Requirement and acceptance</a><a class="l1" href="#method">3. Method</a><a class="l2" href="#why-elmer-fem">3.1 Why Elmer FEM</a><a class="l2" href="#from-cad-to-simulation">3.2 From CAD to simulation</a><a class="l2" href="#model-check-against-the-prototype">3.3 Model check against the prototype</a><a class="l1" href="#original-heater-layout-and-its-problem">4. Original heater layout and its problem</a><a class="l2" href="#where-the-heat-goes">4.1 Where the heat goes</a><a class="l2" href="#what-goes-wrong">4.2 What goes wrong</a><a class="l1" href="#tuned-layout">5. Tuned layout</a><a class="l2" href="#heater-zones-on-the-real-tub">5.1 Heater zones on the real tub</a><a class="l2" href="#control-structure">5.2 Control structure</a><a class="l2" href="#how-it-was-tuned">5.3 How it was tuned</a><a class="l1" href="#results">6. Results</a><a class="l2" href="#all-rooms">6.1 All rooms</a><a class="l2" href="#room-15-c">6.2 Room 15 °C</a><a class="l2" href="#room-22-c">6.3 Room 22 °C</a><a class="l2" href="#room-30-c">6.4 Room 30 °C</a><a class="l2" href="#front-flange-original-vs-tuned-22-c-room">6.5 Front flange: original vs tuned, 22 °C room</a><a class="l1" href="#implementation">7. Implementation</a><a class="l2" href="#firmware-settings">7.1 Firmware settings</a><a class="l2" href="#heater-build-table">7.2 Heater build table</a><a class="l2" href="#wiring-series-and-parallel">7.3 Wiring: series and parallel</a><a class="l2" href="#wire-to-install-on-the-tub">7.4 Wire to install on the tub</a><a class="l2" href="#power-of-every-zone-in-each-room">7.5 Power of every zone in each room</a><a class="l2" href="#wire-layout-on-the-real-tub">7.6 Wire layout on the real tub</a><a class="l2" href="#installation-jigs">7.7 Installation jigs</a><a class="l1" href="#open-items">8. Open items</a><a class="l1" href="#alternative-build-6-mosfet-outputs-r1r">9. Alternative build: 6 MOSFET outputs (R1r)</a><a class="l2" href="#what-differs-from-the-11-mosfet-build">9.0 What differs from the 11-MOSFET build</a><a class="l2" href="#summary-1">9.1 Summary</a><a class="l2" href="#heater-zones-on-the-tub">9.2 Heater zones on the tub</a><a class="l2" href="#electrical-wiring-series-parallel-and-the-resistor">9.3 Electrical wiring: series, parallel and the resistor</a><a class="l2" href="#wire-to-install-zone-by-zone">9.4 Wire to install, zone by zone</a><a class="l2" href="#controller-settings-and-power-in-each-room">9.5 Controller settings and power in each room</a><a class="l2" href="#wire-layout-on-the-tub">9.6 Wire layout on the tub</a><a class="l2" href="#installation-jigs-1">9.7 Installation jigs</a><a class="l2" href="#for-the-electronics-team">9.8 For the electronics team</a><a class="l2" href="#full-simulation-runs">9.9 Full simulation runs</a><a class="l2" href="#open-items-for-this-build">9.10 Open items for this build</a></aside><main><p><em>Research journal · rev 40 · 10 December 2026</em></p>
+</style></head><body><div class=wrap><aside><b>Contents</b><a class="l1" href="#summary">1. Summary</a><a class="l1" href="#requirement-and-acceptance">2. Requirement and acceptance</a><a class="l1" href="#method">3. Method</a><a class="l2" href="#why-elmer-fem">3.1 Why Elmer FEM</a><a class="l2" href="#from-cad-to-simulation">3.2 From CAD to simulation</a><a class="l2" href="#model-check-against-the-prototype">3.3 Model check against the prototype</a><a class="l1" href="#original-heater-layout-and-its-problem">4. Original heater layout and its problem</a><a class="l2" href="#where-the-heat-goes">4.1 Where the heat goes</a><a class="l2" href="#what-goes-wrong">4.2 What goes wrong</a><a class="l1" href="#tuned-layout">5. Tuned layout</a><a class="l2" href="#heater-zones-on-the-real-tub">5.1 Heater zones on the real tub</a><a class="l2" href="#control-structure">5.2 Control structure</a><a class="l2" href="#how-it-was-tuned">5.3 How it was tuned</a><a class="l1" href="#results">6. Results</a><a class="l2" href="#all-rooms">6.1 All rooms</a><a class="l2" href="#room-15-c">6.2 Room 15 °C</a><a class="l2" href="#room-22-c">6.3 Room 22 °C</a><a class="l2" href="#room-30-c">6.4 Room 30 °C</a><a class="l2" href="#front-flange-original-vs-tuned-22-c-room">6.5 Front flange: original vs tuned, 22 °C room</a><a class="l1" href="#implementation">7. Implementation</a><a class="l2" href="#firmware-settings">7.1 Firmware settings</a><a class="l2" href="#heater-build-table">7.2 Heater build table</a><a class="l2" href="#wiring-series-and-parallel">7.3 Wiring: series and parallel</a><a class="l2" href="#wire-to-install-on-the-tub">7.4 Wire to install on the tub</a><a class="l2" href="#power-of-every-zone-in-each-room">7.5 Power of every zone in each room</a><a class="l2" href="#wire-layout-on-the-real-tub">7.6 Wire layout on the real tub</a><a class="l2" href="#installation-jigs">7.7 Installation jigs</a><a class="l1" href="#open-items">8. Open items</a><a class="l1" href="#alternative-build-6-mosfet-outputs-r1r">9. Alternative build: 6 MOSFET outputs (R1r)</a><a class="l2" href="#what-differs-from-the-11-mosfet-build">9.0 What differs from the 11-MOSFET build</a><a class="l2" href="#summary-1">9.1 Summary</a><a class="l2" href="#heater-zones-on-the-tub">9.2 Heater zones on the tub</a><a class="l2" href="#electrical-wiring-series-parallel-and-the-resistor">9.3 Electrical wiring: series, parallel and the resistor</a><a class="l2" href="#wire-to-install-zone-by-zone">9.4 Wire to install, zone by zone</a><a class="l2" href="#controller-settings-and-power-in-each-room">9.5 Controller settings and power in each room</a><a class="l2" href="#wire-layout-on-the-tub">9.6 Wire layout on the tub</a><a class="l2" href="#installation-jigs-1">9.7 Installation jigs</a><a class="l2" href="#for-the-electronics-team">9.8 For the electronics team</a><a class="l2" href="#full-simulation-runs">9.9 Full simulation runs</a><a class="l2" href="#open-items-for-this-build">9.10 Open items for this build</a></aside><main><p><em>Research journal · rev 41 · 10 December 2026</em></p>
 <table>
 <colgroup>
 <col style="width: 29%" />
@@ -2650,18 +2650,24 @@ mark{background:transparent;color:inherit}
 <td>9.4</td>
 </tr>
 <tr class="even">
+<td>Jigs Z4, EDF, Z6</td>
+<td>INCV6-HJ-&lt;zone&gt;-AL13, engraved 5 ohm/m and its resistance</td>
+<td class="d6"><strong><span class="d6m">◆</span></strong> INCV6-HJ-&lt;zone&gt;-AL13-6M: the same laser cut, engraved 15 ohm/m and its resistance; engraving cleaned</td>
+<td>9.7</td>
+</tr>
+<tr class="odd">
 <td>Wire to buy</td>
 <td>5 Ω/m 34.7 m, 8 Ω/m 41.6 m, 15 Ω/m 28.3 m</td>
 <td class="d6"><strong><span class="d6m">◆</span></strong> 5 Ω/m 27.0 m, 8 Ω/m 41.6 m, 15 Ω/m 34.2 m</td>
 <td>9.4</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>Coldest wall, 15 / 22 / 30 °C</td>
 <td>35.28 / 35.58 / 35.52 °C</td>
 <td class="d6"><strong><span class="d6m">◆</span></strong> 35.18 / 35.48 / 35.58 °C</td>
 <td>9.9</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>Wall below the margin, 15 / 22 / 30 °C</td>
 <td>875 / 57 / 112 cm²</td>
 <td class="d6"><strong><span class="d6m">◆</span></strong> 1351 / 156 / 471 cm²</td>
@@ -2670,7 +2676,7 @@ mark{background:transparent;color:inherit}
 </tbody>
 </table>
 <p><em>Table 9.1 — Differences between the two builds.</em></p>
-<p>The same in both builds: every wire route and pitch, the 18 aluminium jigs and the Z6 sleeve bands, the wire of all other zones, the top, bottom and right flange legs, the two 15 W door elements, the bottom pan heater, the 48 V supply.</p>
+<p>The same in both builds: every wire route and pitch, the cut of all 18 aluminium jigs (15 of them shared as they are) and the Z6 sleeve bands, the wire of all other zones, the top, bottom and right flange legs, the two 15 W door elements, the bottom pan heater, the 48 V supply.</p>
 <h2 id="summary-1">9.1 Summary</h2>
 <table>
 <colgroup>
@@ -4141,7 +4147,7 @@ mark{background:transparent;color:inherit}
 <p><img src="media/fig_1e8365682a.png" style="width:5.90551in;height:2.08964in" /></p>
 <p><em>Fig. 9.25 — Flange leg return with 4 passes, to scale (top, bottom and right legs): the passes fit only with tight U-turns.</em></p>
 <h2 id="installation-jigs-1">9.7 Installation jigs</h2>
-<p><em>The jigs are the same as in the 11-MOSFET build; nothing in this section differs except the output each zone is wired to (Table 9.10).</em></p>
+<p class="d6p"><mark><strong><span class="d6m">◆</span></strong> Three jigs have their own 6-MOSFET version: Z4, EDF and Z6 (part number INCV6-HJ-&lt;zone&gt;-AL13-6M). Their laser cut is the same as the shared jig, entity by entity (outline, windows, slots, bending marks, bend table, Onshape part); only the engraving differs: the part number and the wire line, which gives the 15 Ω/m wire and the zone resistance the installer checks (Z4 78.57 Ω, EDF 13.20 Ω, Z6 49.34 Ω). On these three the engraving is also clean: every engraved text on the metal, at least 2 mm from the edge and 1 mm from every slot, window, hole, bending mark and other engraving, and off the bend bands. Files: docs/jigs_al_6mos in the private repository. The other 15 jigs are shared with the 11-MOSFET build as they are.</mark></p>
 <p>Each wall zone has one marking jig, laser cut from 1.3 mm aluminium to the laser &amp; bending SOP (ME-SOP-002-003). It drops over the parts on the skin through windows, is set on the tub by what is already there, and carries the wire line as dashed slots: mark through the slots, lift the jig off, lay the wire on the line. The 15 Ω/m wire of the floor zones goes in the same 1.6 mm slots as the other grades. Six jigs are flat (Z2, Z3, Z5, Z8R, EDF, ELF); twelve sit across a corner of the tub and are bent on the press brake after the laser. The laser files (DXF), the bend table and the radius check jigs are in the private simulation repository, docs/jigs_al, with a README; they are not published here.</p>
 <p>Onshape: document "INCV6 Heater Jigs" (https://formulatrix.onshape.com/documents/745efda2f55a781e3ae5d44f/w/f0342ecdc627c29e1c794c7a, Formulatrix Onshape account): tab Part Studio 1 has every jig flat, tab "Formed jigs (sheet metal)" the bent jigs as sheet metal parts.</p>
 <p><img src="media/fig_9c031cef80.png" style="width:6.69291in;height:3.34646in" /></p>
@@ -4430,7 +4436,7 @@ mark{background:transparent;color:inherit}
 <td>M2</td>
 </tr>
 <tr class="even">
-<td>Z4</td>
+<td class="d6"><strong><span class="d6m">◆</span></strong> Z4-6M</td>
 <td>606 × 572</td>
 <td>6 (2 radius, 4 brake)</td>
 <td>165</td>
@@ -4444,7 +4450,7 @@ mark{background:transparent;color:inherit}
 <td>M1</td>
 </tr>
 <tr class="even">
-<td>Z6</td>
+<td class="d6"><strong><span class="d6m">◆</span></strong> Z6-6M</td>
 <td>259 × 691</td>
 <td>1 (1 radius, 0 brake)</td>
 <td>60</td>
@@ -4514,7 +4520,7 @@ mark{background:transparent;color:inherit}
 <td>M2</td>
 </tr>
 <tr class="even">
-<td>EDF</td>
+<td class="d6"><strong><span class="d6m">◆</span></strong> EDF-6M</td>
 <td>419 × 70</td>
 <td>flat</td>
 <td>26</td>
@@ -4551,12 +4557,12 @@ mark{background:transparent;color:inherit}
 <p><em>Fig. 9.28 — Z2 jig, aluminium 1.3 mm.</em></p>
 <p><img src="media/fig_adf702fabb.png" style="width:5.90551in;height:5.77386in" /></p>
 <p><em>Fig. 9.29 — Z3 jig, aluminium 1.3 mm.</em></p>
-<p><img src="media/fig_f1dc858316.png" style="width:5.90551in;height:3.68869in" /></p>
-<p><em>Fig. 9.30 — Z4 jig, aluminium 1.3 mm.</em></p>
+<p><img src="media/fig_11cf937c92.png" style="width:6.49606in;height:2.84638in" /></p>
+<p><em><strong>Fig. 9.30 — <span class="d6m">◆</span></strong> Z4 jig, 6-MOSFET version INCV6-HJ-Z4-AL13-6M, aluminium 1.3 mm: same cut as the shared jig; orange: the engraving that differs.</em></p>
 <p><img src="media/fig_ff97c4a807.png" style="width:5.90551in;height:6.67769in" /></p>
 <p><em>Fig. 9.31 — Z5 jig, aluminium 1.3 mm.</em></p>
-<p><img src="media/fig_4d9d72071d.png" style="width:4.33071in;height:2.71056in" /></p>
-<p><em>Fig. 9.32 — Z6 jig, aluminium 1.3 mm.</em></p>
+<p><img src="media/fig_5fad9da6f8.png" style="width:6.49606in;height:4.01134in" /></p>
+<p><em><strong>Fig. 9.32 — <span class="d6m">◆</span></strong> Z6 jig, 6-MOSFET version INCV6-HJ-Z6-AL13-6M, aluminium 1.3 mm: same cut as the shared jig; orange: the engraving that differs.</em></p>
 <p><img src="media/fig_e2c0a818f2.png" style="width:5.90551in;height:3.67747in" /></p>
 <p><em>Fig. 9.33 — Z8 jig, aluminium 1.3 mm.</em></p>
 <p><img src="media/fig_fe3adde3b4.png" style="width:4.33071in;height:4.85229in" /></p>
@@ -4575,8 +4581,8 @@ mark{background:transparent;color:inherit}
 <p><em>Fig. 9.40 — ETR jig, aluminium 1.3 mm.</em></p>
 <p><img src="media/fig_239cd77162.png" style="width:4.33071in;height:4.90601in" /></p>
 <p><em>Fig. 9.41 — ELF jig, aluminium 1.3 mm.</em></p>
-<p><img src="media/fig_9c6e5e6e62.png" style="width:5.90551in;height:1.38583in" /></p>
-<p><em>Fig. 9.42 — EDF jig, aluminium 1.3 mm.</em></p>
+<p><img src="media/fig_a1127e5268.png" style="width:6.49606in;height:3.09207in" /></p>
+<p><em><strong>Fig. 9.42 — <span class="d6m">◆</span></strong> EDF jig, 6-MOSFET version INCV6-HJ-EDF-AL13-6M, aluminium 1.3 mm: same cut as the shared jig; orange: the engraving that differs.</em></p>
 <p><img src="media/fig_5cf2df8d84.png" style="width:5.90551in;height:2.23694in" /></p>
 <p><em>Fig. 9.43 — EDL jig, aluminium 1.3 mm.</em></p>
 <p><img src="media/fig_22c4df69fe.png" style="width:5.90551in;height:1.72742in" /></p>
