@@ -26,7 +26,7 @@ td.d6,tr:first-child td.d6,tr:nth-child(even) td.d6{background:#fff1b8}
 .d6m{color:#c2410c;font-weight:bold}
 mark{background:transparent;color:inherit}
 @media(max-width:900px){.wrap{display:block}aside{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line)}main{padding:18px}}
-</style></head><body><div class=wrap><aside><b>Contents</b><a class="l1" href="#summary">1. Summary</a><a class="l1" href="#requirement-and-acceptance">2. Requirement and acceptance</a><a class="l1" href="#method">3. Method</a><a class="l2" href="#why-elmer-fem">3.1 Why Elmer FEM</a><a class="l2" href="#from-cad-to-simulation">3.2 From CAD to simulation</a><a class="l2" href="#model-check-against-the-prototype">3.3 Model check against the prototype</a><a class="l1" href="#original-heater-layout-and-its-problem">4. Original heater layout and its problem</a><a class="l2" href="#where-the-heat-goes">4.1 Where the heat goes</a><a class="l2" href="#what-goes-wrong">4.2 What goes wrong</a><a class="l1" href="#tuned-layout">5. Tuned layout</a><a class="l2" href="#heater-zones-on-the-real-tub">5.1 Heater zones on the real tub</a><a class="l2" href="#control-structure">5.2 Control structure</a><a class="l2" href="#how-it-was-tuned">5.3 How it was tuned</a><a class="l1" href="#results">6. Results</a><a class="l2" href="#all-rooms">6.1 All rooms</a><a class="l2" href="#room-15-c">6.2 Room 15 °C</a><a class="l2" href="#room-22-c">6.3 Room 22 °C</a><a class="l2" href="#room-30-c">6.4 Room 30 °C</a><a class="l2" href="#front-flange-original-vs-tuned-22-c-room">6.5 Front flange: original vs tuned, 22 °C room</a><a class="l1" href="#implementation">7. Implementation</a><a class="l2" href="#firmware-settings">7.1 Firmware settings</a><a class="l2" href="#heater-build-table">7.2 Heater build table</a><a class="l2" href="#wiring-series-and-parallel">7.3 Wiring: series and parallel</a><a class="l2" href="#wire-to-install-on-the-tub">7.4 Wire to install on the tub</a><a class="l2" href="#power-of-every-zone-in-each-room">7.5 Power of every zone in each room</a><a class="l2" href="#wire-layout-on-the-real-tub">7.6 Wire layout on the real tub</a><a class="l2" href="#installation-jigs">7.7 Installation jigs</a><a class="l1" href="#open-items">8. Open items</a><a class="l1" href="#alternative-build-6-mosfet-outputs-r1r">9. Alternative build: 6 MOSFET outputs (R1r)</a><a class="l2" href="#what-differs-from-the-11-mosfet-build">9.0 What differs from the 11-MOSFET build</a><a class="l2" href="#summary-1">9.1 Summary</a><a class="l2" href="#heater-zones-on-the-tub">9.2 Heater zones on the tub</a><a class="l2" href="#electrical-wiring-series-parallel-and-the-resistor">9.3 Electrical wiring: series, parallel and the resistor</a><a class="l2" href="#wire-to-install-zone-by-zone">9.4 Wire to install, zone by zone</a><a class="l2" href="#controller-settings-and-power-in-each-room">9.5 Controller settings and power in each room</a><a class="l2" href="#wire-layout-on-the-tub">9.6 Wire layout on the tub</a><a class="l2" href="#installation-jigs-1">9.7 Installation jigs</a><a class="l2" href="#for-the-electronics-team">9.8 For the electronics team</a><a class="l2" href="#full-simulation-runs">9.9 Full simulation runs</a><a class="l2" href="#open-items-for-this-build">9.10 Open items for this build</a></aside><main><p><em>Research journal · rev 45 · 11 December 2026</em></p>
+</style></head><body><div class=wrap><aside><b>Contents</b><a class="l1" href="#summary">1. Summary</a><a class="l1" href="#requirement-and-acceptance">2. Requirement and acceptance</a><a class="l1" href="#method">3. Method</a><a class="l2" href="#why-elmer-fem">3.1 Why Elmer FEM</a><a class="l2" href="#from-cad-to-simulation">3.2 From CAD to simulation</a><a class="l2" href="#model-check-against-the-prototype">3.3 Model check against the prototype</a><a class="l1" href="#original-heater-layout-and-its-problem">4. Original heater layout and its problem</a><a class="l2" href="#where-the-heat-goes">4.1 Where the heat goes</a><a class="l2" href="#what-goes-wrong">4.2 What goes wrong</a><a class="l1" href="#tuned-layout">5. Tuned layout</a><a class="l2" href="#heater-zones-on-the-real-tub">5.1 Heater zones on the real tub</a><a class="l2" href="#control-structure">5.2 Control structure</a><a class="l2" href="#how-it-was-tuned">5.3 How it was tuned</a><a class="l1" href="#results">6. Results</a><a class="l2" href="#all-rooms">6.1 All rooms</a><a class="l2" href="#room-15-c">6.2 Room 15 °C</a><a class="l2" href="#room-22-c">6.3 Room 22 °C</a><a class="l2" href="#room-30-c">6.4 Room 30 °C</a><a class="l2" href="#front-flange-original-vs-tuned-22-c-room">6.5 Front flange: original vs tuned, 22 °C room</a><a class="l1" href="#implementation">7. Implementation</a><a class="l2" href="#firmware-settings">7.1 Firmware settings</a><a class="l2" href="#heater-build-table">7.2 Heater build table</a><a class="l2" href="#wiring-series-and-parallel">7.3 Wiring: series and parallel</a><a class="l2" href="#wire-to-install-on-the-tub">7.4 Wire to install on the tub</a><a class="l2" href="#power-of-every-zone-in-each-room">7.5 Power of every zone in each room</a><a class="l2" href="#wire-layout-on-the-real-tub">7.6 Wire layout on the real tub</a><a class="l2" href="#installation-jigs">7.7 Installation jigs</a><a class="l1" href="#open-items">8. Open items</a><a class="l1" href="#alternative-build-6-mosfet-outputs-r1r">9. Alternative build: 6 MOSFET outputs (R1r)</a><a class="l2" href="#what-differs-from-the-11-mosfet-build">9.0 What differs from the 11-MOSFET build</a><a class="l2" href="#summary-1">9.1 Summary</a><a class="l2" href="#heater-zones-on-the-tub">9.2 Heater zones on the tub</a><a class="l2" href="#electrical-wiring-series-parallel-and-the-resistor">9.3 Electrical wiring: series, parallel and the resistor</a><a class="l2" href="#wire-to-install-zone-by-zone">9.4 Wire to install, zone by zone</a><a class="l2" href="#controller-settings-and-power-in-each-room">9.5 Controller settings and power in each room</a><a class="l2" href="#wire-layout-on-the-tub">9.6 Wire layout on the tub</a><a class="l2" href="#installation-jigs-1">9.7 Installation jigs</a><a class="l2" href="#for-the-electronics-team">9.8 For the electronics team</a><a class="l2" href="#full-simulation-runs">9.9 Full simulation runs</a><a class="l2" href="#open-items-for-this-build">9.10 Open items for this build</a></aside><main><p><em>Research journal · rev 46 · 11 December 2026</em></p>
 <table>
 <colgroup>
 <col style="width: 29%" />
@@ -1823,10 +1823,10 @@ mark{background:transparent;color:inherit}
 <td>1 × 2.98</td>
 <td>14.92</td>
 <td>20.9 mm</td>
-<td>3.7</td>
-<td>0.75</td>
-<td>0.9</td>
-<td>laid, check fails</td>
+<td>0.4</td>
+<td>0.32</td>
+<td>0.4</td>
+<td>pass</td>
 </tr>
 <tr class="odd">
 <td>EBR</td>
@@ -1859,10 +1859,10 @@ mark{background:transparent;color:inherit}
 <td>1 × 3.80</td>
 <td>18.98</td>
 <td>20.1 mm</td>
-<td>1.0</td>
-<td>0.90</td>
-<td>1.8</td>
-<td>laid, check fails</td>
+<td>0.2</td>
+<td>0.27</td>
+<td>0.4</td>
+<td>pass</td>
 </tr>
 <tr class="even">
 <td>Z1</td>
@@ -1922,7 +1922,7 @@ mark{background:transparent;color:inherit}
 <td>0.1</td>
 <td>0.48</td>
 <td>0.6</td>
-<td>laid, check fails</td>
+<td>pass</td>
 </tr>
 <tr class="odd">
 <td>Z4</td>
@@ -1940,13 +1940,13 @@ mark{background:transparent;color:inherit}
 <td>EDF</td>
 <td>CH3 floor group</td>
 <td>5</td>
-<td>1 × 0.88</td>
-<td>4.40</td>
+<td>1 × 0.78</td>
+<td>3.90</td>
 <td>20.0 mm</td>
-<td>0.3</td>
-<td>0.22</td>
-<td>0.7</td>
-<td>laid, check fails</td>
+<td>0.5</td>
+<td>0.23</td>
+<td>1.1</td>
+<td>pass</td>
 </tr>
 <tr class="odd">
 <td>Z6</td>
@@ -1955,22 +1955,22 @@ mark{background:transparent;color:inherit}
 <td>1 × 3.29</td>
 <td>16.45</td>
 <td>22.0 mm</td>
-<td>11.6</td>
+<td>2.7</td>
 <td>0.34</td>
 <td>0.0</td>
-<td>laid, check fails</td>
+<td>pass</td>
 </tr>
 <tr class="even">
 <td>EDR</td>
 <td>CH11 reserve</td>
 <td>8</td>
-<td>1 × 4.36</td>
-<td>34.88</td>
+<td>1 × 3.71</td>
+<td>29.64</td>
 <td>20.0 mm</td>
 <td>0.0</td>
 <td>0.01</td>
 <td>0.0</td>
-<td>laid, check fails</td>
+<td>pass</td>
 </tr>
 <tr class="odd">
 <td>EDL</td>
@@ -2022,7 +2022,7 @@ mark{background:transparent;color:inherit}
 </tr>
 </tbody>
 </table>
-<p><em>Table 12 — Wire per zone as laid and its check results (9 Dec). Bare = share of the zone farther from the wire than the 0.2 K-dip half pitch, on the flat pattern and on the real tub in 3D. Flange legs: 4-pass wraps.</em></p>
+<p><em>Table 12 — Wire per zone as laid and its check results (11 Dec). Bare = share of the zone farther from the wire than the 0.2 K-dip half pitch, on the flat pattern and on the real tub in 3D. Flange legs: 4-pass wraps.</em></p>
 <table>
 <colgroup>
 <col style="width: 10%" />
@@ -2058,8 +2058,8 @@ mark{background:transparent;color:inherit}
 <tr class="odd">
 <td>CH3 floor group</td>
 <td>Z4, EDF, Z6</td>
-<td>47.0</td>
-<td>49.0</td>
+<td>46.5</td>
+<td>49.5</td>
 <td>14 / 8 / 1</td>
 </tr>
 <tr class="even">
@@ -2072,9 +2072,9 @@ mark{background:transparent;color:inherit}
 <tr class="odd">
 <td>CH11 reserve</td>
 <td>EDR, EDL, Z2</td>
-<td>140.1</td>
-<td>16.4</td>
-<td>0 / 0 / 0</td>
+<td>134.9</td>
+<td>17.1</td>
+<td>1 / 0 / 0</td>
 </tr>
 <tr class="even">
 <td>CH5–CH8</td>
@@ -2094,15 +2094,16 @@ mark{background:transparent;color:inherit}
 </table>
 <p><em>Table 13 — MOSFET channels with the full-coverage wire: 11 MOSFETs (10 in use, CH11 reserve). No two wall channels share the same 15 / 22 / 30 °C power ratios, so none can be merged without a power error; the highest channel current is 1.2 A at 48 V.</em></p>
 <p>Coverage was also measured on the real tub in 3D (Fig. 7.3): the outer skin is sampled every 4 mm and each point's distance to the nearest wire is taken in 3D, so a flat pattern that stretches a curved edge strip or hides a side wall cannot hide a gap. Skin under a CAD part (within 4 mm of it) is shown black, its 5 mm clearance grey. This check found the door panel's 29 mm side walls and the autoport sleeve walls unheated; both are now wired (Z8, Z6 below). The one area left is the door's right side wall (Z8R): the door's gasket and panel edges cover it, leaving only small separate pockets that no wire can reach without crossing a part.</p>
-<p><img src="media/fig_4561f73114.png" style="width:6.29921in;height:4.56377in" /></p>
+<p><img src="media/fig_b41dc4d204.png" style="width:6.29921in;height:4.56377in" /></p>
 <p><em>Fig. 7.3 — Coverage on the real tub, in 3D. Red: farther from any wire than the zone's 0.2 K-dip half pitch; black: CAD parts on the skin (stiffeners, brackets, bottom pan, gaskets, edge trims, door front panel); grey: 5 mm clearance round them; blue: the wire. Label: zone and bare share.</em></p>
 <p>Door inner panel (Z8, Z8R). The panel is a tray with 29 mm side walls; its flat pattern now opens the walls out about their folds, so the wire runs onto them, bending over the fold. On the right part of the panel the door front panel sits 2–4 mm in front of the skin across 110 mm (black band in Fig. 7.4): no room for the 3 mm wire, so Z8R is laid on the open part beside it.</p>
 <p><img src="media/fig_64a9d15b0f.png" style="width:5.51181in;height:5.64278in" /></p>
 <p><em>Fig. 7.4 — Door, each zone's wire in its own colour: Z8 on the door inner panel, Z8R in four straight lanes beside the door front panel band (black, red = bare), Z3 on the right wall.</em></p>
-<p>Autoport (Z6). The hand-sketched loop round both openings on the flange face stays; one ring round each sleeve wall at mid-height (25 mm up the 51 mm sleeve, at least 10 mm from every part) is joined to it by a short up-and-down leg. The rings add 1.48 m, so Z6 is now 5 Ω/m × 3.29 m = 16.46 Ω (was 9.07 Ω): Z6 gets 2.39 W at 15 °C instead of 1.32 W, and its channel (CH3, with Z4 and EDF, whose power is unchanged) runs at 13.9 % duty instead of 9.9 %.</p>
+<p>Autoport (Z6). The hand-sketched loop round both openings on the flange face stays; one ring round each sleeve wall at mid-height (25 mm up the 51 mm sleeve, at least 10 mm from every part) is joined to it by a short up-and-down leg. The rings add 1.48 m, so Z6 is now 5 Ω/m × 3.29 m = 16.46 Ω (was 9.07 Ω): Z6 gets 2.39 W at 15 °C instead of 1.32 W, and its channel (CH3, with Z4 and EDF) runs at 13.8 % duty instead of 9.9 %.</p>
 <p><img src="media/fig_e2d49edeb5.png" style="width:5.11811in;height:5.23972in" /></p>
 <p><em>Fig. 7.5 — Autoport: the flange-face loop and the two sleeve rings, in 3D, each zone's wire in its own colour (no wire crosses another zone's; the white star shapes are the CAD mesh edges round small parts, not wire).</em></p>
 <p>Floor (Z4). The only parts in the way on the floor are the bottom-tub stiffeners and the bottom pan with its own heater, heat sink and clamps; the narrow strip where the floor steps down to the pan slope is plain sheet, so the wire crosses it. The layout follows a hand sketch: one lane along the front, a U in every band between stiffeners down the right side and up the left side, each U-turn taken round the stiffener's outer end on the edge strip, and a U under the pan at the back. The lanes run along the stiffeners, as close as the 5 mm clearance allows, because the stiffeners draw heat from the sheet like fins. Z4 is 5 Ω/m × 5.24 m, the same 26.19 Ω as the 8 Ω/m spec, so the same power.</p>
+<p>Final check of every layout (11 Dec). Six zones were corrected so that every zone passes all five checks: Z10 and EBT left the ends of their strips unheated (worst dip 0.90 and 0.75 K): their end loops now run out to the strip ends (0.27 and 0.32 K), with the fingers from the bottom lane a little shorter to keep the same wire. The ELF return line up the right edge passed 2 mm from small parts at the sheet edge; it now leans by 4.5 mm over its 550 mm so that it keeps 6 mm from them and from the hole beside them. Z6 had its leads 228 mm from the front-left corner and a bare strip beside the openings: the leads now leave the loop at the corner and the loop's right side runs 26 mm from the openings, as on its left side (bare 11.6 → 2.7 %). EDF came 5 mm from a part; its lower lane now lifts 1 mm past it (6 mm). EDR and EDF could not hold their full wire on the real strips; each is cut to the wire that fits: EDR 4.36 → 3.71 m (34.88 → 29.64 Ω, reserve channel 140.1 → 134.9 Ω), EDF 0.88 → 0.78 m (4.40 → 3.90 Ω, CH3 47.0 → 46.5 Ω). In CH3 the floor group's power is kept; EDF now gets 0.57 W at 15 °C (was 0.64 W), Z4 and Z6 1 % more.</p>
 <p>Every zone as laid (Figs. 7.6 onward), flat, seen from outside, with its five check results in the title. Red: wire; yellow: terminal; violet: parts; pink: holes; orange: bare.</p>
 <p><img src="media/fig_1cdd9e18a9.png" style="width:5.70866in;height:5.70866in" /></p>
 <p><em>Fig. 7.6 — Top wall (Z1): lanes parallel to the stiffener rails, U-turns round the rail ends on the edge strips.</em></p>
@@ -2118,11 +2119,11 @@ mark{background:transparent;color:inherit}
 <p><em>Fig. 7.11 — Door right band (Z8R): four straight full-height lanes on the open part beside the door front panel band.</em></p>
 <p><img src="media/fig_e3c77f6b98.png" style="width:4.92126in;height:5.16981in" /></p>
 <p><em>Fig. 7.12 — Floor (Z4), seen from below, front up.</em></p>
-<p><img src="media/fig_a23e59fdb9.png" style="width:4.92126in;height:8.39034in" /></p>
+<p><img src="media/fig_1205fe0960.png" style="width:4.92126in;height:8.39034in" /></p>
 <p><em>Fig. 7.13 — Autoport flange face (Z6); the sleeve rings are in Fig. 7.5.</em></p>
-<p><img src="media/fig_d736aeba11.png" style="width:4.92126in;height:2.88049in" /></p>
+<p><img src="media/fig_1fbf33d567.png" style="width:4.92126in;height:2.88049in" /></p>
 <p><em>Fig. 7.14 — Bottom-back corner and back strip (Z10).</em></p>
-<p><img src="media/fig_8443cf683f.png" style="width:4.92126in;height:2.59233in" /></p>
+<p><img src="media/fig_c26f5f699c.png" style="width:4.92126in;height:2.59233in" /></p>
 <p><em>Fig. 7.15 — Edge back-top (EBT).</em></p>
 <p><img src="media/fig_88e5d70769.png" style="width:4.92126in;height:10.50228in" /></p>
 <p><em>Fig. 7.16 — Edge back-right (EBR).</em></p>
@@ -2132,13 +2133,13 @@ mark{background:transparent;color:inherit}
 <p><em>Fig. 7.18 — Edge top-left (ETL): two straight serpentine bands, out along the lower band and back along the upper one, both ends at the terminal.</em></p>
 <p><img src="media/fig_d42b305295.png" style="width:4.92126in;height:2.85181in" /></p>
 <p><em>Fig. 7.19 — Edge top-right (ETR): two straight serpentine bands; both leads climb side by side to the top-right terminal, clear of the top wall (Z1) U-turns.</em></p>
-<p><img src="media/fig_c0b6f0770b.png" style="width:4.92126in;height:14.45794in" /></p>
+<p><img src="media/fig_65e54adad2.png" style="width:4.92126in;height:14.45794in" /></p>
 <p><em>Fig. 7.20 — Edge left-front (ELF): 8 Ω/m rungs (same 19.05 Ω as the 15 Ω/m spec).</em></p>
-<p><img src="media/fig_8c4ee8dc8c.png" style="width:4.92126in;height:2.22276in" /></p>
+<p><img src="media/fig_470c2c2eb4.png" style="width:4.92126in;height:2.22276in" /></p>
 <p><em>Fig. 7.21 — Edge bottom-front (EDF): one rectangular loop.</em></p>
 <p><img src="media/fig_59e21a0647.png" style="width:4.92126in;height:3.16689in" /></p>
 <p><em>Fig. 7.22 — Edge bottom-left (EDL), reserve channel: two straight serpentine bands, 15 Ω/m × 2.55 m (the same 38.31 Ω as the 8 Ω/m spec). The floor wire (Z4) runs along its bottom strip, so the 8 Ω/m length no longer fitted at a 20 mm pitch.</em></p>
-<p><img src="media/fig_e3dd96ac20.png" style="width:4.92126in;height:2.96504in" /></p>
+<p><img src="media/fig_e86d65c0d7.png" style="width:4.92126in;height:2.96504in" /></p>
 <p><em>Fig. 7.23 — Edge bottom-right (EDR), reserve channel: straight lanes, both leads brought down the right edge to the corner terminal.</em></p>
 <p>Flange legs (Z7L, Z7T, Z7B, Z7R). The gasket and door sit on the flange returns, so the legs are wrapped, not routed: 4 lengthwise passes of 15 Ω/m on each return, both ends at one end of the leg. The returns are 36–56 mm wide; 4 passes at about 9.7 mm pitch leave 6.7 mm between wires. Each pass is 849 mm on the 861 mm side legs (3.44 m, 51.6 Ω) and 649 mm on the 660 mm top and bottom legs (2.64 m, 39.6 Ω). At 48 V a leg gives at most 44.7 W (side) or 58.2 W (top, bottom), above the tuned 15 °C power (bottom 42.8 W, the highest). The U-turns at the leg ends are about 5 mm radius, tighter than the 10 mm used everywhere else; accepted for the legs, as on the earlier build.</p>
 <p><img src="media/fig_1e8365682a.png" style="width:5.90551in;height:2.08964in" /></p>
@@ -2146,15 +2147,16 @@ mark{background:transparent;color:inherit}
 <h2 id="installation-jigs">7.7 Installation jigs</h2>
 <p>Each wall zone has one marking jig, laser cut from 1.3 mm aluminium to the laser &amp; bending SOP (ME-SOP-002-003). A jig may run onto a neighbouring zone, since the jigs go on one at a time. It drops over the parts on the skin through windows, is set on the tub by what is already there, and carries the wire line as dashed slots: mark through the slots, lift the jig off, lay the wire on the line. Six jigs are flat (Z2, Z3, Z5, Z8R, EDF, ELF); twelve sit across a corner of the tub and are bent on the press brake after the laser. The laser files (DXF), the bend table and the radius check jigs are in the private simulation repository, docs/jigs_al, with a README; they are not published here.</p>
 <p>Onshape: the jigs are in the document <a href="https://formulatrix.onshape.com/documents/745efda2f55a781e3ae5d44f/w/f0342ecdc627c29e1c794c7a"><u>INCV6 Heater Jigs</u></a> (Formulatrix Onshape account; the links open for members with access). Tab <a href="https://formulatrix.onshape.com/documents/745efda2f55a781e3ae5d44f/w/f0342ecdc627c29e1c794c7a/e/987538a97c18fb46d563a93b"><u>11-MOSFET jigs (flat)</u></a> has every jig flat, tab <a href="https://formulatrix.onshape.com/documents/745efda2f55a781e3ae5d44f/w/f0342ecdc627c29e1c794c7a/e/f4b55485ae4720944bf6fbe8"><u>11-MOSFET jigs (formed, sheet metal)</u></a> the bent jigs as sheet metal parts, whose flat pattern is the laser flat. Grey parts are shared with the 6-MOSFET build of chapter 9, blue parts are for this build only.</p>
-<p><img src="media/fig_9c031cef80.png" style="width:6.69291in;height:3.34646in" /></p>
+<p><img src="media/fig_c435f5caf2.png" style="width:6.69291in;height:3.34646in" /></p>
 <p><em>Fig. 7.25 — Installation jigs in 1.3 mm aluminium, all 18 at one scale (bent jigs flat, seen from the inside). Red: marking slots; white: windows round the parts.</em></p>
 <p>Cutting (fiber laser) and the SOP rules applied.</p>
 <ul>
 <li><p><strong>Layers:</strong> CUT and SLOT are cut through (outline, windows, terminal hole, zone name; wire slots 1.6 mm wide, 26.6 mm long, 3.4 mm bridges). ENGRAVE and MARK are marking only (MARK: the bending lines). The notes outside each part say so, with the material and the part number INCV6-HJ-&lt;zone&gt;-AL13.</p></li>
 <li><p><strong>Label:</strong> each jig carries its zone name only ("EBL", "Z8R"), cut through as stencil letters 10 mm high, with 1.5 mm bridges holding the letter counters, on the main flat clear of slots, windows and folds.</p></li>
+<li><p><strong>Engraving:</strong> every engraved line sits on the metal at least 2 mm from the outline and 1 mm from any cut, mark or other engraving, off the bend zones; a feature label (DATUM, REG, IN/OUT) stays next to its feature, in a short form where the long one does not fit; on a narrow jig a long line is turned along the jig.</p></li>
 <li><p><strong>Laser rules:</strong> no hole, slot or web of sheet under 1.3 mm (1 × t), no hole closer than 1.3 mm to the edge, no double cut lines; spikes, teeth and slivers of outline narrower than 3 mm are taken off.</p></li>
 <li><p><strong>Bent jigs:</strong> the DXF is drawn seen from the inside (tub side), so the radius marking is on the inside of the bends (SOP rule 11) and every fold goes up.</p></li>
-<li><p><strong>Hole to bend ≥ 3 × t (3.9 mm):</strong> applied at the brake bends: no wire slot within 3.9 mm of a brake fold. On the radius bends (R10 and up, bump bending) the wire slots are kept, across the radius too, so the wire line can be marked and followed over the corner; this departs from the SOP rule on purpose, and the slots there may open a little in bending. Windows that come near any fold are opened right across it, as a relief, unless that would bring them within 6 mm of the jig's edge (the Z1 rail windows run from fold to fold): those are left as drawn, ending in the bend.</p></li>
+<li><p><strong>Hole to bend ≥ 3 × t (3.9 mm):</strong> applied at the brake bends: no wire slot within 3.9 mm of a brake fold. On the radius bends (R10 and up, bump bending) the wire slots are kept, across the radius too, so the wire line can be marked and followed over the corner; this departs from the SOP rule on purpose, and the slots there may open a little in bending. Windows that come near any fold are opened right across it, as a relief, unless that would bring them within 6 mm of the jig's edge (the Z1 rail windows run from fold to fold) or the window runs along the fold (the Z4 floor locator): those are left as drawn, ending in the bend, with a round relief 2.6 mm across (2 × t) at each of their corners in the bend, so the bend cannot start a tear there (Z1, Z4, ETL).</p></li>
 <li><p><strong>Bare flanges:</strong> a flange past a fold that carries no wire slot and no reference (no window, locator, pin hole) is left off: the jig is cut 1 mm onto the flat before the bend and stays flat there. A flange kept only as a datum edge or corner seat must run at least 100 mm along its fold; a shorter one is left off too. A fold with no flange left is dropped (the Z8 bottom crease, one Z10 side fold, the EBR bottom fold, the ELF fold, which makes ELF a flat jig). Where a wire slot runs right at the zone edge of a fold that keeps other flanges, the piece is made one clean flange instead.</p></li>
 <li><p><strong>Flange ≥ 6 mm:</strong> where a jig stopped just past a fold it is carried on to a 6.5 mm flat after the radius; a stretch shorter than 6 mm at the jig's end gets no tab, the jig is cut back off the fold there.</p></li>
 <li><p><strong>Radius ≥ R10 (aluminium):</strong> tub corners of R40, R39, R31, R23, R16 and R14 are radius bends (bump bending); corners under R10 (the R2 creases, R5.3 and the 17–18° floor steps) are brake bends, inside R1.18.</p></li>
@@ -2162,7 +2164,7 @@ mark{background:transparent;color:inherit}
 <li><p><strong>One edge, two radii:</strong> the Z8 top edge (R23 / R31) gets a 2 mm relief slit between the two parts, so each part folds on its own radius. The Z10 front edge (R16 then R5.3 on the tub) is made as one R16 bump bend along its whole length, with no slit; on the R5.3 part its flange sits about 4.4 mm off the tub's position.</p></li>
 <li><p><strong>Corner relief:</strong> where a brake crease would run on past its end into another fold (the EBR bottom corner, crease into the R40 bottom fold), a slit from the jig's edge to the crease's end, 3.9 mm wide so it clears the crease's own bend zone, so each fold bends on its own.</p></li>
 <li><p><strong>Marking and gauges:</strong> MARK lines at the start, middle and end of each radius, 20 mm at both edges; one radius check jig per radius (R14, R16, R23, R31, R39, R40), part number engraved.</p></li>
-<li><p><strong>Gentle steps:</strong> a rigid sheet does not flex onto them: near a jig edge the jig is trimmed back to the step (Z4 top edge, Z8 side strip and hem, Z10, the EBT end arms); inside the floor jig (Z4) each finger gets a short 17–18° brake bend at the floor step.</p></li>
+<li><p><strong>Gentle steps:</strong> a rigid sheet does not flex onto them: near a jig edge the jig is trimmed back to the step (Z4 top edge, Z8 side strip and hem, Z10); inside the floor jig (Z4) each finger gets a short 17–18° brake bend at the floor step.</p></li>
 </ul>
 <p>Marking the wire across a fold. On a radius bend the slots run on over the radius, so the line is marked through them as on the flats. At a brake bend the slots within 3.9 mm are gone, and the wire there is drawn from what is left: a wire crossing the fold is the straight line joining its slot ends on the two sides; a wire running along the fold is placed by small V notches in the jig's edge at both ends of the fold.</p>
 <table>
@@ -2302,32 +2304,52 @@ mark{background:transparent;color:inherit}
 <tr class="even">
 <td>Z10</td>
 <td>1</td>
-<td>53°</td>
-<td>R39</td>
+<td>65°</td>
+<td>R39.4</td>
 <td>radius</td>
-<td>66</td>
-<td>6 / 526</td>
+<td>35</td>
+<td>6 / 0</td>
 <td>RG-R39</td>
 </tr>
 <tr class="odd">
 <td>Z10</td>
 <td>2</td>
-<td>90°</td>
-<td>R15.6</td>
+<td>53°</td>
+<td>R39</td>
 <td>radius</td>
-<td>485</td>
-<td>66 / 84</td>
-<td>RG-R16</td>
+<td>81</td>
+<td>6 / 466</td>
+<td>RG-R39</td>
+</tr>
+<tr class="even">
+<td>Z10</td>
+<td>3</td>
+<td>90°</td>
+<td>R14</td>
+<td>radius</td>
+<td>507</td>
+<td>60 / 94</td>
+<td>RG-R14</td>
+</tr>
+<tr class="odd">
+<td>EBT</td>
+<td>1</td>
+<td>46°</td>
+<td>R40.3</td>
+<td>radius</td>
+<td>58</td>
+<td>436 / 6</td>
+<td>RG-R40</td>
 </tr>
 <tr class="even">
 <td>EBT</td>
-<td>1</td>
-<td>90°</td>
-<td>R13.6</td>
-<td>radius</td>
-<td>510</td>
-<td>112 / 54</td>
-<td>RG-R14</td>
+<td>2</td>
+<td>83°</td>
+<td>R1.18</td>
+<td>brake</td>
+<td>535</td>
+<td>83 / 54</td>
+<td></td>
 </tr>
 <tr class="odd">
 <td>EBR</td>
@@ -2450,7 +2472,7 @@ mark{background:transparent;color:inherit}
 <td>Z6</td>
 <td>259 × 691</td>
 <td>1 (1 radius, 0 brake)</td>
-<td>60</td>
+<td>59</td>
 </tr>
 <tr class="odd">
 <td>Z8</td>
@@ -2466,15 +2488,15 @@ mark{background:transparent;color:inherit}
 </tr>
 <tr class="odd">
 <td>Z10</td>
-<td>569 × 173</td>
-<td>2 (2 radius, 0 brake)</td>
-<td>126</td>
+<td>618 × 176</td>
+<td>3 (3 radius, 0 brake)</td>
+<td>117</td>
 </tr>
 <tr class="even">
 <td>EBT</td>
-<td>513 × 187</td>
-<td>1 (1 radius, 0 brake)</td>
-<td>96</td>
+<td>586 × 144</td>
+<td>2 (1 radius, 1 brake)</td>
+<td>73</td>
 </tr>
 <tr class="odd">
 <td>EBR</td>
@@ -2502,13 +2524,13 @@ mark{background:transparent;color:inherit}
 </tr>
 <tr class="odd">
 <td>ELF</td>
-<td>84 × 670</td>
+<td>84 × 671</td>
 <td>flat</td>
-<td>79</td>
+<td>78</td>
 </tr>
 <tr class="even">
 <td>EDF</td>
-<td>419 × 70</td>
+<td>417 × 60</td>
 <td>flat</td>
 <td>26</td>
 </tr>
@@ -2527,37 +2549,37 @@ mark{background:transparent;color:inherit}
 </tbody>
 </table>
 <p><em>Table 14 — Installation jigs as cut from 1.3 mm aluminium: flat size, folds and number of wire slots.</em></p>
-<p><img src="media/fig_cd23c7a32a.png" style="width:5.90551in;height:3.69621in" /></p>
+<p><img src="media/fig_278e98878d.png" style="width:5.90551in;height:3.69621in" /></p>
 <p><em>Fig. 7.26 — Z1 jig, aluminium 1.3 mm.</em></p>
 <p><img src="media/fig_065b5872bb.png" style="width:5.90551in;height:6.5451in" /></p>
 <p><em>Fig. 7.27 — Z2 jig, aluminium 1.3 mm.</em></p>
 <p><img src="media/fig_adf702fabb.png" style="width:5.90551in;height:5.77386in" /></p>
 <p><em>Fig. 7.28 — Z3 jig, aluminium 1.3 mm.</em></p>
-<p><img src="media/fig_f1dc858316.png" style="width:5.90551in;height:3.68869in" /></p>
+<p><img src="media/fig_9780cff90a.png" style="width:5.90551in;height:3.68869in" /></p>
 <p><em>Fig. 7.29 — Z4 jig, aluminium 1.3 mm.</em></p>
 <p><img src="media/fig_ff97c4a807.png" style="width:5.90551in;height:6.67769in" /></p>
 <p><em>Fig. 7.30 — Z5 jig, aluminium 1.3 mm.</em></p>
-<p><img src="media/fig_4d9d72071d.png" style="width:4.33071in;height:2.71056in" /></p>
+<p><img src="media/fig_87beb1d1de.png" style="width:4.33071in;height:2.71056in" /></p>
 <p><em>Fig. 7.31 — Z6 jig, aluminium 1.3 mm.</em></p>
 <p><img src="media/fig_e2c0a818f2.png" style="width:5.90551in;height:3.67747in" /></p>
 <p><em>Fig. 7.32 — Z8 jig, aluminium 1.3 mm.</em></p>
 <p><img src="media/fig_fe3adde3b4.png" style="width:4.33071in;height:4.85229in" /></p>
 <p><em>Fig. 7.33 — Z8R jig, aluminium 1.3 mm.</em></p>
-<p><img src="media/fig_f2913b7ed7.png" style="width:5.90551in;height:1.62476in" /></p>
+<p><img src="media/fig_d3c74b9e5e.png" style="width:5.90551in;height:1.54554in" /></p>
 <p><em>Fig. 7.34 — Z10 jig, aluminium 1.3 mm.</em></p>
-<p><img src="media/fig_fa8802e745.png" style="width:5.90551in;height:1.88448in" /></p>
+<p><img src="media/fig_578d1ac8bc.png" style="width:5.90551in;height:1.37895in" /></p>
 <p><em>Fig. 7.35 — EBT jig, aluminium 1.3 mm.</em></p>
 <p><img src="media/fig_2eced085a2.png" style="width:4.33071in;height:2.69135in" /></p>
 <p><em>Fig. 7.36 — EBR jig, aluminium 1.3 mm.</em></p>
 <p><img src="media/fig_e3bfcbf104.png" style="width:4.33071in;height:2.69408in" /></p>
 <p><em>Fig. 7.37 — EBL jig, aluminium 1.3 mm.</em></p>
-<p><img src="media/fig_968c444fc1.png" style="width:5.90551in;height:2.05409in" /></p>
+<p><img src="media/fig_b15b88579d.png" style="width:5.90551in;height:2.05409in" /></p>
 <p><em>Fig. 7.38 — ETL jig, aluminium 1.3 mm.</em></p>
 <p><img src="media/fig_12902ca23a.png" style="width:5.90551in;height:1.70949in" /></p>
 <p><em>Fig. 7.39 — ETR jig, aluminium 1.3 mm.</em></p>
-<p><img src="media/fig_239cd77162.png" style="width:4.33071in;height:4.90601in" /></p>
+<p><img src="media/fig_b53f3e95f3.png" style="width:4.33071in;height:4.92418in" /></p>
 <p><em>Fig. 7.40 — ELF jig, aluminium 1.3 mm.</em></p>
-<p><img src="media/fig_9c6e5e6e62.png" style="width:5.90551in;height:1.38583in" /></p>
+<p><img src="media/fig_cd8b627a98.png" style="width:5.90551in;height:1.25984in" /></p>
 <p><em>Fig. 7.41 — EDF jig, aluminium 1.3 mm.</em></p>
 <p><img src="media/fig_5cf2df8d84.png" style="width:5.90551in;height:2.23694in" /></p>
 <p><em>Fig. 7.42 — EDL jig, aluminium 1.3 mm.</em></p>
@@ -2657,8 +2679,8 @@ mark{background:transparent;color:inherit}
 </tr>
 <tr class="odd">
 <td>Wire to buy</td>
-<td>5 Ω/m 34.7 m, 8 Ω/m 41.6 m, 15 Ω/m 28.3 m</td>
-<td class="d6"><strong><span class="d6m">◆</span></strong> 5 Ω/m 27.0 m, 8 Ω/m 41.6 m, 15 Ω/m 34.2 m</td>
+<td>5 Ω/m 34.6 m, 8 Ω/m 41.0 m, 15 Ω/m 28.3 m</td>
+<td class="d6"><strong><span class="d6m">◆</span></strong> 5 Ω/m 27.0 m, 8 Ω/m 41.0 m, 15 Ω/m 34.1 m</td>
 <td>9.4</td>
 </tr>
 <tr class="even">
@@ -2700,7 +2722,7 @@ mark{background:transparent;color:inherit}
 </tr>
 <tr class="odd">
 <td>Wire</td>
-<td class="d6"><strong><span class="d6m">◆</span></strong> 5 Ω/m 27.0 m, 8 Ω/m 41.6 m, 15 Ω/m 34.2 m; 2 × 15 W elements; one 120 Ω ≥ 10 W resistor</td>
+<td class="d6"><strong><span class="d6m">◆</span></strong> 5 Ω/m 27.0 m, 8 Ω/m 41.0 m, 15 Ω/m 34.1 m; 2 × 15 W elements; one 120 Ω ≥ 10 W resistor</td>
 </tr>
 <tr class="even">
 <td>Installed power</td>
@@ -2722,13 +2744,13 @@ mark{background:transparent;color:inherit}
 </table>
 <h2 id="heater-zones-on-the-tub">9.2 Heater zones on the tub</h2>
 <p>Each colour is one zone. Each label gives the zone, its output (M1–M6; “M2 link” for the fallback zones, off while the link is open), its power in a 15 °C room and its wire.</p>
-<p><img src="media/fig_15eb10861b.png" style="width:6.69291in;height:4.6242in" /></p>
+<p><img src="media/fig_f01d6ac450.png" style="width:6.69291in;height:4.6242in" /></p>
 <p><em>Fig. 9.1a — Heater zones of the 6-output build: back, right and top walls.</em></p>
-<p><img src="media/fig_d0259440d3.png" style="width:6.69291in;height:4.6242in" /></p>
+<p><img src="media/fig_9f96a0cf59.png" style="width:6.69291in;height:4.6242in" /></p>
 <p><em>Fig. 9.1b — Heater zones of the 6-output build: left (autoport) side and top.</em></p>
-<p><img src="media/fig_6e14ada534.png" style="width:6.69291in;height:4.6242in" /></p>
+<p><img src="media/fig_15f0435bb8.png" style="width:6.69291in;height:4.6242in" /></p>
 <p><em>Fig. 9.1c — Heater zones of the 6-output build: front, doors removed.</em></p>
-<p><img src="media/fig_253a52de63.png" style="width:6.69291in;height:4.6242in" /></p>
+<p><img src="media/fig_1a5de1512d.png" style="width:6.69291in;height:4.6242in" /></p>
 <p><em>Fig. 9.1d — Heater zones of the 6-output build: floor, from below.</em></p>
 <table>
 <colgroup>
@@ -2950,14 +2972,14 @@ mark{background:transparent;color:inherit}
 <li><p><strong>Strings.</strong> A string is a set of zones wired in series: one current flows through them and the power splits by each zone's resistance, so each zone must get exactly its wire and length (Table 9.4).</p></li>
 <li class="d6p"><p><mark><strong><span class="d6m">◆</span> Outputs.</strong> Strings that need nearly the same duty in every room share one output, joined in parallel: back group ∥ door panel on M1, top + sides ∥ floor group on M2, Z12 ∥ (Z11 + resistor) on M6. Each flange leg that needs its own loop keeps its own output (M3 bottom, M4 right, M5 top).</mark></p></li>
 <li class="d6p"><p><mark><strong><span class="d6m">◆</span> Left flange leg.</strong> Z7L has no output of its own: it is in series with the top leg on M5, laid as 2 passes of 5 Ω/m (8.5 Ω), so it takes its share of the M5 current.</mark></p></li>
-<li class="d6p"><p><mark><strong><span class="d6m">◆</span> Floor group.</strong> Z4, EDF and Z6 are laid with 15 Ω/m wire, which sets the floor string to 141.2 Ω and its share of M2 against the top + sides string.</mark></p></li>
+<li class="d6p"><p><mark><strong><span class="d6m">◆</span> Floor group.</strong> Z4, EDF and Z6 are laid with 15 Ω/m wire, which sets the floor string to 139.6 Ω (141.2 Ω in the plan; EDF is cut to the 0.78 m that fits its strip) and its share of M2 against the top + sides string.</mark></p></li>
 <li class="d6p"><p><mark><strong><span class="d6m">◆</span> Z11 resistor.</strong> Z11 needs about a third of Z12's power. A 120 Ω resistor (≥ 10 W) in series with Z11, on the controller side, sets that split on the shared output M6.</mark></p></li>
 <li><p><strong>Parallel runs inside a zone.</strong> Where a zone has 2 runs (∥ in Fig. 9.2), they are the same wire and length, laid side by side, each covering half the patch, joined at the zone's two terminals.</p></li>
 <li class="d6p"><p><mark><strong><span class="d6m">◆</span> Joins at the controller only.</strong> Every zone keeps its own two leads to the controller. Series joins inside a string and the parallel joins between strings are made at the controller terminals, so a string can be measured, and changed, without opening the machine.</mark></p></li>
-<li class="d6p"><p><mark><strong><span class="d6m">◆</span> Fallback string on M2 (left wall and bottom edges).</strong> Z2 (left wall centre), EDR and EDL are installed on their jigs and wired in series (140.1 Ω) as a third parallel string on M2, through a removable link at the controller terminals. The link is open by default: the full runs need no heat there, because the left compartment (electronics, 30 W estimated, and the 13.1 W vaporizer) keeps the left wall warm. That heat is an estimate, not measured on the left wall, so the string is ready to use. With the link closed it takes 16.4 W at 100 % (Z2 7.8, EDR 4.1, EDL 4.5 W) and runs on the air loop, like the 11-MOSFET build's reserve channel; M2 then draws 1.14 A at 100 % (limit 1.21 A). Close it only if the left wall runs cold (test in 9.10): if the left compartment is as warm as estimated, the extra heat goes into the air, the air loop turns the other M2 zones down, and the coldest wall drops by about 0.81 / 0.59 / 0.25 K at 15 / 22 / 30 °C (planning model).</mark></p></li>
+<li class="d6p"><p><mark><strong><span class="d6m">◆</span> Fallback string on M2 (left wall and bottom edges).</strong> Z2 (left wall centre), EDR and EDL are installed on their jigs and wired in series (134.9 Ω) as a third parallel string on M2, through a removable link at the controller terminals. The link is open by default: the full runs need no heat there, because the left compartment (electronics, 30 W estimated, and the 13.1 W vaporizer) keeps the left wall warm. That heat is an estimate, not measured on the left wall, so the string is ready to use. With the link closed it takes 17.1 W at 100 % (Z2 8.5, EDR 3.8, EDL 4.8 W) and runs on the air loop, like the 11-MOSFET build's reserve channel; M2 then draws 1.15 A at 100 % (limit 1.21 A). Close it only if the left wall runs cold (test in 9.10): if the left compartment is as warm as estimated, the extra heat goes into the air, the air loop turns the other M2 zones down, and the coldest wall drops by about 0.81 / 0.59 / 0.25 K at 15 / 22 / 30 °C (planning model).</mark></p></li>
 <li><p><strong>Check after installing.</strong> Measure every zone and every string against Tables 9.3 and 9.4 (± 5 %) before connecting the controller.</p></li>
 </ul>
-<p><img src="media/fig_3e284a2120.png" style="width:6.69291in;height:8.16458in" /></p>
+<p><img src="media/fig_9c9c2797c0.png" style="width:6.69291in;height:8.16458in" /></p>
 <p><em><strong>Fig. 9.2 — <span class="d6m">◆</span></strong> Wiring of the six outputs: strings in parallel from +48 V to the output's MOSFET; dashed: the fallback string on M2 behind its open link; zones in series inside a string; each box gives the wire, runs × run length and the zone resistance.</em></p>
 <table>
 <colgroup>
@@ -3003,10 +3025,10 @@ mark{background:transparent;color:inherit}
 <td>M2</td>
 <td class="d6"><strong><span class="d6m">◆</span></strong> floor</td>
 <td>Z4 + EDF + Z6</td>
-<td>141.1</td>
-<td>0.340</td>
-<td>16.3</td>
-<td>0.79 A / 38.0 W</td>
+<td>139.6</td>
+<td>0.344</td>
+<td>16.5</td>
+<td>0.80 A / 38.2 W</td>
 </tr>
 <tr class="even">
 <td></td>
@@ -3021,10 +3043,10 @@ mark{background:transparent;color:inherit}
 <td></td>
 <td class="d6"><strong><span class="d6m">◆</span></strong> fallback (link open)</td>
 <td>Z2 + EDR + EDL</td>
-<td>140.1</td>
-<td>0.343</td>
-<td>16.4</td>
-<td class="d6"><strong><span class="d6m">◆</span></strong> link closed: 1.14 A / 54.4 W</td>
+<td>134.9</td>
+<td>0.356</td>
+<td>17.1</td>
+<td class="d6"><strong><span class="d6m">◆</span></strong> link closed: 1.15 A / 55.3 W</td>
 </tr>
 <tr class="even">
 <td>M3</td>
@@ -3203,7 +3225,7 @@ mark{background:transparent;color:inherit}
 <td>5.02</td>
 </tr>
 <tr class="even">
-<td colspan="11"><strong>M2 · floor — 141.1 Ω · 0.340 A · 16.3 W at 100 %</strong></td>
+<td colspan="11"><strong>M2 · floor — 139.6 Ω · 0.344 A · 16.5 W at 100 %</strong></td>
 </tr>
 <tr class="odd">
 <td>Z4</td>
@@ -3215,8 +3237,8 @@ mark{background:transparent;color:inherit}
 <td>5.24</td>
 <td>22</td>
 <td class="d6"><strong><span class="d6m">◆</span></strong> 78.57</td>
-<td>9.09</td>
-<td>1.74</td>
+<td>9.29</td>
+<td>1.77</td>
 </tr>
 <tr class="even">
 <td>EDF</td>
@@ -3224,12 +3246,12 @@ mark{background:transparent;color:inherit}
 <td>460 × 62</td>
 <td class="d6"><strong><span class="d6m">◆</span></strong> 15</td>
 <td>1</td>
-<td>0.88</td>
-<td>0.88</td>
+<td>0.78</td>
+<td>0.78</td>
 <td>20</td>
-<td class="d6"><strong><span class="d6m">◆</span></strong> 13.20</td>
-<td>1.53</td>
-<td>1.74</td>
+<td class="d6"><strong><span class="d6m">◆</span></strong> 11.70</td>
+<td>1.38</td>
+<td>1.77</td>
 </tr>
 <tr class="odd">
 <td>Z6</td>
@@ -3241,8 +3263,8 @@ mark{background:transparent;color:inherit}
 <td>3.29</td>
 <td>22</td>
 <td class="d6"><strong><span class="d6m">◆</span></strong> 49.34</td>
-<td>5.71</td>
-<td>1.74</td>
+<td>5.83</td>
+<td>1.77</td>
 </tr>
 <tr class="even">
 <td colspan="11"><strong>M2 · top + sides — 106.3 Ω · 0.452 A · 21.7 W at 100 %</strong></td>
@@ -3419,7 +3441,7 @@ mark{background:transparent;color:inherit}
 <td></td>
 </tr>
 <tr class="even">
-<td colspan="11" class="d6"><strong><span class="d6m">◆</span> M2 · fallback string, link open by default — 140.1 Ω · 0.343 A · 16.4 W at 100 % with the link closed</strong></td>
+<td colspan="11" class="d6"><strong><span class="d6m">◆</span> M2 · fallback string, link open by default — 134.9 Ω · 0.356 A · 17.1 W at 100 % with the link closed</strong></td>
 </tr>
 <tr class="odd">
 <td>EDR</td>
@@ -3427,11 +3449,11 @@ mark{background:transparent;color:inherit}
 <td>630 × 157</td>
 <td>8</td>
 <td>1</td>
-<td>4.36</td>
-<td>4.36</td>
+<td>3.71</td>
+<td>3.71</td>
 <td>20</td>
-<td>34.88</td>
-<td>4.09</td>
+<td>29.64</td>
+<td>3.75</td>
 <td></td>
 </tr>
 <tr class="even">
@@ -3444,7 +3466,7 @@ mark{background:transparent;color:inherit}
 <td>2.55</td>
 <td>22</td>
 <td>38.31</td>
-<td>4.50</td>
+<td>4.85</td>
 <td></td>
 </tr>
 <tr class="odd">
@@ -3457,7 +3479,7 @@ mark{background:transparent;color:inherit}
 <td>8.37</td>
 <td>20</td>
 <td>66.94</td>
-<td>7.85</td>
+<td>8.48</td>
 <td></td>
 </tr>
 </tbody>
@@ -3480,16 +3502,16 @@ mark{background:transparent;color:inherit}
 <tr class="odd">
 <td>5 Ω/m</td>
 <td class="d6"><strong><span class="d6m">◆</span></strong> 27.0 m</td>
-<td>34.7 m</td>
+<td>34.6 m</td>
 </tr>
 <tr class="even">
 <td>8 Ω/m</td>
-<td>41.6 m</td>
-<td>41.6 m</td>
+<td>41.0 m</td>
+<td>41.0 m</td>
 </tr>
 <tr class="odd">
 <td>15 Ω/m</td>
-<td class="d6"><strong><span class="d6m">◆</span></strong> 34.2 m</td>
+<td class="d6"><strong><span class="d6m">◆</span></strong> 34.1 m</td>
 <td>28.3 m</td>
 </tr>
 <tr class="even">
@@ -3663,25 +3685,25 @@ mark{background:transparent;color:inherit}
 <tr class="odd">
 <td>Z4</td>
 <td>Bottom wall centre</td>
-<td>9.09</td>
-<td>3.88</td>
-<td>2.22</td>
-<td>0.17</td>
+<td>9.29</td>
+<td>3.96</td>
+<td>2.27</td>
+<td>0.18</td>
 </tr>
 <tr class="even">
 <td>EDF</td>
 <td>Edge bottom-front</td>
-<td>1.53</td>
-<td>0.65</td>
-<td>0.37</td>
+<td>1.38</td>
+<td>0.59</td>
+<td>0.34</td>
 <td>0.03</td>
 </tr>
 <tr class="odd">
 <td>Z6</td>
 <td>Autoport flange wire</td>
-<td>5.71</td>
-<td>2.44</td>
-<td>1.40</td>
+<td>5.83</td>
+<td>2.49</td>
+<td>1.43</td>
 <td>0.11</td>
 </tr>
 <tr class="even">
@@ -3727,8 +3749,8 @@ mark{background:transparent;color:inherit}
 <tr class="odd">
 <td><strong>Σ</strong></td>
 <td><strong>output</strong></td>
-<td><strong>38.0</strong></td>
-<td><strong>16.2</strong></td>
+<td><strong>38.2</strong></td>
+<td><strong>16.3</strong></td>
 <td><strong>9.3</strong></td>
 <td><strong>0.7</strong></td>
 </tr>
@@ -3897,10 +3919,10 @@ mark{background:transparent;color:inherit}
 <td>1 × 2.98</td>
 <td>14.92</td>
 <td>20.9</td>
-<td>3.7</td>
-<td>0.75</td>
-<td>0.9</td>
-<td>fails</td>
+<td>0.4</td>
+<td>0.32</td>
+<td>0.4</td>
+<td>pass</td>
 </tr>
 <tr class="odd">
 <td>EBR</td>
@@ -3933,10 +3955,10 @@ mark{background:transparent;color:inherit}
 <td>1 × 3.80</td>
 <td>18.98</td>
 <td>20.1</td>
-<td>1.0</td>
-<td>0.90</td>
-<td>1.8</td>
-<td>fails</td>
+<td>0.2</td>
+<td>0.27</td>
+<td>0.4</td>
+<td>pass</td>
 </tr>
 <tr class="even">
 <td>Z8</td>
@@ -3978,13 +4000,13 @@ mark{background:transparent;color:inherit}
 <td>EDF</td>
 <td>M2</td>
 <td class="d6"><strong><span class="d6m">◆</span></strong> 15</td>
-<td>1 × 0.88</td>
-<td class="d6"><strong><span class="d6m">◆</span></strong> 13.20</td>
+<td>1 × 0.78</td>
+<td class="d6"><strong><span class="d6m">◆</span></strong> 11.70</td>
 <td>20.0</td>
-<td>0.3</td>
-<td>0.22</td>
-<td>0.7</td>
-<td>fails</td>
+<td>0.5</td>
+<td>0.23</td>
+<td>1.1</td>
+<td>pass</td>
 </tr>
 <tr class="even">
 <td>Z6</td>
@@ -3993,10 +4015,10 @@ mark{background:transparent;color:inherit}
 <td>1 × 3.29</td>
 <td class="d6"><strong><span class="d6m">◆</span></strong> 49.34</td>
 <td>22.0</td>
-<td>11.6</td>
+<td>2.7</td>
 <td>0.34</td>
 <td>0.0</td>
-<td>fails</td>
+<td>pass</td>
 </tr>
 <tr class="odd">
 <td>Z1</td>
@@ -4056,19 +4078,19 @@ mark{background:transparent;color:inherit}
 <td>0.1</td>
 <td>0.48</td>
 <td>0.6</td>
-<td>fails</td>
+<td>pass</td>
 </tr>
 <tr class="even">
 <td>EDR</td>
 <td class="d6"><strong><span class="d6m">◆</span></strong> M2 link</td>
 <td>8</td>
-<td>1 × 4.36</td>
-<td>34.88</td>
+<td>1 × 3.71</td>
+<td>29.64</td>
 <td>20.0</td>
 <td>0.0</td>
 <td>0.01</td>
 <td>0.0</td>
-<td>fails</td>
+<td>pass</td>
 </tr>
 <tr class="odd">
 <td>EDL</td>
@@ -4097,7 +4119,7 @@ mark{background:transparent;color:inherit}
 </tbody>
 </table>
 <p><em>Table 9.8 — Wire per zone as laid and its checks. Bare = share of the zone farther from the wire than the 0.2 K-dip half pitch, on the flat pattern and on the real tub in 3D.</em></p>
-<p><img src="media/fig_4561f73114.png" style="width:6.29921in;height:4.56377in" /></p>
+<p><img src="media/fig_b41dc4d204.png" style="width:6.29921in;height:4.56377in" /></p>
 <p><em>Fig. 9.4 — Coverage on the real tub, in 3D. Red: farther from any wire than the zone's 0.2 K-dip half pitch; black: CAD parts on the skin; grey: 5 mm clearance round them; blue: the wire.</em></p>
 <p>The door's right side wall under the door front panel (Z8R, 24 % bare in 3D) cannot take wire: the panel sits 2–4 mm off the skin there, too close for the 3 mm wire. The autoport sleeves are heated by two rings joined to the Z6 flange-face loop.</p>
 <p><img src="media/fig_64a9d15b0f.png" style="width:5.51181in;height:5.64278in" /></p>
@@ -4120,11 +4142,11 @@ mark{background:transparent;color:inherit}
 <p><em>Fig. 9.12 — Door right band (Z8R): four straight full-height lanes on the open part beside the door front panel band. Output M1.</em></p>
 <p><img src="media/fig_e3c77f6b98.png" style="width:4.92126in;height:5.16981in" /></p>
 <p><em><strong>Fig. 9.13 — Floor (Z4), seen from below, front up. Output M2. <span class="d6m">◆</span></strong> Laid with 15 Ω/m in this build.</em></p>
-<p><img src="media/fig_a23e59fdb9.png" style="width:4.92126in;height:8.39034in" /></p>
+<p><img src="media/fig_1205fe0960.png" style="width:4.92126in;height:8.39034in" /></p>
 <p><em><strong>Fig. 9.14 — Autoport flange face (Z6); the sleeve rings are in Fig. 9.6. Output M2. <span class="d6m">◆</span></strong> Laid with 15 Ω/m in this build.</em></p>
-<p><img src="media/fig_d736aeba11.png" style="width:4.92126in;height:2.88049in" /></p>
+<p><img src="media/fig_1fbf33d567.png" style="width:4.92126in;height:2.88049in" /></p>
 <p><em>Fig. 9.15 — Bottom-back corner and back strip (Z10). Output M1.</em></p>
-<p><img src="media/fig_8443cf683f.png" style="width:4.92126in;height:2.59233in" /></p>
+<p><img src="media/fig_c26f5f699c.png" style="width:4.92126in;height:2.59233in" /></p>
 <p><em>Fig. 9.16 — Edge back-top (EBT). Output M1.</em></p>
 <p><img src="media/fig_88e5d70769.png" style="width:4.92126in;height:10.50228in" /></p>
 <p><em>Fig. 9.17 — Edge back-right (EBR). Output M1.</em></p>
@@ -4134,31 +4156,32 @@ mark{background:transparent;color:inherit}
 <p><em>Fig. 9.19 — Edge top-left (ETL): two straight serpentine bands, out along the lower band and back along the upper one, both ends at the terminal. Output M2.</em></p>
 <p><img src="media/fig_d42b305295.png" style="width:4.92126in;height:2.85181in" /></p>
 <p><em>Fig. 9.20 — Edge top-right (ETR): two straight serpentine bands; both leads climb side by side to the top-right terminal, clear of the top wall (Z1) U-turns. Output M2.</em></p>
-<p><img src="media/fig_c0b6f0770b.png" style="width:4.92126in;height:14.45794in" /></p>
+<p><img src="media/fig_65e54adad2.png" style="width:4.92126in;height:14.45794in" /></p>
 <p><em>Fig. 9.21 — Edge left-front (ELF): 8 Ω/m rungs (same 19.05 Ω as the 15 Ω/m spec). Output M2.</em></p>
-<p><img src="media/fig_8c4ee8dc8c.png" style="width:4.92126in;height:2.22276in" /></p>
+<p><img src="media/fig_470c2c2eb4.png" style="width:4.92126in;height:2.22276in" /></p>
 <p><em><strong>Fig. 9.22 — Edge bottom-front (EDF): one rectangular loop. Output M2. <span class="d6m">◆</span></strong> Laid with 15 Ω/m in this build.</em></p>
 <p><img src="media/fig_59e21a0647.png" style="width:4.92126in;height:3.16689in" /></p>
 <p><em>Fig. 9.23 — Edge bottom-left (EDL), fallback string on M2 (link open by default): two straight serpentine bands, 15 Ω/m × 2.55 m (the same 38.31 Ω as the 8 Ω/m spec). The floor wire (Z4) runs along its bottom strip, so the 8 Ω/m length no longer fitted at a 20 mm pitch.</em></p>
-<p><img src="media/fig_e3dd96ac20.png" style="width:4.92126in;height:2.96504in" /></p>
+<p><img src="media/fig_e86d65c0d7.png" style="width:4.92126in;height:2.96504in" /></p>
 <p><em>Fig. 9.24 — Edge bottom-right (EDR), fallback string on M2 (link open by default): straight lanes, both leads brought down the right edge to the corner terminal.</em></p>
 <p>Flange legs. The gasket and door sit on the flange returns, so the legs are wrapped, not routed: lengthwise passes along each return, both ends at one end of the leg. Top, bottom and right legs: 4 passes of 15 Ω/m at about 9.7 mm pitch (2.64 m, 39.6 Ω on the 660 mm top and bottom legs; 3.44 m, 51.6 Ω on the 861 mm side leg). The U-turns at the leg ends are about 5 mm radius.</p>
-<p class="d6p"><mark><strong><span class="d6m">◆</span></strong> Left leg (Z7L): 2 passes of 5 Ω/m, 1.70 m, 8.5 Ω (11 MOSFET: 4 passes of 15 Ω/m). Proposed placement, to be confirmed: the two passes at a quarter and three quarters of the return's width, so the heat spreads over the return.</mark></p>
+<p class="d6p"><mark><strong><span class="d6m">◆</span></strong> Left leg (Z7L): 2 passes of 5 Ω/m, 1.70 m, 8.5 Ω (11 MOSFET: 4 passes of 15 Ω/m). Placement (confirmed): the two passes at a quarter and three quarters of the return's width, so the heat spreads over the return.</mark></p>
 <p><img src="media/fig_1e8365682a.png" style="width:5.90551in;height:2.08964in" /></p>
 <p><em>Fig. 9.25 — Flange leg return with 4 passes, to scale (top, bottom and right legs): the passes fit only with tight U-turns.</em></p>
 <h2 id="installation-jigs-1">9.7 Installation jigs</h2>
-<p class="d6p"><mark><strong><span class="d6m">◆</span></strong> Three jigs have their own 6-MOSFET version: Z4, EDF and Z6 (part number INCV6-HJ-&lt;zone&gt;-AL13-6M). Their laser cut is the same as the shared jig, entity by entity (outline, windows, slots, bending marks, bend table, Onshape part); only the engraving differs: the part number and the wire line, which gives the 15 Ω/m wire and the zone resistance the installer checks (Z4 78.57 Ω, EDF 13.20 Ω, Z6 49.34 Ω). On these three the engraving is also clean: every engraved text on the metal, at least 2 mm from the edge and 1 mm from every slot, window, hole, bending mark and other engraving, and off the bend bands. Files: docs/jigs_al_6mos in the private repository. The other 15 jigs are shared with the 11-MOSFET build as they are.</mark></p>
+<p class="d6p"><mark><strong><span class="d6m">◆</span></strong> Three jigs have their own 6-MOSFET version: Z4, EDF and Z6 (part number INCV6-HJ-&lt;zone&gt;-AL13-6M). Their laser cut is the same as the shared jig, entity by entity (outline, windows, slots, bending marks, bend table, Onshape part); only the engraving differs: the part number and the wire line, which gives the 15 Ω/m wire and the zone resistance the installer checks (Z4 78.57 Ω, EDF 11.70 Ω, Z6 49.34 Ω). On these three the engraving is also clean: every engraved text on the metal, at least 2 mm from the edge and 1 mm from every slot, window, hole, bending mark and other engraving, and off the bend bands. Files: docs/jigs_al_6mos in the private repository. The other 15 jigs are shared with the 11-MOSFET build as they are.</mark></p>
 <p>Each wall zone has one marking jig, laser cut from 1.3 mm aluminium to the laser &amp; bending SOP (ME-SOP-002-003). It drops over the parts on the skin through windows, is set on the tub by what is already there, and carries the wire line as dashed slots: mark through the slots, lift the jig off, lay the wire on the line. The 15 Ω/m wire of the floor zones goes in the same 1.6 mm slots as the other grades. Six jigs are flat (Z2, Z3, Z5, Z8R, EDF, ELF); twelve sit across a corner of the tub and are bent on the press brake after the laser. The laser files (DXF), the bend table and the radius check jigs are in the private simulation repository, docs/jigs_al, with a README; they are not published here.</p>
 <p class="d6p"><mark><strong><span class="d6m">◆</span></strong> Onshape: document</mark> <a href="https://formulatrix.onshape.com/documents/745efda2f55a781e3ae5d44f/w/f0342ecdc627c29e1c794c7a"><u>INCV6 Heater Jigs</u></a> <mark>(Formulatrix Onshape account; the links open for members with access). 6-MOSFET set:</mark> <a href="https://formulatrix.onshape.com/documents/745efda2f55a781e3ae5d44f/w/f0342ecdc627c29e1c794c7a/e/9ec6f7dcd768571410e029ab"><u>6-MOSFET jigs (flat)</u></a> <mark>(all 18 jigs flat) and</mark> <a href="https://formulatrix.onshape.com/documents/745efda2f55a781e3ae5d44f/w/f0342ecdc627c29e1c794c7a/e/50a480acf7177063bfcc6c70"><u>6-MOSFET jigs (formed, sheet metal)</u></a> <mark>(the 13 bent jigs as sheet metal). 11-MOSFET set:</mark> <a href="https://formulatrix.onshape.com/documents/745efda2f55a781e3ae5d44f/w/f0342ecdc627c29e1c794c7a/e/987538a97c18fb46d563a93b"><u>11-MOSFET jigs (flat)</u></a> <mark>and</mark> <a href="https://formulatrix.onshape.com/documents/745efda2f55a781e3ae5d44f/w/f0342ecdc627c29e1c794c7a/e/f4b55485ae4720944bf6fbe8"><u>11-MOSFET jigs (formed, sheet metal)</u></a><mark>. Every part is named and coloured by build: grey "… - 11 + 6 MOSFET (shared)", blue "… - 11 MOSFET only", orange "…-6M - 6 MOSFET only"; its part number (INCV6-HJ-&lt;zone&gt;-AL13 or …-AL13-6M) and description (the engraved wire line) are set too.</mark></p>
-<p><img src="media/fig_9c031cef80.png" style="width:6.69291in;height:3.34646in" /></p>
+<p><img src="media/fig_c435f5caf2.png" style="width:6.69291in;height:3.34646in" /></p>
 <p><em>Fig. 9.26 — Installation jigs in 1.3 mm aluminium, all 18 at one scale (bent jigs flat, seen from the inside). Red: marking slots; white: windows round the parts.</em></p>
 <p>Cutting (fiber laser) and the SOP rules applied.</p>
 <ul>
 <li><p><strong>Layers:</strong> CUT and SLOT are cut through (outline, windows, terminal hole, zone name; wire slots 1.6 mm wide, 26.6 mm long, 3.4 mm bridges). ENGRAVE and MARK are marking only (MARK: the bending lines). The notes outside each part say so, with the material and the part number INCV6-HJ-&lt;zone&gt;-AL13.</p></li>
 <li><p><strong>Label:</strong> each jig carries its zone name only ("EBL", "Z8R"), cut through as stencil letters 10 mm high, with 1.5 mm bridges holding the letter counters, on the main flat clear of slots, windows and folds.</p></li>
+<li><p><strong>Engraving:</strong> every engraved line sits on the metal at least 2 mm from the outline and 1 mm from any cut, mark or other engraving, off the bend zones; a feature label (DATUM, REG, IN/OUT) stays next to its feature, in a short form where the long one does not fit; on a narrow jig a long line is turned along the jig.</p></li>
 <li><p><strong>Laser rules:</strong> no hole, slot or web of sheet under 1.3 mm (1 × t), no hole closer than 1.3 mm to the edge, no double cut lines; spikes, teeth and slivers of outline narrower than 3 mm are taken off.</p></li>
 <li><p><strong>Bent jigs:</strong> the DXF is drawn seen from the inside (tub side), so the radius marking is on the inside of the bends (SOP rule 11) and every fold goes up.</p></li>
-<li><p><strong>Hole to bend ≥ 3 × t (3.9 mm):</strong> applied at the brake bends: no wire slot within 3.9 mm of a brake fold. On the radius bends (R10 and up, bump bending) the wire slots are kept, across the radius too, so the wire line can be marked and followed over the corner; this departs from the SOP rule on purpose, and the slots there may open a little in bending. Windows that come near any fold are opened right across it, as a relief, unless that would bring them within 6 mm of the jig's edge (the Z1 rail windows run from fold to fold): those are left as drawn, ending in the bend.</p></li>
+<li><p><strong>Hole to bend ≥ 3 × t (3.9 mm):</strong> applied at the brake bends: no wire slot within 3.9 mm of a brake fold. On the radius bends (R10 and up, bump bending) the wire slots are kept, across the radius too, so the wire line can be marked and followed over the corner; this departs from the SOP rule on purpose, and the slots there may open a little in bending. Windows that come near any fold are opened right across it, as a relief, unless that would bring them within 6 mm of the jig's edge (the Z1 rail windows run from fold to fold) or the window runs along the fold (the Z4 floor locator): those are left as drawn, ending in the bend, with a round relief 2.6 mm across (2 × t) at each of their corners in the bend, so the bend cannot start a tear there (Z1, Z4, ETL).</p></li>
 <li><p><strong>Bare flanges:</strong> a flange past a fold that carries no wire slot and no reference (no window, locator, pin hole) is left off: the jig is cut 1 mm onto the flat before the bend and stays flat there. A flange kept only as a datum edge or corner seat must run at least 100 mm along its fold; a shorter one is left off too. A fold with no flange left is dropped (the Z8 bottom crease, one Z10 side fold, the EBR bottom fold, the ELF fold, which makes ELF a flat jig). Where a wire slot runs right at the zone edge of a fold that keeps other flanges, the piece is made one clean flange instead.</p></li>
 <li><p><strong>Flange ≥ 6 mm:</strong> where a jig stopped just past a fold it is carried on to a 6.5 mm flat after the radius; a stretch shorter than 6 mm at the jig's end gets no tab, the jig is cut back off the fold there.</p></li>
 <li><p><strong>Radius ≥ R10 (aluminium):</strong> tub corners of R40, R39, R31, R23, R16 and R14 are radius bends (bump bending); corners under R10 (the R2 creases, R5.3 and the 17–18° floor steps) are brake bends, inside R1.18.</p></li>
@@ -4166,7 +4189,7 @@ mark{background:transparent;color:inherit}
 <li><p><strong>One edge, two radii:</strong> the Z8 top edge (R23 / R31) gets a 2 mm relief slit between the two parts, so each part folds on its own radius. The Z10 front edge (R16 then R5.3 on the tub) is made as one R16 bump bend along its whole length, with no slit; on the R5.3 part its flange sits about 4.4 mm off the tub's position.</p></li>
 <li><p><strong>Corner relief:</strong> where a brake crease would run on past its end into another fold (the EBR bottom corner, crease into the R40 bottom fold), a slit from the jig's edge to the crease's end, 3.9 mm wide so it clears the crease's own bend zone, so each fold bends on its own.</p></li>
 <li><p><strong>Marking and gauges:</strong> MARK lines at the start, middle and end of each radius, 20 mm at both edges; one radius check jig per radius (R14, R16, R23, R31, R39, R40), part number engraved.</p></li>
-<li><p><strong>Gentle steps:</strong> a rigid sheet does not flex onto them: near a jig edge the jig is trimmed back to the step (Z4 top edge, Z8 side strip and hem, Z10, the EBT end arms); inside the floor jig (Z4) each finger gets a short 17–18° brake bend at the floor step.</p></li>
+<li><p><strong>Gentle steps:</strong> a rigid sheet does not flex onto them: near a jig edge the jig is trimmed back to the step (Z4 top edge, Z8 side strip and hem, Z10); inside the floor jig (Z4) each finger gets a short 17–18° brake bend at the floor step.</p></li>
 </ul>
 <p>Marking the wire across a fold. On a radius bend the slots run on over the radius, so the line is marked through them as on the flats. At a brake bend the slots within 3.9 mm are gone, and the wire there is drawn from what is left: a wire crossing the fold is the straight line joining its slot ends on the two sides; a wire running along the fold is placed by small V notches in the jig's edge at both ends of the fold.</p>
 <table>
@@ -4306,32 +4329,52 @@ mark{background:transparent;color:inherit}
 <tr class="even">
 <td>Z10</td>
 <td>1</td>
-<td>53°</td>
-<td>R39</td>
+<td>65°</td>
+<td>R39.4</td>
 <td>radius</td>
-<td>66</td>
-<td>6 / 526</td>
+<td>35</td>
+<td>6 / 0</td>
 <td>RG-R39</td>
 </tr>
 <tr class="odd">
 <td>Z10</td>
 <td>2</td>
-<td>90°</td>
-<td>R15.6</td>
+<td>53°</td>
+<td>R39</td>
 <td>radius</td>
-<td>485</td>
-<td>66 / 84</td>
-<td>RG-R16</td>
+<td>81</td>
+<td>6 / 466</td>
+<td>RG-R39</td>
+</tr>
+<tr class="even">
+<td>Z10</td>
+<td>3</td>
+<td>90°</td>
+<td>R14</td>
+<td>radius</td>
+<td>507</td>
+<td>60 / 94</td>
+<td>RG-R14</td>
+</tr>
+<tr class="odd">
+<td>EBT</td>
+<td>1</td>
+<td>46°</td>
+<td>R40.3</td>
+<td>radius</td>
+<td>58</td>
+<td>436 / 6</td>
+<td>RG-R40</td>
 </tr>
 <tr class="even">
 <td>EBT</td>
-<td>1</td>
-<td>90°</td>
-<td>R13.6</td>
-<td>radius</td>
-<td>510</td>
-<td>112 / 54</td>
-<td>RG-R14</td>
+<td>2</td>
+<td>83°</td>
+<td>R1.18</td>
+<td>brake</td>
+<td>535</td>
+<td>83 / 54</td>
+<td></td>
 </tr>
 <tr class="odd">
 <td>EBR</td>
@@ -4453,7 +4496,7 @@ mark{background:transparent;color:inherit}
 <td class="d6"><strong><span class="d6m">◆</span></strong> Z6-6M</td>
 <td>259 × 691</td>
 <td>1 (1 radius, 0 brake)</td>
-<td>60</td>
+<td>59</td>
 <td>M2</td>
 </tr>
 <tr class="odd">
@@ -4472,16 +4515,16 @@ mark{background:transparent;color:inherit}
 </tr>
 <tr class="odd">
 <td>Z10</td>
-<td>569 × 173</td>
-<td>2 (2 radius, 0 brake)</td>
-<td>126</td>
+<td>618 × 176</td>
+<td>3 (3 radius, 0 brake)</td>
+<td>117</td>
 <td>M1</td>
 </tr>
 <tr class="even">
 <td>EBT</td>
-<td>513 × 187</td>
-<td>1 (1 radius, 0 brake)</td>
-<td>96</td>
+<td>586 × 144</td>
+<td>2 (1 radius, 1 brake)</td>
+<td>73</td>
 <td>M1</td>
 </tr>
 <tr class="odd">
@@ -4514,14 +4557,14 @@ mark{background:transparent;color:inherit}
 </tr>
 <tr class="odd">
 <td>ELF</td>
-<td>84 × 670</td>
+<td>84 × 671</td>
 <td>flat</td>
-<td>79</td>
+<td>78</td>
 <td>M2</td>
 </tr>
 <tr class="even">
 <td class="d6"><strong><span class="d6m">◆</span></strong> EDF-6M</td>
-<td>419 × 70</td>
+<td>417 × 60</td>
 <td>flat</td>
 <td>26</td>
 <td>M2</td>
@@ -4551,37 +4594,37 @@ mark{background:transparent;color:inherit}
 <li><p>Mark through every slot with a fine marker (tip 1.2 mm or less); mark the terminal through its hole; on a radius, draw the wire from the slot ends and the edge notches as above.</p></li>
 <li><p>Lift the jig off, join the dashes, and lay the wire on the line from the terminal (U-turns at 10 mm radius; the flange legs about 5 mm). Tape it down and check the zone resistance against the label.</p></li>
 </ul>
-<p><img src="media/fig_cd23c7a32a.png" style="width:5.90551in;height:3.69621in" /></p>
+<p><img src="media/fig_278e98878d.png" style="width:5.90551in;height:3.69621in" /></p>
 <p><em>Fig. 9.27 — Z1 jig, aluminium 1.3 mm.</em></p>
 <p><img src="media/fig_065b5872bb.png" style="width:5.90551in;height:6.5451in" /></p>
 <p><em>Fig. 9.28 — Z2 jig, aluminium 1.3 mm.</em></p>
 <p><img src="media/fig_adf702fabb.png" style="width:5.90551in;height:5.77386in" /></p>
 <p><em>Fig. 9.29 — Z3 jig, aluminium 1.3 mm.</em></p>
-<p><img src="media/fig_11cf937c92.png" style="width:6.49606in;height:2.84638in" /></p>
+<p><img src="media/fig_f4a82f4ba8.png" style="width:6.49606in;height:2.84638in" /></p>
 <p><em><strong>Fig. 9.30 — <span class="d6m">◆</span></strong> Z4 jig, 6-MOSFET version INCV6-HJ-Z4-AL13-6M, aluminium 1.3 mm: same cut as the shared jig; orange: the engraving that differs.</em></p>
 <p><img src="media/fig_ff97c4a807.png" style="width:5.90551in;height:6.67769in" /></p>
 <p><em>Fig. 9.31 — Z5 jig, aluminium 1.3 mm.</em></p>
-<p><img src="media/fig_5fad9da6f8.png" style="width:6.49606in;height:4.01134in" /></p>
+<p><img src="media/fig_59c65df32a.png" style="width:6.49606in;height:4.01134in" /></p>
 <p><em><strong>Fig. 9.32 — <span class="d6m">◆</span></strong> Z6 jig, 6-MOSFET version INCV6-HJ-Z6-AL13-6M, aluminium 1.3 mm: same cut as the shared jig; orange: the engraving that differs.</em></p>
 <p><img src="media/fig_e2c0a818f2.png" style="width:5.90551in;height:3.67747in" /></p>
 <p><em>Fig. 9.33 — Z8 jig, aluminium 1.3 mm.</em></p>
 <p><img src="media/fig_fe3adde3b4.png" style="width:4.33071in;height:4.85229in" /></p>
 <p><em>Fig. 9.34 — Z8R jig, aluminium 1.3 mm.</em></p>
-<p><img src="media/fig_f2913b7ed7.png" style="width:5.90551in;height:1.62476in" /></p>
+<p><img src="media/fig_d3c74b9e5e.png" style="width:5.90551in;height:1.54554in" /></p>
 <p><em>Fig. 9.35 — Z10 jig, aluminium 1.3 mm.</em></p>
-<p><img src="media/fig_fa8802e745.png" style="width:5.90551in;height:1.88448in" /></p>
+<p><img src="media/fig_578d1ac8bc.png" style="width:5.90551in;height:1.37895in" /></p>
 <p><em>Fig. 9.36 — EBT jig, aluminium 1.3 mm.</em></p>
 <p><img src="media/fig_2eced085a2.png" style="width:4.33071in;height:2.69135in" /></p>
 <p><em>Fig. 9.37 — EBR jig, aluminium 1.3 mm.</em></p>
 <p><img src="media/fig_e3bfcbf104.png" style="width:4.33071in;height:2.69408in" /></p>
 <p><em>Fig. 9.38 — EBL jig, aluminium 1.3 mm.</em></p>
-<p><img src="media/fig_968c444fc1.png" style="width:5.90551in;height:2.05409in" /></p>
+<p><img src="media/fig_b15b88579d.png" style="width:5.90551in;height:2.05409in" /></p>
 <p><em>Fig. 9.39 — ETL jig, aluminium 1.3 mm.</em></p>
 <p><img src="media/fig_12902ca23a.png" style="width:5.90551in;height:1.70949in" /></p>
 <p><em>Fig. 9.40 — ETR jig, aluminium 1.3 mm.</em></p>
-<p><img src="media/fig_239cd77162.png" style="width:4.33071in;height:4.90601in" /></p>
+<p><img src="media/fig_b53f3e95f3.png" style="width:4.33071in;height:4.92418in" /></p>
 <p><em>Fig. 9.41 — ELF jig, aluminium 1.3 mm.</em></p>
-<p><img src="media/fig_a1127e5268.png" style="width:6.49606in;height:3.09207in" /></p>
+<p><img src="media/fig_03fbb29b16.png" style="width:6.49606in;height:3.02426in" /></p>
 <p><em><strong>Fig. 9.42 — <span class="d6m">◆</span></strong> EDF jig, 6-MOSFET version INCV6-HJ-EDF-AL13-6M, aluminium 1.3 mm: same cut as the shared jig; orange: the engraving that differs.</em></p>
 <p><img src="media/fig_5cf2df8d84.png" style="width:5.90551in;height:2.23694in" /></p>
 <p><em>Fig. 9.43 — EDL jig, aluminium 1.3 mm.</em></p>
@@ -4592,8 +4635,8 @@ mark{background:transparent;color:inherit}
 <p>The flange legs (Z7L, Z7T, Z7B, Z7R) have no jig: they are wrapped by hand.</p>
 <h2 id="for-the-electronics-team">9.8 For the electronics team</h2>
 <ul>
-<li class="d6p"><p><mark><strong><span class="d6m">◆</span></strong> Six heater outputs at 48 V. Current per output at full power: M1 1.06 A, M2 0.79 A, M3 1.21 A, M4 0.93 A, M5 1.00 A, M6 0.49 A; 5.5 A for all six.</mark></p></li>
-<li class="d6p"><p><mark><strong><span class="d6m">◆</span></strong> M2 fallback string (Z2 + EDR + EDL, 140.1 Ω): its two leads end on the M2 terminal block with a removable link (jumper), open as built. With the link closed M2 draws 1.14 A at full power: size the M2 fuse and wiring for that current.</mark></p></li>
+<li class="d6p"><p><mark><strong><span class="d6m">◆</span></strong> Six heater outputs at 48 V. Current per output at full power: M1 1.06 A, M2 0.80 A, M3 1.21 A, M4 0.93 A, M5 1.00 A, M6 0.49 A; 5.5 A for all six.</mark></p></li>
+<li class="d6p"><p><mark><strong><span class="d6m">◆</span></strong> M2 fallback string (Z2 + EDR + EDL, 134.9 Ω): its two leads end on the M2 terminal block with a removable link (jumper), open as built. With the link closed M2 draws 1.15 A at full power: size the M2 fuse and wiring for that current.</mark></p></li>
 <li class="d6p"><p><mark><strong><span class="d6m">◆</span></strong> M1, M2 and M6 each carry two strings joined in parallel at the controller terminals; M3, M4 and M5 are single series strings (M5: top leg + left leg).</mark></p></li>
 <li class="d6p"><p><mark><strong><span class="d6m">◆</span></strong> Resistor: 120 Ω ± 5 %, 10 W or more (3.7 W at full output), on metal, away from the sensor electronics, in series with Z11 only.</mark></p></li>
 <li class="d6p"><p><mark><strong><span class="d6m">◆</span></strong> Sensors: sensor_1 (chamber air) for M2; one mid-leg sensor on each of the bottom, right and top flange legs for M3, M4, M5; the Z12 door sensor for M6. M1 runs from the room temperature.</mark></p></li>
@@ -4690,7 +4733,6 @@ mark{background:transparent;color:inherit}
 <p class="d6p"><mark><strong><span class="d6m">◆</span></strong> At 15 and 22 °C the 6-output build is 0.1 K colder than the 11-output build at the coldest spot; at 30 °C it is 0.06 K warmer there. In every room it has more wall below the margin (1.5–4×): at 15 and 22 °C mostly on the back and right walls, at 30 °C on the right wall and top (there the shared air output runs at only 2 %). Like the 11-output build it does not reach the 0.6 K margin at 15 °C.</mark></p>
 <h2 id="open-items-for-this-build">9.10 Open items for this build</h2>
 <ul>
-<li class="d6p"><p><mark><strong><span class="d6m">◆</span> Left flange leg.</strong> Placement of the two 5 Ω/m passes on the left leg return, to confirm.</mark></p></li>
 <li><p><strong>15 °C margin.</strong> Not reached (0.09 K of the 0.6 K needed), as in the 11-output build.</p></li>
 <li class="d6p"><p><mark><strong><span class="d6m">◆</span> Right wall at 30 °C.</strong> 330 cm² below the margin; the cause is not checked yet.</mark></p></li>
 <li class="d6p"><p><mark><strong><span class="d6m">◆</span> Fallback link on M2 (Z2, EDR, EDL).</strong> Decide on the prototype: in a 15 °C room, at steady state with the electronics running as in use (fan on), read the left wall centre (Z2 area). At or above 35.68 °C: leave the link open. Below: close the link. The planning-model numbers in 9.3 assume the 30 W electronics estimate; a full run with a lower electronics heat would show how much the left wall depends on it.</mark></p></li>
