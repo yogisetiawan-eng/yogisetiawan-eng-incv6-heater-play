@@ -26,7 +26,7 @@ td.d6,tr:first-child td.d6,tr:nth-child(even) td.d6{background:#fff1b8}
 .d6m{color:#c2410c;font-weight:bold}
 mark{background:transparent;color:inherit}
 @media(max-width:900px){.wrap{display:block}aside{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line)}main{padding:18px}}
-</style></head><body><div class=wrap><aside><b>Contents</b><a class="l1" href="#summary">1. Summary</a><a class="l1" href="#requirement-and-acceptance">2. Requirement and acceptance</a><a class="l1" href="#method">3. Method</a><a class="l2" href="#why-elmer-fem">3.1 Why Elmer FEM</a><a class="l2" href="#from-cad-to-simulation">3.2 From CAD to simulation</a><a class="l2" href="#model-check-against-the-prototype">3.3 Model check against the prototype</a><a class="l1" href="#original-heater-layout-and-its-problem">4. Original heater layout and its problem</a><a class="l2" href="#where-the-heat-goes">4.1 Where the heat goes</a><a class="l2" href="#what-goes-wrong">4.2 What goes wrong</a><a class="l1" href="#tuned-layout">5. Tuned layout</a><a class="l2" href="#heater-zones-on-the-real-tub">5.1 Heater zones on the real tub</a><a class="l2" href="#control-structure">5.2 Control structure</a><a class="l2" href="#how-it-was-tuned">5.3 How it was tuned</a><a class="l1" href="#results">6. Results</a><a class="l2" href="#all-rooms">6.1 All rooms</a><a class="l2" href="#room-15-c">6.2 Room 15 °C</a><a class="l2" href="#room-22-c">6.3 Room 22 °C</a><a class="l2" href="#room-30-c">6.4 Room 30 °C</a><a class="l2" href="#front-flange-original-vs-tuned-22-c-room">6.5 Front flange: original vs tuned, 22 °C room</a><a class="l1" href="#implementation">7. Implementation</a><a class="l2" href="#firmware-settings">7.1 Firmware settings</a><a class="l2" href="#heater-build-table">7.2 Heater build table</a><a class="l2" href="#wiring-series-and-parallel">7.3 Wiring: series and parallel</a><a class="l2" href="#wire-to-install-on-the-tub">7.4 Wire to install on the tub</a><a class="l2" href="#power-of-every-zone-in-each-room">7.5 Power of every zone in each room</a><a class="l2" href="#wire-layout-on-the-real-tub">7.6 Wire layout on the real tub</a><a class="l2" href="#installation-jigs">7.7 Installation jigs</a><a class="l1" href="#open-items">8. Open items</a><a class="l1" href="#alternative-build-6-mosfet-outputs">9. Alternative build: 6 MOSFET outputs</a><a class="l2" href="#what-differs-from-the-11-mosfet-build">9.0 What differs from the 11-MOSFET build</a><a class="l2" href="#summary-1">9.1 Summary</a><a class="l2" href="#heater-zones-on-the-tub">9.2 Heater zones on the tub</a><a class="l2" href="#electrical-wiring-series-and-parallel">9.3 Electrical wiring: series and parallel</a><a class="l2" href="#wire-to-install-zone-by-zone">9.4 Wire to install, zone by zone</a><a class="l2" href="#controller-settings-and-power-in-each-room">9.5 Controller settings and power in each room</a><a class="l2" href="#wire-layout-on-the-tub">9.6 Wire layout on the tub</a><a class="l2" href="#installation-jigs-1">9.7 Installation jigs</a><a class="l2" href="#for-the-electronics-team">9.8 For the electronics team</a><a class="l2" href="#how-the-outputs-were-chosen">9.9 How the outputs were chosen</a><a class="l2" href="#planning-result-and-full-simulation-runs">9.10 Planning result and full simulation runs</a><a class="l2" href="#margin-work-after-the-full-runs-and-a-correction-1213-dec">9.11 Margin work after the full runs, and a correction (12–13 Dec)</a><a class="l2" href="#open-items-for-this-build">9.12 Open items for this build</a></aside><main><p><em>Research journal · rev 53 · 7 December 2026</em></p>
+</style></head><body><div class=wrap><aside><b>Contents</b><a class="l1" href="#summary">1. Summary</a><a class="l1" href="#requirement-and-acceptance">2. Requirement and acceptance</a><a class="l1" href="#method">3. Method</a><a class="l2" href="#why-elmer-fem">3.1 Why Elmer FEM</a><a class="l2" href="#from-cad-to-simulation">3.2 From CAD to simulation</a><a class="l2" href="#model-check-against-the-prototype">3.3 Model check against the prototype</a><a class="l1" href="#original-heater-layout-and-its-problem">4. Original heater layout and its problem</a><a class="l2" href="#where-the-heat-goes">4.1 Where the heat goes</a><a class="l2" href="#what-goes-wrong">4.2 What goes wrong</a><a class="l1" href="#tuned-layout">5. Tuned layout</a><a class="l2" href="#heater-zones-on-the-real-tub">5.1 Heater zones on the real tub</a><a class="l2" href="#control-structure">5.2 Control structure</a><a class="l2" href="#how-it-was-tuned">5.3 How it was tuned</a><a class="l1" href="#results">6. Results</a><a class="l2" href="#all-rooms">6.1 All rooms</a><a class="l2" href="#room-15-c">6.2 Room 15 °C</a><a class="l2" href="#room-22-c">6.3 Room 22 °C</a><a class="l2" href="#room-30-c">6.4 Room 30 °C</a><a class="l2" href="#front-flange-original-vs-tuned-22-c-room">6.5 Front flange: original vs tuned, 22 °C room</a><a class="l1" href="#implementation">7. Implementation</a><a class="l2" href="#firmware-settings">7.1 Firmware settings</a><a class="l2" href="#heater-build-table">7.2 Heater build table</a><a class="l2" href="#wiring-series-and-parallel">7.3 Wiring: series and parallel</a><a class="l2" href="#wire-to-install-on-the-tub">7.4 Wire to install on the tub</a><a class="l2" href="#power-of-every-zone-in-each-room">7.5 Power of every zone in each room</a><a class="l2" href="#wire-layout-on-the-real-tub">7.6 Wire layout on the real tub</a><a class="l2" href="#installation-jigs">7.7 Installation jigs</a><a class="l1" href="#open-items">8. Open items</a><a class="l1" href="#alternative-build-6-mosfet-outputs">9. Alternative build: 6 MOSFET outputs</a><a class="l2" href="#what-differs-from-the-11-mosfet-build">9.0 What differs from the 11-MOSFET build</a><a class="l2" href="#summary-1">9.1 Summary</a><a class="l2" href="#heater-zones-on-the-tub">9.2 Heater zones on the tub</a><a class="l2" href="#electrical-wiring-series-and-parallel">9.3 Electrical wiring: series and parallel</a><a class="l2" href="#wire-to-install-zone-by-zone">9.4 Wire to install, zone by zone</a><a class="l2" href="#controller-settings-and-power-in-each-room">9.5 Controller settings and power in each room</a><a class="l2" href="#wire-layout-on-the-tub">9.6 Wire layout on the tub</a><a class="l2" href="#installation-jigs-1">9.7 Installation jigs</a><a class="l2" href="#for-the-electronics-team">9.8 For the electronics team</a><a class="l2" href="#how-the-outputs-were-chosen">9.9 How the outputs were chosen</a><a class="l2" href="#planning-result-and-full-simulation-runs">9.10 Planning result and full simulation runs</a><a class="l2" href="#margin-work-after-the-full-runs-and-a-correction-1213-dec">9.11 Margin work after the full runs, and a correction (12–13 Dec)</a><a class="l2" href="#open-items-for-this-build">9.12 Open items for this build</a></aside><main><p><em>Research journal · rev 54 · 7 December 2026</em></p>
 <table>
 <colgroup>
 <col style="width: 29%" />
@@ -5320,7 +5320,7 @@ mark{background:transparent;color:inherit}
 <p>The full runs in 9.10 stop short of the 0.6 K margin by 0.06–0.30 K. Three things were checked with the planning model anchored on those runs (it reproduces them within 0.04 K): where the cold spots are, the bottom-pan set point and the front-flange set point. One setup error was found on the way.</p>
 <ul>
 <li><p><strong>Cold spots (22 and 25 °C runs).</strong> All sit on heated tiles that get little power, not on mesh artefacts: the EBB back-bottom strip (0 W in W6), the floor at EDR / Z3, Z1 under the top enclosure stiffener, and the glass door's bottom-right corner by the lock handle (runs/coldspots/w6_22C.json, w6_25C.json).</p></li>
-<li><p><strong>Bottom pan.</strong> The pan has its own closed loop (Yose 12 Dec), so its set point is free. Raising it from 32.7 to 36 °C gains at most +0.03 K at 18 °C (the glass then limits) and nothing at 22 / 25 °C: in W6 the pan sensor already reads 35.0 °C with the pan heater off.</p></li>
+<li><p><strong>Bottom pan. The pan has its own closed loop (Yose 12 Dec), so its set point is free. The planning model has no pan-heater response (the pan loop was off in every earlier run), so its estimate of +0.03 K for a 36 °C pan was not a real test. <span class="d6m">◆</span></strong> Corrected by the W6x 18 °C full run below: with the pan at 36 °C the pan heater puts about 2 W into the chamber air, the air loop then backs its wall zones off (top Z1 −0.5 W, floor Z4 −0.4 W) and the top tub gets colder. Keep the pan loop low (heater off) unless the pan itself needs it.</p></li>
 <li><p><strong>One flange set point for every room.</strong> Yose 12 Dec: the flange legs are closed loops; find one value that works in every room, with the four legs at equal temperature and no overshoot of the chamber air.</p></li>
 </ul>
 <table>
@@ -5409,10 +5409,10 @@ mark{background:transparent;color:inherit}
 <tr class="odd">
 <td>18 °C</td>
 <td>+0.30 K</td>
-<td>running</td>
-<td></td>
-<td></td>
-<td></td>
+<td>34.92 °C (top)</td>
+<td>-0.17 K</td>
+<td>1613</td>
+<td>176 W</td>
 </tr>
 <tr class="even">
 <td>22 °C</td>
@@ -5433,6 +5433,33 @@ mark{background:transparent;color:inherit}
 </tbody>
 </table>
 <p><em><strong>Table 9.18 — <span class="d6m">◆</span></strong> Full Elmer runs W6x = W6 with Z10's heat split onto EBB, the pan loop at 36.0 °C and all flange legs at 42.5 °C (scenarios/v6_heat_w6x_*.yaml, scripts/six_ch/make_w6x.py). Raw results in raw/heat_*_w6x_*_result.tar.xz.</em></p>
+<p class="d6p"><mark><strong><span class="d6m">◆</span></strong> 18 °C result: the coldest wall falls to 34.92 °C on the top (-0.17 K, below the dew point), from +0.30 K in W6. Per surface (W6 → W6x): top tub 35.45 → 34.92 °C; bottom tub 35.48 → 34.97 °C; rear tub 35.44 → 34.98 °C; big glass door 35.42 → 35.07 °C. Heat moved (W6 → W6x): pan heater Z9 0.0 → 2.0 W, Z10 2.45 → 1.08 W and EBB 0.00 → 1.37 W (the split), air-loop wall zones 7.72 → 5.98 W, flange legs 82.0 → 79.4 W. The air sensor holds 37.0 °C either way, so every watt the pan adds to the air is taken off the walls. W6y below repeats the run with the pan loop back at 32.7 °C (off), to separate the pan from the Z10/EBB split.</mark></p>
+<table>
+<colgroup>
+<col style="width: 12%" />
+<col style="width: 35%" />
+<col style="width: 23%" />
+<col style="width: 28%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Room</strong></th>
+<th><strong><span class="d6m">◆</span> W6y coldest wall</strong></th>
+<th><strong><span class="d6m">◆</span> W6y margin</strong></th>
+<th><strong><span class="d6m">◆</span> Wall below the margin, cm²</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>18 °C</td>
+<td>running</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><em><strong>Table 9.19 — <span class="d6m">◆</span></strong> W6y = W6x with the pan loop at 32.7 °C (heater off, as in W6): Z10 split + flange 42.5 °C only (scenarios/v6_heat_w6y_18C.yaml).</em></p>
+<p class="d6p"><mark><strong><span class="d6m">◆</span></strong> W6x against W6: 18 °C -0.47 K. Planning model for the same case (Z10 split + 42.5 °C): +0.03 / +0.12 / +0.17 K at 18 / 22 / 25 °C.</mark></p>
 <h2 id="open-items-for-this-build">9.12 Open items for this build</h2>
 <ul>
 <li><p><strong>0.6 K margin.</strong> Not reached in the full runs at 18 / 22 / 25 °C (+0.30 / +0.50 / +0.54 K, 9.10), as in the 11-MOSFET build. The binding surfaces in the planning model: top, bottom pan, floor, back and glass door (9.9).</p></li>
