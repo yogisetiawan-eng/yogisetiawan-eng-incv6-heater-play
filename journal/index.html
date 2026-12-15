@@ -26,7 +26,7 @@ td.d6,tr:first-child td.d6,tr:nth-child(even) td.d6{background:#fff1b8}
 .d6m{color:#c2410c;font-weight:bold}
 mark{background:transparent;color:inherit}
 @media(max-width:900px){.wrap{display:block}aside{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line)}main{padding:18px}}
-</style></head><body><div class=wrap><aside><b>Contents</b><a class="l1" href="#summary">1. Summary</a><a class="l1" href="#requirement-and-acceptance">2. Requirement and acceptance</a><a class="l1" href="#method">3. Method</a><a class="l2" href="#why-elmer-fem">3.1 Why Elmer FEM</a><a class="l2" href="#from-cad-to-simulation">3.2 From CAD to simulation</a><a class="l2" href="#model-check-against-the-prototype">3.3 Model check against the prototype</a><a class="l1" href="#original-heater-layout-and-its-problem">4. Original heater layout and its problem</a><a class="l2" href="#where-the-heat-goes">4.1 Where the heat goes</a><a class="l2" href="#what-goes-wrong">4.2 What goes wrong</a><a class="l1" href="#tuned-layout">5. Tuned layout</a><a class="l2" href="#heater-zones-on-the-real-tub">5.1 Heater zones on the real tub</a><a class="l2" href="#control-structure">5.2 Control structure</a><a class="l2" href="#how-it-was-tuned">5.3 How it was tuned</a><a class="l1" href="#results">6. Results</a><a class="l2" href="#all-rooms">6.1 All rooms</a><a class="l2" href="#room-15-c">6.2 Room 15 °C</a><a class="l2" href="#room-22-c">6.3 Room 22 °C</a><a class="l2" href="#room-30-c">6.4 Room 30 °C</a><a class="l2" href="#front-flange-original-vs-tuned-22-c-room">6.5 Front flange: original vs tuned, 22 °C room</a><a class="l1" href="#implementation">7. Implementation</a><a class="l2" href="#firmware-settings">7.1 Firmware settings</a><a class="l2" href="#heater-build-table">7.2 Heater build table</a><a class="l2" href="#wiring-series-and-parallel">7.3 Wiring: series and parallel</a><a class="l2" href="#wire-to-install-on-the-tub">7.4 Wire to install on the tub</a><a class="l2" href="#power-of-every-zone-in-each-room">7.5 Power of every zone in each room</a><a class="l2" href="#wire-layout-on-the-real-tub">7.6 Wire layout on the real tub</a><a class="l2" href="#installation-jigs">7.7 Installation jigs</a><a class="l1" href="#open-items">8. Open items</a><a class="l1" href="#alternative-build-6-mosfet-outputs">9. Alternative build: 6 MOSFET outputs</a><a class="l2" href="#what-differs-from-the-11-mosfet-build">9.0 What differs from the 11-MOSFET build</a><a class="l2" href="#summary-1">9.1 Summary</a><a class="l2" href="#heater-zones-on-the-tub">9.2 Heater zones on the tub</a><a class="l2" href="#electrical-wiring-series-and-parallel">9.3 Electrical wiring: series and parallel</a><a class="l2" href="#wire-to-install-zone-by-zone">9.4 Wire to install, zone by zone</a><a class="l2" href="#controller-settings-and-power-in-each-room">9.5 Controller settings and power in each room</a><a class="l2" href="#wire-layout-on-the-tub">9.6 Wire layout on the tub</a><a class="l2" href="#installation-jigs-1">9.7 Installation jigs</a><a class="l2" href="#for-the-electronics-team">9.8 For the electronics team</a><a class="l2" href="#how-the-outputs-were-chosen-15-dec-and-the-full-run-check">9.9 ◆ How the outputs were chosen (15 Dec), and the full-run check</a><a class="l2" href="#history-how-the-11-dec-outputs-were-chosen-legs-and-door-on-the-board">9.10 History: how the 11 Dec outputs were chosen (legs and door on the board)</a><a class="l2" href="#history-planning-result-and-full-runs-of-the-11-dec-allocation-w6">9.11 History: planning result and full runs of the 11 Dec allocation (W6)</a><a class="l2" href="#margin-work-after-the-full-runs-and-corrections-1214-dec">9.12 Margin work after the full runs, and corrections (12–14 Dec)</a><a class="l2" href="#open-items-for-this-build">9.13 Open items for this build</a></aside><main><p><em>Research journal · rev 65 · 15 December 2026</em></p>
+</style></head><body><div class=wrap><aside><b>Contents</b><a class="l1" href="#summary">1. Summary</a><a class="l1" href="#requirement-and-acceptance">2. Requirement and acceptance</a><a class="l1" href="#method">3. Method</a><a class="l2" href="#why-elmer-fem">3.1 Why Elmer FEM</a><a class="l2" href="#from-cad-to-simulation">3.2 From CAD to simulation</a><a class="l2" href="#model-check-against-the-prototype">3.3 Model check against the prototype</a><a class="l1" href="#original-heater-layout-and-its-problem">4. Original heater layout and its problem</a><a class="l2" href="#where-the-heat-goes">4.1 Where the heat goes</a><a class="l2" href="#what-goes-wrong">4.2 What goes wrong</a><a class="l1" href="#tuned-layout">5. Tuned layout</a><a class="l2" href="#heater-zones-on-the-real-tub">5.1 Heater zones on the real tub</a><a class="l2" href="#control-structure">5.2 Control structure</a><a class="l2" href="#how-it-was-tuned">5.3 How it was tuned</a><a class="l1" href="#results">6. Results</a><a class="l2" href="#all-rooms">6.1 All rooms</a><a class="l2" href="#room-15-c">6.2 Room 15 °C</a><a class="l2" href="#room-22-c">6.3 Room 22 °C</a><a class="l2" href="#room-30-c">6.4 Room 30 °C</a><a class="l2" href="#front-flange-original-vs-tuned-22-c-room">6.5 Front flange: original vs tuned, 22 °C room</a><a class="l1" href="#implementation">7. Implementation</a><a class="l2" href="#firmware-settings">7.1 Firmware settings</a><a class="l2" href="#heater-build-table">7.2 Heater build table</a><a class="l2" href="#wiring-series-and-parallel">7.3 Wiring: series and parallel</a><a class="l2" href="#wire-to-install-on-the-tub">7.4 Wire to install on the tub</a><a class="l2" href="#power-of-every-zone-in-each-room">7.5 Power of every zone in each room</a><a class="l2" href="#wire-layout-on-the-real-tub">7.6 Wire layout on the real tub</a><a class="l2" href="#installation-jigs">7.7 Installation jigs</a><a class="l1" href="#open-items">8. Open items</a><a class="l1" href="#alternative-build-6-mosfet-outputs">9. Alternative build: 6 MOSFET outputs</a><a class="l2" href="#what-differs-from-the-11-mosfet-build">9.0 What differs from the 11-MOSFET build</a><a class="l2" href="#summary-1">9.1 Summary</a><a class="l2" href="#heater-zones-on-the-tub">9.2 Heater zones on the tub</a><a class="l2" href="#electrical-wiring-series-and-parallel">9.3 Electrical wiring: series and parallel</a><a class="l2" href="#wire-to-install-zone-by-zone">9.4 Wire to install, zone by zone</a><a class="l2" href="#controller-settings-and-power-in-each-room">9.5 Controller settings and power in each room</a><a class="l2" href="#wire-layout-on-the-tub">9.6 Wire layout on the tub</a><a class="l2" href="#installation-jigs-1">9.7 Installation jigs</a><a class="l2" href="#for-the-electronics-team">9.8 For the electronics team</a><a class="l2" href="#how-the-outputs-were-chosen-15-dec-and-the-full-run-check">9.9 ◆ How the outputs were chosen (15 Dec), and the full-run check</a><a class="l2" href="#history-how-the-11-dec-outputs-were-chosen-legs-and-door-on-the-board">9.10 History: how the 11 Dec outputs were chosen (legs and door on the board)</a><a class="l2" href="#history-planning-result-and-full-runs-of-the-11-dec-allocation-w6">9.11 History: planning result and full runs of the 11 Dec allocation (W6)</a><a class="l2" href="#margin-work-after-the-full-runs-and-corrections-1214-dec">9.12 Margin work after the full runs, and corrections (12–14 Dec)</a><a class="l2" href="#open-items-for-this-build">9.13 Open items for this build</a></aside><main><p><em>Research journal · rev 66 · 15 December 2026</em></p>
 <table>
 <colgroup>
 <col style="width: 29%" />
@@ -3249,6 +3249,343 @@ mark{background:transparent;color:inherit}
 </tbody>
 </table>
 <p><em>Table 9.3 — Outputs, own controllers and strings at 48 V and 100 % duty.</em></p>
+<p class="d6p"><mark><strong><span class="d6m">◆</span></strong> Cut list (15 Dec, for cutting and installing on the real tub). Every wire of this build, from the wire spec (runs/six_ch/wire_spec_w6n.json), checked against each zone's route and the spec engraved on its jig. Cut length = the zone's whole heated run as routed (laid wire, bends, lead to the terminal and spare tail); a zone with 2 pieces gets 2 pieces of that length (Z5 and Z8 in parallel, Z3 joined in series). Flange legs and the tunnel wrap: heated length only; join the cold lead at the ends. Power: the zone's share at 48 V and 100 % duty of its string. All rows are FINAL: the 18 °C full run changes only duties and set points (flange, door, air), not wire, length or resistance, since every output runs well under 100 % in every room. Measure every cut zone against its resistance (± 5 %) before installing. Also as docs/journal_brief/cut_list_w6n.csv.</mark></p>
+<table>
+<colgroup>
+<col style="width: 6%" />
+<col style="width: 6%" />
+<col style="width: 8%" />
+<col style="width: 5%" />
+<col style="width: 7%" />
+<col style="width: 7%" />
+<col style="width: 7%" />
+<col style="width: 7%" />
+<col style="width: 17%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Zone</strong></th>
+<th><strong>Output</strong></th>
+<th><strong>Wire</strong></th>
+<th><strong>Pieces</strong></th>
+<th><strong>Cut m / piece</strong></th>
+<th><strong>Total m</strong></th>
+<th><strong>R Ω</strong></th>
+<th><strong>W at 48 V</strong></th>
+<th><strong>Jig</strong></th>
+<th><strong>Note</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Z5</td>
+<td>M2</td>
+<td>15 Ω/m</td>
+<td>2</td>
+<td>5.008</td>
+<td>10.017</td>
+<td>37.56</td>
+<td>61.4</td>
+<td>Z5</td>
+<td>2 pieces in parallel</td>
+</tr>
+<tr class="even">
+<td>EBT</td>
+<td>M1</td>
+<td>5 Ω/m</td>
+<td>1</td>
+<td>2.984</td>
+<td>2.984</td>
+<td>14.92</td>
+<td>8.8</td>
+<td>EBT</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>EBR</td>
+<td>M1</td>
+<td>5 Ω/m</td>
+<td>1</td>
+<td>3.770</td>
+<td>3.770</td>
+<td>18.85</td>
+<td>11.1</td>
+<td>EBR</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>EBL</td>
+<td>M1</td>
+<td>5 Ω/m</td>
+<td>1</td>
+<td>1.985</td>
+<td>1.985</td>
+<td>9.93</td>
+<td>5.8</td>
+<td>EBL</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>Z10</td>
+<td>M1</td>
+<td>5 Ω/m</td>
+<td>1</td>
+<td>3.796</td>
+<td>3.796</td>
+<td>18.98</td>
+<td>11.1</td>
+<td>Z10</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>Z8</td>
+<td>door</td>
+<td>8 Ω/m</td>
+<td>2</td>
+<td>7.436</td>
+<td>14.872</td>
+<td>29.74</td>
+<td>9.9</td>
+<td>Z8</td>
+<td>2 pieces in parallel</td>
+</tr>
+<tr class="odd">
+<td>Z8R</td>
+<td>door</td>
+<td>8 Ω/m</td>
+<td>1</td>
+<td>6.656</td>
+<td>6.656</td>
+<td>53.25</td>
+<td>17.8</td>
+<td>Z8R</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>Z4</td>
+<td>M4</td>
+<td>15 Ω/m</td>
+<td>1</td>
+<td>5.238</td>
+<td>5.238</td>
+<td>78.57</td>
+<td>12.9</td>
+<td>Z4, Z4B, Z4C, Z4D (6M engraving)</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>EDF</td>
+<td>M4</td>
+<td>15 Ω/m</td>
+<td>1</td>
+<td>0.780</td>
+<td>0.780</td>
+<td>11.70</td>
+<td>1.9</td>
+<td>EDF (6M engraving)</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>Z6</td>
+<td>tunnel</td>
+<td>15 Ω/m</td>
+<td>1</td>
+<td>7.680</td>
+<td>7.680</td>
+<td>115.20</td>
+<td>20.0</td>
+<td>none (wrapped by hand)</td>
+<td>about 5.3 turns per tunnel at 8 mm; 0.10 m link through the Z6F loop neck; ends A/B 0.15 m each off the sleeve tips (9.3)</td>
+</tr>
+<tr class="odd">
+<td>Z6F</td>
+<td>M4</td>
+<td>15 Ω/m</td>
+<td>1</td>
+<td>1.891</td>
+<td>1.891</td>
+<td>28.37</td>
+<td>4.7</td>
+<td>Z6, Z6B (6M engraving)</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>Z1</td>
+<td>M3</td>
+<td>5 Ω/m</td>
+<td>1</td>
+<td>7.513</td>
+<td>7.513</td>
+<td>37.56</td>
+<td>12.5</td>
+<td>Z1</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>Z3</td>
+<td>M5</td>
+<td>15 Ω/m</td>
+<td>2</td>
+<td>5.814</td>
+<td>11.627</td>
+<td>174.41</td>
+<td>13.2</td>
+<td>Z3 (6M engraving)</td>
+<td>2 pieces joined IN SERIES</td>
+</tr>
+<tr class="even">
+<td>ETR</td>
+<td>M3</td>
+<td>5 Ω/m</td>
+<td>1</td>
+<td>2.083</td>
+<td>2.083</td>
+<td>10.41</td>
+<td>3.5</td>
+<td>ETR</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>ETL</td>
+<td>M3</td>
+<td>5 Ω/m</td>
+<td>1</td>
+<td>3.199</td>
+<td>3.199</td>
+<td>15.99</td>
+<td>5.3</td>
+<td>ETL</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>ELF</td>
+<td>M3</td>
+<td>8 Ω/m</td>
+<td>1</td>
+<td>2.381</td>
+<td>2.381</td>
+<td>19.05</td>
+<td>6.4</td>
+<td>ELF</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>Z7B</td>
+<td>leg B</td>
+<td>15 Ω/m</td>
+<td>1</td>
+<td>2.640</td>
+<td>2.640</td>
+<td>39.60</td>
+<td>58.2</td>
+<td>none (wrapped on the leg return)</td>
+<td>4 passes × 0.66 m along the leg return</td>
+</tr>
+<tr class="even">
+<td>Z7R</td>
+<td>leg R</td>
+<td>15 Ω/m</td>
+<td>1</td>
+<td>3.440</td>
+<td>3.440</td>
+<td>51.60</td>
+<td>44.6</td>
+<td>none (wrapped on the leg return)</td>
+<td>4 passes × 0.86 m along the leg return</td>
+</tr>
+<tr class="odd">
+<td>Z7T</td>
+<td>leg T</td>
+<td>15 Ω/m</td>
+<td>1</td>
+<td>2.640</td>
+<td>2.640</td>
+<td>39.60</td>
+<td>39.4</td>
+<td>none (wrapped on the leg return)</td>
+<td>4 passes × 0.66 m along the leg return</td>
+</tr>
+<tr class="even">
+<td>Z7L</td>
+<td>leg T</td>
+<td>5 Ω/m</td>
+<td>1</td>
+<td>1.700</td>
+<td>1.700</td>
+<td>8.50</td>
+<td>8.5</td>
+<td>none (wrapped on the leg return)</td>
+<td>2 passes × 0.85 m along the leg return</td>
+</tr>
+<tr class="odd">
+<td>Z11</td>
+<td>own</td>
+<td>bought element</td>
+<td>1</td>
+<td>–</td>
+<td>–</td>
+<td>153.60</td>
+<td>15.0</td>
+<td>none (15 W element)</td>
+<td>bought 15 W element, 153.6 Ω; not cut</td>
+</tr>
+<tr class="even">
+<td>Z12</td>
+<td>own</td>
+<td>bought element</td>
+<td>1</td>
+<td>–</td>
+<td>–</td>
+<td>153.60</td>
+<td>15.0</td>
+<td>none (15 W element)</td>
+<td>bought 15 W element, 153.6 Ω; not cut</td>
+</tr>
+<tr class="odd">
+<td>EDR</td>
+<td>M6</td>
+<td>8 Ω/m</td>
+<td>1</td>
+<td>3.705</td>
+<td>3.705</td>
+<td>29.64</td>
+<td>3.8</td>
+<td>EDR</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>EDL</td>
+<td>M6</td>
+<td>15 Ω/m</td>
+<td>1</td>
+<td>2.554</td>
+<td>2.554</td>
+<td>38.31</td>
+<td>4.9</td>
+<td>EDL</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>Z2</td>
+<td>M6</td>
+<td>8 Ω/m</td>
+<td>1</td>
+<td>8.367</td>
+<td>8.367</td>
+<td>66.94</td>
+<td>8.5</td>
+<td>Z2</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><em>Table 9.4 — Wire cut list, 6-MOSFET build (all final).</em></p>
+<p>Wire to buy (sum of all cut lengths, no spare): 15 Ω/m 48.5 m, 5 Ω/m 27.0 m, 8 Ω/m 36.0 m. Bottom pan Z9: its own heater, not in this list.</p>
+<ul>
+<li><p><strong>Jig engraving check.</strong> Z8R: the jig engraving still reads 3.550 m (the old 15 Ω/m length); cut 6.656 m of 8 Ω/m (53.25 Ω, same as engraved). Z3, Z4 / Z4B / Z4C / Z4D, EDF and Z6 / Z6B: the jigs in Onshape carry the 11-MOSFET wire text; the 6-MOSFET text is in docs/jigs_al_6mos (same outline and slots). Cut to this list, not to the engraving, on these jigs. Every other jig matches the list.</p></li>
+<li><p><strong>Not cut.</strong> Z11, Z12: bought 15 W elements (153.6 Ω). M6 (Z2, EDR, EDL) is planned off but is cut and installed (Yose: the left wall keeps its wire).</p></li>
+</ul>
 <h2 id="wire-to-install-zone-by-zone">9.4 Wire to install, zone by zone</h2>
 <table>
 <colgroup>
@@ -3643,7 +3980,7 @@ mark{background:transparent;color:inherit}
 </tr>
 </tbody>
 </table>
-<p><em>Table 9.4 — Wire to install on the tub, grouped by output or own controller. Runs = parallel runs of the zone's wire (Z3: its two runs in series; flange legs: passes along the leg return, in series). W at 100 % = the zone's power with its output at 100 % duty at 48 V. Wire loading stays below the 27.5 W/m limit (highest: bottom flange leg, 22 W/m).</em></p>
+<p><em>Table 9.5 — Wire to install on the tub, grouped by output or own controller. Runs = parallel runs of the zone's wire (Z3: its two runs in series; flange legs: passes along the leg return, in series). W at 100 % = the zone's power with its output at 100 % duty at 48 V. Wire loading stays below the 27.5 W/m limit (highest: bottom flange leg, 22 W/m).</em></p>
 <table>
 <colgroup>
 <col style="width: 22%" />
@@ -3680,7 +4017,7 @@ mark{background:transparent;color:inherit}
 </tr>
 </tbody>
 </table>
-<p><em>Table 9.5 — Material to buy, before spare for leads and terminations.</em></p>
+<p><em>Table 9.6 — Material to buy, before spare for leads and terminations.</em></p>
 <h2 id="controller-settings-and-power-in-each-room">9.5 Controller settings and power in each room</h2>
 <p class="d6p"><mark><strong><span class="d6m">◆</span></strong> M3 runs the chamber air loop on sensor_1 (37.0 °C) and M4 follows it at the scheduled ratio. M1, M2, M5 and M6 have no sensor: their duty is set from the room temperature (schedule below; M6 off). Each flange-leg controller holds its mid-leg sensor at the flange set point of the room, the same value on all three: 45.09 / 40.78 / 38.14 °C at 18 / 22 / 28 °C, about 45.1 − 0.70 × (room − 18) °C. A fixed set point does not work across 18–28 °C: 42.5 °C everywhere leaves only +0.06 K at 28 °C, and at 30 °C the legs alone push the air above 37 °C. The door-panel controller gives the door the power listed below; its sensor set point is read off on the prototype at that power (the model has no door-panel sensor). The tunnel wrap Z6 holds a sensor on the tunnel wall at 36.0 °C (proposed, as the autoport door elements). Z11 and Z12 hold their door sensor at 36.0 °C. All duties and powers here are from the planning model (9.9); the leg values include the measured extra loss of each leg, which the Elmer model does not have.</mark></p>
 <table>
@@ -3794,7 +4131,7 @@ mark{background:transparent;color:inherit}
 </tr>
 </tbody>
 </table>
-<p><em>Table 9.6 — Controller settings. Between rooms interpolate the set points, the scheduled duties and the M4/M3 ratio linearly; outside 18–28 °C hold the end value.</em></p>
+<p><em>Table 9.7 — Controller settings. Between rooms interpolate the set points, the scheduled duties and the M4/M3 ratio linearly; outside 18–28 °C hold the end value.</em></p>
 <table style="width:100%;">
 <colgroup>
 <col style="width: 7%" />
@@ -4152,7 +4489,7 @@ mark{background:transparent;color:inherit}
 </tr>
 </tbody>
 </table>
-<p><em>Table 9.7 — Average electrical power of every zone at steady state (chamber 37 °C) in each room, planning model. Z10 includes the heat its wire puts on the EBB strip tiles. The rest of the installed power is reserve for warm-up and door recovery.</em></p>
+<p><em>Table 9.8 — Average electrical power of every zone at steady state (chamber 37 °C) in each room, planning model. Z10 includes the heat its wire puts on the EBB strip tiles. The rest of the installed power is reserve for warm-up and door recovery.</em></p>
 <h2 id="wire-layout-on-the-tub">9.6 Wire layout on the tub</h2>
 <p>Each zone's wire is laid out on the real tub CAD, flattened zone by zone, to five rules: (1) both ends of every run at one terminal, at the zone point nearest the front-left corner (electronics board); (2) at least 5 mm from every hole and CAD part, 2 mm from sheet edges, no crossing of a stiffener, and at least 10 mm in 3D from any other zone's wire; (3) uniform pitch, no two stretches closer than 0.85 × pitch, bends at least 10 mm radius, leads not crossing the wire; (4) coverage: less than 5 % of the zone farther from the wire than half the pitch that gives a 0.2 K dip in the 1 mm SS304 sheet, and the worst dip at most 0.6 K; (5) the zone resistance as specified. Coverage depends only on the line and its pitch, not on the wire grade, so the checks below hold for the wires of this build. The regrouping of 15 Dec changed no route: every layout below is the one to install, including Z8R as re-laid on 14 Dec and Z10 as moved on 15 Dec.</p>
 <p><img src="media/fig_f21639be46.png" style="width:6.69291in;height:6.00095in" /></p>
@@ -4403,7 +4740,7 @@ mark{background:transparent;color:inherit}
 </tr>
 </tbody>
 </table>
-<p><em>Table 9.8 — Wire per zone as laid and its checks. Bare = share of the zone farther from the wire than the 0.2 K-dip half pitch, on the flat pattern and on the real tub in 3D.</em></p>
+<p><em>Table 9.9 — Wire per zone as laid and its checks. Bare = share of the zone farther from the wire than the 0.2 K-dip half pitch, on the flat pattern and on the real tub in 3D.</em></p>
 <p><img src="media/fig_e39e5b1ed2.png" style="width:6.29921in;height:4.56377in" /></p>
 <p><em>Fig. 9.5 — Coverage on the real tub, in 3D. Red: farther from any wire than the zone's 0.2 K-dip half pitch; black: CAD parts on the skin; grey: 5 mm clearance round them; blue: the wire.</em></p>
 <p>Door panel right band (Z8R), re-laid 14 Dec: the door front panel in the current door assembly (INC1063GR_A) sits 4.2 mm off the skin, so the band takes wire: 38 straight rows at 23.3 mm pitch, 8 Ω/m × 6.66 m (53.25 Ω, the same resistance as before), all checks pass. Back-floor corner (Z10), 15 Dec: the lane beside the right Back Tub Holder moves in from 44 to 26 mm off the holder, the same 3.80 m of 5 Ω/m; all checks pass. The autoport sleeves are heated by two rings joined to the Z6 flange-face loop.</p>
@@ -4781,7 +5118,7 @@ mark{background:transparent;color:inherit}
 </tr>
 </tbody>
 </table>
-<p><em>Table 9.9 — Bend table of the bent aluminium jigs (mm).</em></p>
+<p><em>Table 9.10 — Bend table of the bent aluminium jigs (mm).</em></p>
 <table>
 <colgroup>
 <col style="width: 10%" />
@@ -4956,7 +5293,7 @@ mark{background:transparent;color:inherit}
 </tr>
 </tbody>
 </table>
-<p><em>Table 9.10 — Installation jigs as cut from 1.3 mm aluminium, with the output the zone is wired to.</em></p>
+<p><em>Table 9.11 — Installation jigs as cut from 1.3 mm aluminium, with the output the zone is wired to.</em></p>
 <p>References. Each jig is set by what is on the tub, no extra tools: a snug window round a part pushed over it; a datum edge butted against a real tub edge or sharp corner; a bent jig seated on its corner; and on Z8R one pin hole matched to a real tub hole.</p>
 <p>Installing a zone.</p>
 <ul>
@@ -5098,7 +5435,7 @@ mark{background:transparent;color:inherit}
 </tr>
 </tbody>
 </table>
-<p><em>Table 9.11 — Planning-model margin to the dew point (0.6 K needed), legs and door on their own controllers, flange set point free per room (runs/six_ch/six_free_safe_1215.json, six_free_door_rooms_1215.json).</em></p>
+<p><em>Table 9.12 — Planning-model margin to the dew point (0.6 K needed), legs and door on their own controllers, flange set point free per room (runs/six_ch/six_free_safe_1215.json, six_free_door_rooms_1215.json).</em></p>
 <ul>
 <li><p><strong>Autoport tunnel wrap Z6 (Yose 15 Dec).</strong> On the earlier machine the wire wrapped round the autoport tunnels had its own sensor and controller; it is the Z6 of the original zone table. Taken off M4 onto its own controller (the flange-plate figure-8 stays on M4 as Z6F), the margin rises to +0.50 / +0.68 / +0.68 K at 18 / 22 / 28 °C, most at 28 °C, where M4 can then turn the floor down while the autoport keeps its heat. The simulation mesh has one Z6 zone (the tunnel walls, ≈300 cm², and the flange plate round the ports, ≈700 cm²), so the planning model cannot tell the wrap's heat from the plate loop's; only their sum is meaningful here (Table 9.7). A full run with the zone split in two settles it.</p></li>
 <li><p><strong>Z10 and the back edge strips.</strong> Z10 (with the EBB strip its wire covers) needs much more power per area at 18 °C than Z5; splitting them gains about 0.1 K. Z10 alone would be the best split, but at 100 % it would draw 2.53 A and load its wire to 32 W/m, over the 27.5 W/m limit; in series with the three back edge strips it gives the same margin within 0.03 K at 0.77 A.</p></li>
@@ -5158,7 +5495,7 @@ mark{background:transparent;color:inherit}
 </tr>
 </tbody>
 </table>
-<p><em>Table 9.12 — Margin of the coldest wall, K, by room and autoport set point (3 wire outputs).</em></p>
+<p><em>Table 9.13 — Margin of the coldest wall, K, by room and autoport set point (3 wire outputs).</em></p>
 <p class="d6p"><mark><strong><span class="d6m">◆</span></strong> With Z11 and Z12 on their own controllers, each holds its door sensor at one fixed set point in every room. 35.5 °C is too low: from 26 °C up the autoport becomes the coldest surface (−0.9 K at 30 °C). 36.0 and 36.5 °C give the same margin within 0.03 K; 36.0 °C is used.</mark></p>
 <h3 id="grouping-the-six-outputs">Grouping the six outputs</h3>
 <table>
@@ -5263,7 +5600,7 @@ mark{background:transparent;color:inherit}
 </tr>
 </tbody>
 </table>
-<p><em>Table 9.13 — Margin of the coldest wall, K, by wire layout, with Z2, EDR, EDL off (autoport elements on their own controllers at 36.0 °C, except the earlier build).</em></p>
+<p><em>Table 9.14 — Margin of the coldest wall, K, by wire layout, with Z2, EDR, EDL off (autoport elements on their own controllers at 36.0 °C, except the earlier build).</em></p>
 <ul>
 <li class="d6p"><p><mark><strong><span class="d6m">◆</span> Z3 on its own output.</strong> Taking the right wall out of the top + sides string lifts the 18 °C margin from about +0.22 to +0.33 K and the 22 °C margin to +0.56 K: its power is then set for the room on its own instead of following the air loop's share. The output freed by Z11 and Z12 takes it.</mark></p></li>
 <li class="d6p"><p><mark><strong><span class="d6m">◆</span> The rest of the split matters little.</strong> With Z3 on an output of its own, the best split (+0.49 / +0.62 / +0.57 K) puts all four legs on one output, 3.14 A; even 12 outputs give only +0.51 / +0.63 / +0.66 K.</mark></p></li>
@@ -5369,7 +5706,7 @@ mark{background:transparent;color:inherit}
 </tr>
 </tbody>
 </table>
-<p><em>Table 9.14 — Margin of the coldest wall, K, by where the left wall and bottom edges are connected (W at 100 % of every string by its resistance).</em></p>
+<p><em>Table 9.15 — Margin of the coldest wall, K, by where the left wall and bottom edges are connected (W at 100 % of every string by its resistance).</em></p>
 <p class="d6p"><mark><strong><span class="d6m">◆</span></strong> In series behind Z3 they get a fixed 0.77 of Z3's power, about 1.4 W at 18 °C, and change the margin by -0.06 / -0.10 / -0.02 K at 18 / 22 / 25 °C. On the air loop or on M1 they take several watts and cost 0.2–2.6 K: heat on the left wall goes into the air, and the air loop then turns down the zones that hold the cold walls.</mark></p>
 <h2 id="history-planning-result-and-full-runs-of-the-11-dec-allocation-w6">9.11 History: planning result and full runs of the 11 Dec allocation (W6)</h2>
 <table style="width:100%;">
@@ -5418,7 +5755,7 @@ mark{background:transparent;color:inherit}
 </tr>
 </tbody>
 </table>
-<p><em>Table 9.15 — This build, planning model.</em></p>
+<p><em>Table 9.16 — This build, planning model.</em></p>
 <p class="d6p"><mark><strong><span class="d6m">◆</span></strong> At 18 °C the wall above 38 °C is mostly on the left wall (15 %), autoport (13 %), floor (8 %), top (6 %). The left wall's 65 °C patch is behind the electronics compartment and comes from its 30 W estimate, not from a heater.</mark></p>
 <p>Full Elmer runs of this build, with the controller loops solved in the loop: the same machine model, mesh, airflow and wire paths as the runs of chapter 6.</p>
 <table>
@@ -5467,7 +5804,7 @@ mark{background:transparent;color:inherit}
 </tr>
 </tbody>
 </table>
-<p><em>Table 9.16 — Full runs of this build (dew point 35.08 °C). Heat input = all heaters plus the electronics compartment and vaporizer, as modelled.</em></p>
+<p><em>Table 9.17 — Full runs of this build (dew point 35.08 °C). Heat input = all heaters plus the electronics compartment and vaporizer, as modelled.</em></p>
 <p class="d6p"><mark><strong><span class="d6m">◆</span></strong> Against the plan the full runs differ by +0.02 / +0.03 / +0.01 K at 18 / 22 / 25 °C, inside the planning model's 0.1–0.3 K. The coldest point is on the inner pan (reservoir) at 18 °C; top tub at 22 °C; top tub at 25 °C. Every loop holds its set point within 0.14 K; the bottom-pan loop stays off (its sensor is above set point with the loop off), as in the 11-MOSFET runs.</mark></p>
 <table>
 <colgroup>
@@ -5505,7 +5842,7 @@ mark{background:transparent;color:inherit}
 </tr>
 </tbody>
 </table>
-<p><em>Table 9.17 — Full runs in a 22 °C room, the room all three builds were run in.</em></p>
+<p><em>Table 9.18 — Full runs in a 22 °C room, the room all three builds were run in.</em></p>
 <h2 id="margin-work-after-the-full-runs-and-corrections-1214-dec">9.12 Margin work after the full runs, and corrections (12–14 Dec)</h2>
 <p>The full runs in 9.10 stop short of the 0.6 K margin by 0.06–0.30 K. Three things were checked with the planning model anchored on those runs (it reproduces them within 0.04 K): where the cold spots are, the bottom-pan set point and the front-flange set point. One setup error was found on the way.</p>
 <ul>
@@ -5573,7 +5910,7 @@ mark{background:transparent;color:inherit}
 </tr>
 </tbody>
 </table>
-<p><em>Table 9.18 — Planning model, W6 build with every leg loop at one set point (runs/six_ch/flange_study_asrun.json). No chamber-air overshoot anywhere from 38 to 46 °C: the wall outputs back off instead.</em></p>
+<p><em>Table 9.19 — Planning model, W6 build with every leg loop at one set point (runs/six_ch/flange_study_asrun.json). No chamber-air overshoot anywhere from 38 to 46 °C: the wall outputs back off instead.</em></p>
 <p>42.5 °C is the best single value: worst wall +0.31 / +0.45 / +0.28 K at 18 / 22 / 25 °C. The glass alone would want about 45.5 °C at 18 °C, but the 25 °C room then falls below zero. Leg power at 42.5 °C (bottom / right / top / left): 18 °C 36/27/23/5 W; 22 °C 30/22/20/4 W; 25 °C 26/19/17/4 W. The left leg on its own loop gains at most 0.07 K; in series behind the top leg it sits 0.6–0.8 K above the set point, which is acceptable.</p>
 <p class="d6p"><mark><strong><span class="d6m">◆</span></strong> Correction (setup error found 12 Dec). Z10's wire lies 2127 of its 3814 mm on the EBB back-strip tiles, but the W6 runs (and the 11-MOSFET runs) put all of Z10's power on the Z10 tiles and left EBB at 0 W, which is why EBB shows up as the coldest rear spot. With 55.8 % of Z10's heat moved onto EBB the planning model's worst wall drops from +0.34 / +0.54 / +0.56 to +0.04 / +0.31 / +0.42 K at 18 / 22 / 25 °C: the Z10 tiles at the back-floor corner lose their local heat. Because this split lowers the result more than any other single change, it is checked with full Elmer runs below rather than trusted from the planning model.</mark></p>
 <table>
@@ -5622,7 +5959,7 @@ mark{background:transparent;color:inherit}
 </tr>
 </tbody>
 </table>
-<p><em><strong>Table 9.19 — <span class="d6m">◆</span></strong> Full Elmer runs W6x = W6 with Z10's heat split onto EBB, the pan loop at 36.0 °C and all flange legs at 42.5 °C (scenarios/v6_heat_w6x_*.yaml, scripts/six_ch/make_w6x.py). Raw results in raw/heat_*_w6x_*_result.tar.xz.</em></p>
+<p><em><strong>Table 9.20 — <span class="d6m">◆</span></strong> Full Elmer runs W6x = W6 with Z10's heat split onto EBB, the pan loop at 36.0 °C and all flange legs at 42.5 °C (scenarios/v6_heat_w6x_*.yaml, scripts/six_ch/make_w6x.py). Raw results in raw/heat_*_w6x_*_result.tar.xz.</em></p>
 <p class="d6p"><mark><strong><span class="d6m">◆</span></strong> 18 °C result: the coldest wall falls to 34.92 °C on the top (-0.17 K, below the dew point), from +0.30 K in W6. Per surface (W6 → W6x): top tub 35.45 → 34.92 °C; bottom tub 35.48 → 34.97 °C; rear tub 35.44 → 34.98 °C; big glass door 35.42 → 35.07 °C. Heat moved (W6 → W6x): pan heater Z9 0.0 → 2.0 W, Z10 2.45 → 1.08 W and EBB 0.00 → 1.37 W (the split), air-loop wall zones 7.72 → 5.98 W, flange legs 82.0 → 79.4 W. The air sensor holds 37.0 °C either way, so every watt the pan adds to the air is taken off the walls. W6y below repeats the run with the pan loop back at 32.7 °C (off), to separate the pan from the Z10/EBB split.</mark></p>
 <table>
 <colgroup>
@@ -5654,7 +5991,7 @@ mark{background:transparent;color:inherit}
 </tr>
 </tbody>
 </table>
-<p><em><strong>Table 9.20 — <span class="d6m">◆</span></strong> W6y = W6x with the pan loop at 32.7 °C (heater off, as in W6): Z10 split + flange 42.5 °C only (scenarios/v6_heat_w6y_18C.yaml).</em></p>
+<p><em><strong>Table 9.21 — <span class="d6m">◆</span></strong> W6y = W6x with the pan loop at 32.7 °C (heater off, as in W6): Z10 split + flange 42.5 °C only (scenarios/v6_heat_w6y_18C.yaml).</em></p>
 <p class="d6p"><mark><strong><span class="d6m">◆</span></strong> W6y 18 °C (pan off): 35.06 °C on the bottom (-0.02 K), against +0.30 K in W6 and -0.17 K in W6x. With the pan off the top recovers (35.45 → 35.53 °C), so the pan explains the W6x top loss. What is left is the Z10/EBB split: bottom tub 35.48 → 35.06 °C and rear tub 35.44 → 35.08 °C, both at the left back-floor corner (x −100, y 112, z 604 mm, the left end of the Z10 strip; runs/coldspots/w6y_18C.json), the same corner the planning model pointed at. The planning model's figure for this case was +0.03 K, within 0.05 K of the full run. If Z10's wire really lies 56 % on the EBB tiles, that corner gets too little heat in the build as drawn: the fix is in the Z10 wire layout (more wire on the corner tiles) or more back-output power at 18 °C, not in the controller set points.</mark></p>
 <p class="d6p"><mark><strong><span class="d6m">◆</span></strong> W6y 22 °C: 35.29 °C on the top (+0.21 K) against +0.50 K in W6. The top tub drops 35.58 → 35.30 °C (coldest at x 184, y −151, z 1402 mm, runs/coldspots/w6y_22C.json). The cause is the single flange set point: at 42.5 °C the four legs give 67.1 W against 60.9 W in W6, the extra heat reaches the air, and the air loop backs off (Z1 1.62 → 1.25 W, Z4 1.20 → 0.92 W), so the top loses heat. The planning model gave +0.12 K for this case (+0.09 K off the full run). This run still uses mesh 27, so its back-floor corner (35.35 °C) is too warm by the holder error below.</mark></p>
 <p class="d6p"><mark><strong><span class="d6m">◆</span></strong> Correction (14 Dec): the cold back-floor corner is the Back Tub Holder, not the Z10 wire. Each corner of the back floor has a Back Tub Holder (INC1113GR, a 2.4 mm steel plate welded under the floor at x −100..−66 and 390..424 mm, y 81.7..141.7 mm) standing on a PEEK post (INC1012GR_A #9/#10) down to the base panel. Mesh 27 (all runs up to W6y) had these wrong: the left holder was a 3.3 mm fin, the right one only a back slab, and PEEK #10 was half its CAD size. So the earlier runs were too optimistic at both back corners. W6z rebuilt both holders and posts from their CAD boxes (same rule both sides, with ihsim's CAD/mesh volume correction) and added a dense Z10 band round each holder: 34.50 °C (-0.59 K) at 18 °C, on the floor right over the holder plate (runs/coldspots/w6z_18C.json). Each PEEK post leaks about 0.08 W and the plate tip leaks about 0.07 W across its ~3 mm air gap to the back panel. Test runs at the same solver stage (stopped early, cold corner left / right): W6z 34.81 / 33.69 °C; W6z2 with Z10 wire under each plate 34.80 / 33.65 °C (no gain, the wire can't beat the post); W6z3 with no holder leak at all 36.47 / 35.34 °C (+1.65 K, so the holder is the whole corner problem); W6z4 with half-conductance posts and the plate tip cut back with glass wool to the back panel 35.23 / 33.97 °C.</mark></p>
