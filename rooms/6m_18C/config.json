@@ -1,0 +1,10 @@
+{
+ "title": "INCV6 6-MOSFET build \u2014 room 18 \u00b0C: W6y (11 Dec allocation) vs W6n (6-MOSFET build)",
+ "state_heading": "Heater layout (room 18 \u00b0C, full Elmer runs)",
+ "before_label": "W6y (11 Dec allocation)",
+ "after_label": "W6n (6-MOSFET build)",
+ "before_note": "W6y (11 Dec allocation), room 18 \u00b0C: air 36.99 \u00b0C, coldest chamber surface 35.06 \u00b0C (bottom tub, -0.02 K to the dew point). Loops: air 19 %, fl_Z7T 53 %, fl_Z7B 32 %, fl_Z7R 68 %, port_Z11 22 %, port_Z12 67 %, bottom 0 %.",
+ "after_note": "W6n (6-MOSFET build), room 18 \u00b0C: air 36.99 \u00b0C, coldest chamber surface 34.42 \u00b0C (big glass door, -0.66 K to the dew point). Loops: air 59 %, fl_Z7T 53 %, fl_Z7B 33 %, fl_Z7R 68 %, port_Z11 22 %, port_Z12 69 %, bottom 0 %.",
+ "diff_note": "Colour = W6n (6-MOSFET build) \u2212 W6y (11 Dec allocation) (K): red warmer, blue colder. Streamlines and tables show W6n (6-MOSFET build).",
+ "measured": []
+}
