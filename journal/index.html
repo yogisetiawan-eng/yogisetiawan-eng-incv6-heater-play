@@ -26,7 +26,7 @@ td.d6,tr:first-child td.d6,tr:nth-child(even) td.d6{background:#fff1b8}
 .d6m{color:#c2410c;font-weight:bold}
 mark{background:transparent;color:inherit}
 @media(max-width:900px){.wrap{display:block}aside{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line)}main{padding:18px}}
-</style></head><body><div class=wrap><aside><b>Contents</b><a class="l1" href="#summary">1. Summary</a><a class="l1" href="#requirement-and-acceptance">2. Requirement and acceptance</a><a class="l1" href="#method">3. Method</a><a class="l2" href="#why-elmer-fem">3.1 Why Elmer FEM</a><a class="l2" href="#from-cad-to-simulation">3.2 From CAD to simulation</a><a class="l2" href="#model-check-against-the-prototype">3.3 Model check against the prototype</a><a class="l1" href="#original-heater-layout-and-its-problem">4. Original heater layout and its problem</a><a class="l2" href="#where-the-heat-goes">4.1 Where the heat goes</a><a class="l2" href="#what-goes-wrong">4.2 What goes wrong</a><a class="l1" href="#tuned-layout">5. Tuned layout</a><a class="l2" href="#heater-zones-on-the-real-tub">5.1 Heater zones on the real tub</a><a class="l2" href="#control-structure">5.2 Control structure</a><a class="l2" href="#how-it-was-tuned">5.3 How it was tuned</a><a class="l1" href="#results">6. Results</a><a class="l2" href="#all-rooms">6.1 All rooms</a><a class="l2" href="#room-15-c">6.2 Room 15 °C</a><a class="l2" href="#room-22-c">6.3 Room 22 °C</a><a class="l2" href="#room-30-c">6.4 Room 30 °C</a><a class="l2" href="#front-flange-original-vs-tuned-22-c-room">6.5 Front flange: original vs tuned, 22 °C room</a><a class="l1" href="#implementation">7. Implementation</a><a class="l2" href="#firmware-settings">7.1 Firmware settings</a><a class="l2" href="#heater-build-table">7.2 Heater build table</a><a class="l2" href="#wiring-series-and-parallel">7.3 Wiring: series and parallel</a><a class="l2" href="#wire-to-install-on-the-tub">7.4 Wire to install on the tub</a><a class="l2" href="#power-of-every-zone-in-each-room">7.5 Power of every zone in each room</a><a class="l2" href="#wire-layout-on-the-real-tub">7.6 Wire layout on the real tub</a><a class="l2" href="#installation-jigs">7.7 Installation jigs</a><a class="l1" href="#open-items">8. Open items</a><a class="l1" href="#alternative-build-6-mosfet-outputs">9. Alternative build: 6 MOSFET outputs</a><a class="l2" href="#what-differs-from-the-11-mosfet-build">9.0 What differs from the 11-MOSFET build</a><a class="l2" href="#summary-1">9.1 Summary</a><a class="l2" href="#heater-zones-on-the-tub">9.2 Heater zones on the tub</a><a class="l2" href="#electrical-wiring-series-and-parallel">9.3 Electrical wiring: series and parallel</a><a class="l2" href="#wire-to-install-zone-by-zone">9.4 Wire to install, zone by zone</a><a class="l2" href="#controller-settings-and-power-in-each-room">9.5 Controller settings and power in each room</a><a class="l2" href="#wire-layout-on-the-tub">9.6 Wire layout on the tub</a><a class="l2" href="#installation-jigs-1">9.7 Installation jigs</a><a class="l2" href="#for-the-electronics-team">9.8 For the electronics team</a><a class="l2" href="#how-the-outputs-were-chosen-15-dec-and-the-full-run-check">9.9 ◆ How the outputs were chosen (15 Dec), and the full-run check</a><a class="l2" href="#history-how-the-11-dec-outputs-were-chosen-legs-and-door-on-the-board">9.10 History: how the 11 Dec outputs were chosen (legs and door on the board)</a><a class="l2" href="#history-planning-result-and-full-runs-of-the-11-dec-allocation-w6">9.11 History: planning result and full runs of the 11 Dec allocation (W6)</a><a class="l2" href="#margin-work-after-the-full-runs-and-corrections-1214-dec">9.12 Margin work after the full runs, and corrections (12–14 Dec)</a><a class="l2" href="#open-items-for-this-build">9.13 Open items for this build</a></aside><main><p><em>Research journal · rev 70 · 15 December 2026</em></p>
+</style></head><body><div class=wrap><aside><b>Contents</b><a class="l1" href="#summary">1. Summary</a><a class="l1" href="#requirement-and-acceptance">2. Requirement and acceptance</a><a class="l1" href="#method">3. Method</a><a class="l2" href="#why-elmer-fem">3.1 Why Elmer FEM</a><a class="l2" href="#from-cad-to-simulation">3.2 From CAD to simulation</a><a class="l2" href="#model-check-against-the-prototype">3.3 Model check against the prototype</a><a class="l1" href="#original-heater-layout-and-its-problem">4. Original heater layout and its problem</a><a class="l2" href="#where-the-heat-goes">4.1 Where the heat goes</a><a class="l2" href="#what-goes-wrong">4.2 What goes wrong</a><a class="l1" href="#tuned-layout">5. Tuned layout</a><a class="l2" href="#heater-zones-on-the-real-tub">5.1 Heater zones on the real tub</a><a class="l2" href="#control-structure">5.2 Control structure</a><a class="l2" href="#how-it-was-tuned">5.3 How it was tuned</a><a class="l1" href="#results">6. Results</a><a class="l2" href="#all-rooms">6.1 All rooms</a><a class="l2" href="#room-15-c">6.2 Room 15 °C</a><a class="l2" href="#room-22-c">6.3 Room 22 °C</a><a class="l2" href="#room-30-c">6.4 Room 30 °C</a><a class="l2" href="#front-flange-original-vs-tuned-22-c-room">6.5 Front flange: original vs tuned, 22 °C room</a><a class="l1" href="#implementation">7. Implementation</a><a class="l2" href="#firmware-settings">7.1 Firmware settings</a><a class="l2" href="#heater-build-table">7.2 Heater build table</a><a class="l2" href="#wiring-series-and-parallel">7.3 Wiring: series and parallel</a><a class="l2" href="#wire-to-install-on-the-tub">7.4 Wire to install on the tub</a><a class="l2" href="#power-of-every-zone-in-each-room">7.5 Power of every zone in each room</a><a class="l2" href="#wire-layout-on-the-real-tub">7.6 Wire layout on the real tub</a><a class="l2" href="#installation-jigs">7.7 Installation jigs</a><a class="l1" href="#open-items">8. Open items</a><a class="l1" href="#alternative-build-6-mosfet-outputs">9. Alternative build: 6 MOSFET outputs</a><a class="l2" href="#what-differs-from-the-11-mosfet-build">9.0 What differs from the 11-MOSFET build</a><a class="l2" href="#summary-1">9.1 Summary</a><a class="l2" href="#heater-zones-on-the-tub">9.2 Heater zones on the tub</a><a class="l2" href="#electrical-wiring-series-and-parallel">9.3 Electrical wiring: series and parallel</a><a class="l2" href="#wire-to-install-zone-by-zone">9.4 Wire to install, zone by zone</a><a class="l2" href="#controller-settings-and-power-in-each-room">9.5 Controller settings and power in each room</a><a class="l2" href="#wire-layout-on-the-tub">9.6 Wire layout on the tub</a><a class="l2" href="#installation-jigs-1">9.7 Installation jigs</a><a class="l2" href="#for-the-electronics-team">9.8 For the electronics team</a><a class="l2" href="#simulation-results">9.9 ◆ Simulation results</a><a class="l2" href="#corrections-found-by-the-full-runs-1115-dec">9.10 ◆ Corrections found by the full runs (11–15 Dec)</a><a class="l2" href="#open-items-for-this-build">9.11 Open items for this build</a></aside><main><p><em>Research journal · rev 71 · 16 December 2026</em></p>
 <table>
 <colgroup>
 <col style="width: 29%" />
@@ -2693,7 +2693,7 @@ mark{background:transparent;color:inherit}
 </ul>
 <h1 id="alternative-build-6-mosfet-outputs">9. Alternative build: 6 MOSFET outputs</h1>
 <p>Chapters 1–8 describe the reference build, which drives the heaters from 11 MOSFET outputs. This chapter is the complete description of a second build for a controller board with only 6 heater outputs: zones, wire, wiring, layout on the tub, installation jigs, controller settings and the simulation results. It can be used on its own. Requirement: every chamber-side surface at least 35.68 °C (dew point 35.08 °C at 37 °C and 90 %RH, plus 0.6 K) in any room from 18 to 28 °C (30 °C is a later step).</p>
-<p class="d6p"><mark><strong><span class="d6m">◆</span></strong> Since 15 Dec (Yose) the four front flange legs and the door panel (Z8 + Z8R) each have their own controller and closed-loop sensor, like the bottom pan (Z9) and the two autoport door elements (Z11, Z12). None of these is on the six outputs, so all six drive wall zones. Every zone keeps the wire and jig of the 11 Dec 6-output build; only the strings were regrouped onto the outputs (9.9). Sections 9.10–9.12 keep the history of the 11 Dec allocation (flange legs and door on the board) and the corrections found on it.</mark></p>
+<p class="d6p"><mark><strong><span class="d6m">◆</span></strong> Since 15 Dec (Yose) the four front flange legs and the door panel (Z8 + Z8R) each have their own controller and closed-loop sensor, like the bottom pan (Z9) and the two autoport door elements (Z11, Z12). None of these is on the six outputs, so all six drive wall zones. Every zone keeps the wire and jig of the 11 Dec 6-output build; only the strings were regrouped onto the outputs (9.9). Section 9.9 gives the latest simulation results and 9.10 the corrections the full runs brought.</mark></p>
 <p class="d6p"><em><strong><span class="d6m">◆</span></strong> marks everything in this chapter that differs from the 11-MOSFET build: in a table cell (shaded), at the start of a paragraph or list item, or in a column heading (every value in that column differs). Anything not marked is the same as in the 11-MOSFET build.</em></p>
 <h2 id="what-differs-from-the-11-mosfet-build">9.0 What differs from the 11-MOSFET build</h2>
 <table>
@@ -2769,7 +2769,7 @@ mark{background:transparent;color:inherit}
 <tr class="even">
 <td>Flange legs</td>
 <td>four channels, four loops</td>
-<td class="d6"><strong><span class="d6m">◆</span></strong> own controllers off the board: bottom, right, and top with the left leg in series (one loop); set point lowered with the room, 45.1 / 40.8 / 38.1 °C at 18 / 22 / 28 °C</td>
+<td class="d6"><strong><span class="d6m">◆</span></strong> own controllers off the board: bottom, right, and top with the left leg in series (one loop); set point lowered with the room, 44.7 / 40.8 / 38.1 °C at 18 / 22 / 28 °C</td>
 <td>9.3, 9.5</td>
 </tr>
 <tr class="odd">
@@ -2847,11 +2847,11 @@ mark{background:transparent;color:inherit}
 </tr>
 <tr class="even">
 <td>Power drawn</td>
-<td class="d6"><strong><span class="d6m">◆</span></strong> 152 / 109 / 54 W in a 18 / 22 / 28 °C room (all wires and door elements, electrical, steady state), of which 24 / 18 / 7 W on the six outputs</td>
+<td class="d6"><strong><span class="d6m">◆</span></strong> 150 / 109 / 54 W in a 18 / 22 / 28 °C room (all wires and door elements, electrical, steady state), of which 24 / 18 / 7 W on the six outputs</td>
 </tr>
 <tr class="odd">
 <td>Flange set point</td>
-<td class="d6"><strong><span class="d6m">◆</span></strong> 45.1 / 40.8 / 38.1 °C at 18 / 22 / 28 °C, about 45.1 − 0.70 × (room − 18) °C</td>
+<td class="d6"><strong><span class="d6m">◆</span></strong> 44.7 / 40.8 / 38.1 °C at 18 / 22 / 28 °C, about 44.7 − 0.66 × (room − 18) °C</td>
 </tr>
 <tr class="even">
 <td>Jigs</td>
@@ -3101,7 +3101,7 @@ mark{background:transparent;color:inherit}
 <li><p><strong>Strings.</strong> A string is a set of zones wired in series: one current flows through them and the power splits by each zone's resistance, so each zone must get exactly its wire and length (Table 9.4).</p></li>
 <li class="d6p"><p><mark><strong><span class="d6m">◆</span> Six outputs, one string each.</strong> M1 Z10 + EBT + EBR + EBL, M2 Z5, M3 Z1 + ETR + ETL + ELF, M4 Z4 + EDF + Z6F, M5 Z3, M6 Z2 + EDR + EDL. No output carries more than 1.28 A at 100 % (M2, Z5 alone, 6.1 W/m on its wire).</mark></p></li>
 <li class="d6p"><p><mark><strong><span class="d6m">◆</span> Why Z10 is not alone.</strong> Z10 alone (19.0 Ω) would draw 2.53 A and load its wire to 32 W/m at 100 %, over the 27.5 W/m limit. In series with the three back edge strips (62.7 Ω) it draws 0.77 A, and the margin is within 0.03 K of Z10 alone (9.9).</mark></p></li>
-<li class="d6p"><p><mark><strong><span class="d6m">◆</span> Air loop on two outputs.</strong> M3 (top + sides) and M4 (floor) both follow sensor_1: the controller drives M4 at a room-scheduled ratio of M3's duty (1.02 / 1.03 / 0.00 at 18 / 22 / 28 °C; 0 = M4 off), so the floor and the top get their share in every room.</mark></p></li>
+<li class="d6p"><p><mark><strong><span class="d6m">◆</span> Air loop on two outputs.</strong> M3 (top + sides) and M4 (floor) both follow sensor_1: the controller drives M4 at a room-scheduled ratio of M3's duty (0.94 / 1.03 / 0.00 at 18 / 22 / 28 °C; 0 = M4 off), so the floor and the top get their share in every room.</mark></p></li>
 <li class="d6p"><p><mark><strong><span class="d6m">◆</span> Right wall Z3.</strong> The same route and jig, laid with 15 Ω/m instead of 8 Ω/m, and its two runs joined in series at the controller instead of in parallel: 174.4 Ω, alone on M5.</mark></p></li>
 <li class="d6p"><p><mark><strong><span class="d6m">◆</span> Left wall and bottom edges (Z2, EDR, EDL).</strong> On M6, 134.9 Ω, 17.1 W at full output. The planning model leaves M6 off in every room: the left compartment (electronics 30 W estimated, vaporizer 13.1 W) keeps the left wall warm. The wire stays installed and connected so M6 can be turned on if the electronics compartment gets a fan.</mark></p></li>
 <li class="d6p"><p><mark><strong><span class="d6m">◆</span> Flange legs and door panel: own controllers.</strong> Each on its own 48 V controller with its own sensor: bottom leg Z7B (1.21 A), right leg Z7R (0.93 A), top leg Z7T with the left leg Z7L in series (1.00 A; Z7L is 2 passes of 5 Ω/m, 8.5 Ω), door panel Z8 + Z8R in series (0.58 A).</mark></p></li>
@@ -4020,7 +4020,7 @@ mark{background:transparent;color:inherit}
 </table>
 <p><em>Table 9.6 — Material to buy, before spare for leads and terminations.</em></p>
 <h2 id="controller-settings-and-power-in-each-room">9.5 Controller settings and power in each room</h2>
-<p class="d6p"><mark><strong><span class="d6m">◆</span></strong> M3 runs the chamber air loop on sensor_1 (37.0 °C) and M4 follows it at the scheduled ratio. M1, M2, M5 and M6 have no sensor: their duty is set from the room temperature (schedule below; M6 off). Each flange-leg controller holds its mid-leg sensor at the flange set point of the room, the same value on all three: 45.09 / 40.78 / 38.14 °C at 18 / 22 / 28 °C, about 45.1 − 0.70 × (room − 18) °C. A fixed set point does not work across 18–28 °C: 42.5 °C everywhere leaves only +0.06 K at 28 °C, and at 30 °C the legs alone push the air above 37 °C. The door-panel controller gives the door the power listed below; its sensor set point is read off on the prototype at that power (the model has no door-panel sensor). The tunnel wrap Z6 holds a sensor on the tunnel wall at 36.0 °C (proposed, as the autoport door elements). Z11 and Z12 hold their door sensor at 36.0 °C. All duties and powers here are from the planning model (9.9); the leg values include the measured extra loss of each leg, which the Elmer model does not have.</mark></p>
+<p class="d6p"><mark><strong><span class="d6m">◆</span></strong> M3 runs the chamber air loop on sensor_1 (37.0 °C) and M4 follows it at the scheduled ratio. M1, M2, M5 and M6 have no sensor: their duty is set from the room temperature (schedule below; M6 off). Each flange-leg controller holds its mid-leg sensor at the flange set point of the room, the same value on all three: 44.72 / 40.78 / 38.14 °C at 18 / 22 / 28 °C, about 44.7 − 0.66 × (room − 18) °C. A fixed set point does not work across 18–28 °C: 42.5 °C everywhere leaves only +0.06 K at 28 °C, and at 30 °C the legs alone push the air above 37 °C. The door-panel controller gives the door the power listed below; its sensor set point is read off on the prototype at that power (the model has no door-panel sensor). The tunnel wrap Z6 holds a sensor on the tunnel wall at 36.0 °C (proposed, as the autoport door elements). Z11 and Z12 hold their door sensor at 36.0 °C. All duties and powers here are from the planning model (9.9); the leg values include the measured extra loss of each leg, which the Elmer model does not have.</mark></p>
 <table>
 <colgroup>
 <col style="width: 8%" />
@@ -4044,7 +4044,7 @@ mark{background:transparent;color:inherit}
 <td>room-scheduled</td>
 <td>room temperature</td>
 <td>—</td>
-<td>26 / 20 / 10</td>
+<td>23 / 20 / 10</td>
 </tr>
 <tr class="even">
 <td>M2</td>
@@ -4058,7 +4058,7 @@ mark{background:transparent;color:inherit}
 <td>air loop</td>
 <td>sensor_1 (chamber air)</td>
 <td>37.00 / 37.00 / 37.00</td>
-<td>16 / 12 / 4</td>
+<td>18 / 12 / 4</td>
 </tr>
 <tr class="even">
 <td>M4</td>
@@ -4072,7 +4072,7 @@ mark{background:transparent;color:inherit}
 <td>room-scheduled</td>
 <td>room temperature</td>
 <td>—</td>
-<td>16 / 14 / 5</td>
+<td>20 / 14 / 5</td>
 </tr>
 <tr class="even">
 <td>M6</td>
@@ -4086,49 +4086,49 @@ mark{background:transparent;color:inherit}
 <td>own controller</td>
 <td>door panel sensor</td>
 <td>—</td>
-<td>50 / 44 / 27</td>
+<td>51 / 44 / 27</td>
 </tr>
 <tr class="even">
 <td>tunnel</td>
 <td>own controller</td>
 <td>autoport tunnel sensor (proposed 36.0 °C)</td>
 <td>36.00 / 36.00 / 36.00</td>
-<td>0 / 0 / 4</td>
+<td>1 / 0 / 4</td>
 </tr>
 <tr class="odd">
 <td>leg B</td>
 <td>own controller</td>
 <td>bottom-leg sensor (mid-leg)</td>
-<td>45.09 / 40.78 / 38.14</td>
-<td>70 / 47 / 24</td>
+<td>44.72 / 40.78 / 38.14</td>
+<td>68 / 47 / 24</td>
 </tr>
 <tr class="even">
 <td>leg R</td>
 <td>own controller</td>
 <td>right-leg sensor (mid-leg)</td>
-<td>45.09 / 40.78 / 38.14</td>
-<td>67 / 46 / 24</td>
+<td>44.72 / 40.78 / 38.14</td>
+<td>66 / 46 / 24</td>
 </tr>
 <tr class="odd">
 <td>leg T</td>
 <td>own controller</td>
 <td>top-leg sensor (mid-leg)</td>
-<td>45.09 / 40.78 / 38.14</td>
-<td>66 / 45 / 24</td>
+<td>44.72 / 40.78 / 38.14</td>
+<td>65 / 45 / 24</td>
 </tr>
 <tr class="even">
 <td>Z11</td>
 <td class="d6"><strong><span class="d6m">◆</span></strong> own controller</td>
 <td>door sensor s_Z11</td>
 <td>36.0</td>
-<td>21 / 15 / 4</td>
+<td>20 / 15 / 4</td>
 </tr>
 <tr class="odd">
 <td>Z12</td>
 <td class="d6"><strong><span class="d6m">◆</span></strong> own controller</td>
 <td>door sensor s_Z12</td>
 <td>36.0</td>
-<td>64 / 46 / 13</td>
+<td>63 / 46 / 13</td>
 </tr>
 </tbody>
 </table>
@@ -4154,13 +4154,13 @@ mark{background:transparent;color:inherit}
 </thead>
 <tbody>
 <tr class="odd">
-<td colspan="6"><strong>M1 — duty 26 % / 20 % / 10 %</strong></td>
+<td colspan="6"><strong>M1 — duty 23 % / 20 % / 10 %</strong></td>
 </tr>
 <tr class="even">
 <td>Z10</td>
 <td>Bottom-back corner + back strip</td>
 <td>11.13</td>
-<td>2.85</td>
+<td>2.51</td>
 <td>2.19</td>
 <td>1.13</td>
 </tr>
@@ -4168,7 +4168,7 @@ mark{background:transparent;color:inherit}
 <td>EBT</td>
 <td>Edge back-top</td>
 <td>8.75</td>
-<td>2.24</td>
+<td>1.98</td>
 <td>1.72</td>
 <td>0.89</td>
 </tr>
@@ -4176,7 +4176,7 @@ mark{background:transparent;color:inherit}
 <td>EBR</td>
 <td>Edge back-right</td>
 <td>11.06</td>
-<td>2.82</td>
+<td>2.50</td>
 <td>2.17</td>
 <td>1.12</td>
 </tr>
@@ -4184,7 +4184,7 @@ mark{background:transparent;color:inherit}
 <td>EBL</td>
 <td>Edge back-left</td>
 <td>5.82</td>
-<td>1.49</td>
+<td>1.32</td>
 <td>1.14</td>
 <td>0.59</td>
 </tr>
@@ -4192,7 +4192,7 @@ mark{background:transparent;color:inherit}
 <td><strong>Σ</strong></td>
 <td><strong>output</strong></td>
 <td><strong>36.8</strong></td>
-<td><strong>9.4</strong></td>
+<td><strong>8.3</strong></td>
 <td><strong>7.2</strong></td>
 <td><strong>3.7</strong></td>
 </tr>
@@ -4203,7 +4203,7 @@ mark{background:transparent;color:inherit}
 <td>Z5</td>
 <td>Back wall centre</td>
 <td>61.34</td>
-<td>4.50</td>
+<td>4.47</td>
 <td>3.52</td>
 <td>1.66</td>
 </tr>
@@ -4216,13 +4216,13 @@ mark{background:transparent;color:inherit}
 <td><strong>1.7</strong></td>
 </tr>
 <tr class="even">
-<td colspan="6"><strong>M3 — duty 16 % / 12 % / 4 %</strong></td>
+<td colspan="6"><strong>M3 — duty 18 % / 12 % / 4 %</strong></td>
 </tr>
 <tr class="odd">
 <td>Z1</td>
 <td>Top wall centre</td>
 <td>12.56</td>
-<td>2.05</td>
+<td>2.22</td>
 <td>1.55</td>
 <td>0.57</td>
 </tr>
@@ -4230,7 +4230,7 @@ mark{background:transparent;color:inherit}
 <td>ETR</td>
 <td>Edge top-right</td>
 <td>3.48</td>
-<td>0.57</td>
+<td>0.62</td>
 <td>0.43</td>
 <td>0.16</td>
 </tr>
@@ -4238,7 +4238,7 @@ mark{background:transparent;color:inherit}
 <td>ETL</td>
 <td>Edge top-left</td>
 <td>5.35</td>
-<td>0.87</td>
+<td>0.95</td>
 <td>0.66</td>
 <td>0.24</td>
 </tr>
@@ -4246,7 +4246,7 @@ mark{background:transparent;color:inherit}
 <td>ELF</td>
 <td>Edge left-front</td>
 <td>6.37</td>
-<td>1.04</td>
+<td>1.13</td>
 <td>0.78</td>
 <td>0.29</td>
 </tr>
@@ -4254,7 +4254,7 @@ mark{background:transparent;color:inherit}
 <td><strong>Σ</strong></td>
 <td><strong>output</strong></td>
 <td><strong>27.8</strong></td>
-<td><strong>4.5</strong></td>
+<td><strong>4.9</strong></td>
 <td><strong>3.4</strong></td>
 <td><strong>1.3</strong></td>
 </tr>
@@ -4265,7 +4265,7 @@ mark{background:transparent;color:inherit}
 <td>Z4</td>
 <td>Bottom wall centre</td>
 <td>12.86</td>
-<td>2.13</td>
+<td>2.15</td>
 <td>1.63</td>
 <td>0.00</td>
 </tr>
@@ -4281,7 +4281,7 @@ mark{background:transparent;color:inherit}
 <td>Z6F</td>
 <td>Autoport flange plate loop</td>
 <td>4.64</td>
-<td>0.77</td>
+<td>0.78</td>
 <td>0.59</td>
 <td>0.00</td>
 </tr>
@@ -4294,13 +4294,13 @@ mark{background:transparent;color:inherit}
 <td><strong>0.0</strong></td>
 </tr>
 <tr class="odd">
-<td colspan="6"><strong>M5 — duty 16 % / 14 % / 5 %</strong></td>
+<td colspan="6"><strong>M5 — duty 20 % / 14 % / 5 %</strong></td>
 </tr>
 <tr class="even">
 <td>Z3</td>
 <td>Right wall centre</td>
 <td>13.21</td>
-<td>2.08</td>
+<td>2.57</td>
 <td>1.82</td>
 <td>0.61</td>
 </tr>
@@ -4308,7 +4308,7 @@ mark{background:transparent;color:inherit}
 <td><strong>Σ</strong></td>
 <td><strong>output</strong></td>
 <td><strong>13.2</strong></td>
-<td><strong>2.1</strong></td>
+<td><strong>2.6</strong></td>
 <td><strong>1.8</strong></td>
 <td><strong>0.6</strong></td>
 </tr>
@@ -4348,13 +4348,13 @@ mark{background:transparent;color:inherit}
 <td><strong>0.0</strong></td>
 </tr>
 <tr class="odd">
-<td colspan="6" class="d6"><strong><span class="d6m">◆</span> door — duty 50 % / 44 % / 27 %</strong></td>
+<td colspan="6" class="d6"><strong><span class="d6m">◆</span> door — duty 51 % / 44 % / 27 %</strong></td>
 </tr>
 <tr class="even">
 <td>Z8</td>
 <td>Inner door panel</td>
 <td>9.95</td>
-<td>5.00</td>
+<td>5.05</td>
 <td>4.41</td>
 <td>2.66</td>
 </tr>
@@ -4362,7 +4362,7 @@ mark{background:transparent;color:inherit}
 <td>Z8R</td>
 <td>Inner door panel right band</td>
 <td>17.81</td>
-<td>8.94</td>
+<td>9.04</td>
 <td>7.90</td>
 <td>4.77</td>
 </tr>
@@ -4370,18 +4370,18 @@ mark{background:transparent;color:inherit}
 <td><strong>Σ</strong></td>
 <td><strong>output</strong></td>
 <td><strong>27.8</strong></td>
-<td><strong>13.9</strong></td>
+<td><strong>14.1</strong></td>
 <td><strong>12.3</strong></td>
 <td><strong>7.4</strong></td>
 </tr>
 <tr class="odd">
-<td colspan="6" class="d6"><strong><span class="d6m">◆</span> tunnel — duty 0 % / 0 % / 4 %</strong></td>
+<td colspan="6" class="d6"><strong><span class="d6m">◆</span> tunnel — duty 1 % / 0 % / 4 %</strong></td>
 </tr>
 <tr class="even">
 <td>Z6</td>
 <td>Autoport tunnel wrap</td>
 <td>20.00</td>
-<td>0.00</td>
+<td>0.28</td>
 <td>0.00</td>
 <td>0.72</td>
 </tr>
@@ -4389,18 +4389,18 @@ mark{background:transparent;color:inherit}
 <td><strong>Σ</strong></td>
 <td><strong>output</strong></td>
 <td><strong>20.0</strong></td>
-<td><strong>0.0</strong></td>
+<td><strong>0.3</strong></td>
 <td><strong>0.0</strong></td>
 <td><strong>0.7</strong></td>
 </tr>
 <tr class="even">
-<td colspan="6" class="d6"><strong><span class="d6m">◆</span> leg B — duty 70 % / 47 % / 24 %</strong></td>
+<td colspan="6" class="d6"><strong><span class="d6m">◆</span> leg B — duty 68 % / 47 % / 24 %</strong></td>
 </tr>
 <tr class="odd">
 <td>Z7B</td>
 <td>Front flange return, bottom leg</td>
 <td>58.18</td>
-<td>40.53</td>
+<td>39.79</td>
 <td>27.30</td>
 <td>13.89</td>
 </tr>
@@ -4408,18 +4408,18 @@ mark{background:transparent;color:inherit}
 <td><strong>Σ</strong></td>
 <td><strong>output</strong></td>
 <td><strong>58.2</strong></td>
-<td><strong>40.5</strong></td>
+<td><strong>39.8</strong></td>
 <td><strong>27.3</strong></td>
 <td><strong>13.9</strong></td>
 </tr>
 <tr class="odd">
-<td colspan="6" class="d6"><strong><span class="d6m">◆</span> leg R — duty 67 % / 46 % / 24 %</strong></td>
+<td colspan="6" class="d6"><strong><span class="d6m">◆</span> leg R — duty 66 % / 46 % / 24 %</strong></td>
 </tr>
 <tr class="even">
 <td>Z7R</td>
 <td>Front flange return, right leg</td>
 <td>44.65</td>
-<td>29.84</td>
+<td>29.29</td>
 <td>20.39</td>
 <td>10.74</td>
 </tr>
@@ -4427,18 +4427,18 @@ mark{background:transparent;color:inherit}
 <td><strong>Σ</strong></td>
 <td><strong>output</strong></td>
 <td><strong>44.7</strong></td>
-<td><strong>29.8</strong></td>
+<td><strong>29.3</strong></td>
 <td><strong>20.4</strong></td>
 <td><strong>10.7</strong></td>
 </tr>
 <tr class="even">
-<td colspan="6" class="d6"><strong><span class="d6m">◆</span> leg T — duty 66 % / 45 % / 24 %</strong></td>
+<td colspan="6" class="d6"><strong><span class="d6m">◆</span> leg T — duty 65 % / 45 % / 24 %</strong></td>
 </tr>
 <tr class="odd">
 <td>Z7T</td>
 <td>Front flange return, top leg</td>
 <td>39.44</td>
-<td>25.94</td>
+<td>25.47</td>
 <td>17.73</td>
 <td>9.27</td>
 </tr>
@@ -4446,7 +4446,7 @@ mark{background:transparent;color:inherit}
 <td>Z7L</td>
 <td>Front flange return, left leg</td>
 <td>8.46</td>
-<td>5.63</td>
+<td>5.53</td>
 <td>3.85</td>
 <td>2.01</td>
 </tr>
@@ -4454,7 +4454,7 @@ mark{background:transparent;color:inherit}
 <td><strong>Σ</strong></td>
 <td><strong>output</strong></td>
 <td><strong>47.9</strong></td>
-<td><strong>31.6</strong></td>
+<td><strong>31.0</strong></td>
 <td><strong>21.6</strong></td>
 <td><strong>11.3</strong></td>
 </tr>
@@ -4465,7 +4465,7 @@ mark{background:transparent;color:inherit}
 <td>Z11</td>
 <td>Autoport door top element</td>
 <td>15.00</td>
-<td>3.17</td>
+<td>3.05</td>
 <td>2.27</td>
 <td>0.57</td>
 </tr>
@@ -4473,7 +4473,7 @@ mark{background:transparent;color:inherit}
 <td>Z12</td>
 <td>Autoport door bottom element</td>
 <td>15.00</td>
-<td>9.55</td>
+<td>9.43</td>
 <td>6.89</td>
 <td>1.98</td>
 </tr>
@@ -4484,7 +4484,7 @@ mark{background:transparent;color:inherit}
 <td><strong>Σ</strong></td>
 <td><strong>six outputs + own controllers</strong></td>
 <td><strong>404</strong></td>
-<td><strong>152</strong></td>
+<td><strong>150</strong></td>
 <td><strong>109</strong></td>
 <td><strong>54</strong></td>
 </tr>
@@ -5352,102 +5352,15 @@ mark{background:transparent;color:inherit}
 <ul>
 <li class="d6p"><p><mark><strong><span class="d6m">◆</span></strong> Six heater outputs at 48 V on the board, wall zones only. Current per output at full power: M1 0.77 A, M2 1.28 A, M3 0.58 A, M4 0.41 A, M5 0.28 A, M6 0.36 A; 3.7 A for all six. No output above 1.28 A. Each output drives one series string; the series joins are made at the controller terminals.</mark></p></li>
 <li class="d6p"><p><mark><strong><span class="d6m">◆</span></strong> Own controllers, off the board, each at 48 V with its own sensor: door panel (Z8 + Z8R, 0.58 A), autoport tunnel wrap (Z6, 0.42 A), bottom leg (Z7B, 1.21 A), right leg (Z7R, 0.93 A), top + left leg (Z7T + Z7L, 1.00 A); Z11 and Z12, two 15 W elements (153.6 Ω, 0.31 A), door sensors at 36.0 °C. No series resistor.</mark></p></li>
-<li class="d6p"><p><mark><strong><span class="d6m">◆</span></strong> Sensors for the board: sensor_1 (chamber air) for M3 and M4, and a room-temperature reading for the M1, M2, M5 schedules and the M4/M3 ratio. The flange-leg controllers need the same room reading for their set point (45.1 − 0.70 × (room − 18) °C).</mark></p></li>
+<li class="d6p"><p><mark><strong><span class="d6m">◆</span></strong> Sensors for the board: sensor_1 (chamber air) for M3 and M4, and a room-temperature reading for the M1, M2, M5 schedules and the M4/M3 ratio. The flange-leg controllers need the same room reading for their set point (44.7 − 0.66 × (room − 18) °C).</mark></p></li>
 <li class="d6p"><p><mark><strong><span class="d6m">◆</span></strong> M6 (left wall and bottom edges) is normally off but wired, so it can be turned on if the electronics compartment gets a fan.</mark></p></li>
 <li><p>One fuse and one current measurement per output: a broken string shows as zero current on its output.</p></li>
 <li><p>Loop alarm when an output sits at 100 % with its sensor below set point; over-temperature cut-out on the flange and the door panel.</p></li>
 <li><p>Measure every zone and string against Tables 9.3 and 9.4 (± 5 %) before connecting.</p></li>
 </ul>
-<h2 id="how-the-outputs-were-chosen-15-dec-and-the-full-run-check"><strong>9.9 <span class="d6m">◆</span></strong> How the outputs were chosen (15 Dec), and the full-run check</h2>
-<p>All choices here use the planning model: the linear model of the tub anchored on the full Elmer runs (W6y at 18 and 22 °C; 28 °C between the W6 25 °C and the v38 30 °C runs), with the measured extra loss of each flange leg, the chamber air held at 37.0 °C and the coldest chamber-side surface maximised, the flange set point free in each room. It agreed with the W6y full runs within about 0.05 K, so differences below about 0.1 K between options are within its resolution. Every zone keeps its wire; only the strings move between outputs. The two outputs freed by the legs and the door go to the zones whose power must follow the room on its own.</p>
-<table style="width:100%;">
-<colgroup>
-<col style="width: 55%" />
-<col style="width: 11%" />
-<col style="width: 11%" />
-<col style="width: 11%" />
-<col style="width: 11%" />
-</colgroup>
-<thead>
-<tr class="header">
-<th><strong>Outputs M1 | … | M6 (back group = Z5 + EBT + EBR + EBL + Z10)</strong></th>
-<th><strong>Highest output A</strong></th>
-<th><strong>18 °C</strong></th>
-<th><strong>22 °C</strong></th>
-<th><strong>28 °C</strong></th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td class="d6"><strong><span class="d6m">◆</span></strong> chosen: Z10 + EBT + EBR + EBL | Z5 | top + sides | Z4 + EDF + Z6F | Z3 | Z2 + EDR + EDL; tunnel wrap Z6 on its own controller</td>
-<td>1.28</td>
-<td>+0.50 K</td>
-<td>+0.68 K</td>
-<td>+0.68 K</td>
-</tr>
-<tr class="even">
-<td class="d6"><strong><span class="d6m">◆</span></strong> same, with the whole autoport Z6 in the floor string on M4</td>
-<td>1.28</td>
-<td>+0.47 K</td>
-<td>+0.66 K</td>
-<td>+0.54 K</td>
-</tr>
-<tr class="odd">
-<td>Z10 + Z5 | EBT + EBR + EBL | top + sides | floor | Z3 | Z2 + EDR + EDL</td>
-<td>1.10</td>
-<td>+0.37 K</td>
-<td>+0.57 K</td>
-<td>+0.50 K</td>
-</tr>
-<tr class="even">
-<td>back group | top + sides | Z4 | EDF + Z6 | Z3 | Z2 + EDR + EDL</td>
-<td>0.79</td>
-<td>+0.37 K</td>
-<td>+0.58 K</td>
-<td>+0.60 K</td>
-</tr>
-<tr class="odd">
-<td>back group | Z1 | ETR + ETL + ELF | floor | Z3 | Z2 + EDR + EDL</td>
-<td>1.28</td>
-<td>+0.37 K</td>
-<td>+0.58 K</td>
-<td>+0.55 K</td>
-</tr>
-<tr class="even">
-<td>back group | top + sides | floor | Z3 | Z2 + EDR + EDL (5 used)</td>
-<td>0.58</td>
-<td>+0.34 K</td>
-<td>+0.56 K</td>
-<td>+0.48 K</td>
-</tr>
-<tr class="odd">
-<td>Z10 alone | Z5 + EBT + EBR + EBL | top + sides | floor | Z3 | Z2 + EDR + EDL (not used: Z10 at 32 W/m)</td>
-<td>2.53</td>
-<td>+0.49 K</td>
-<td>+0.67 K</td>
-<td>+0.51 K</td>
-</tr>
-<tr class="even">
-<td>Z10 alone | back strings | top + sides | Z4 | EDF + Z6 | Z3 + left wall (not used: Z10 at 32 W/m)</td>
-<td>2.53</td>
-<td>+0.41 K</td>
-<td>+0.59 K</td>
-<td>+0.59 K</td>
-</tr>
-</tbody>
-</table>
-<p><em>Table 9.12 — Planning-model margin to the dew point (0.6 K needed), legs and door on their own controllers, flange set point free per room (runs/six_ch/six_free_safe_1215.json, six_free_door_rooms_1215.json).</em></p>
-<ul>
-<li><p><strong>Autoport tunnel wrap Z6 (Yose 15 Dec).</strong> On the earlier machine the wire wrapped round the autoport tunnels had its own sensor and controller; it is the Z6 of the original zone table. Taken off M4 onto its own controller (the flange-plate figure-8 stays on M4 as Z6F), the margin rises to +0.50 / +0.68 / +0.68 K at 18 / 22 / 28 °C, most at 28 °C, where M4 can then turn the floor down while the autoport keeps its heat. The simulation mesh has one Z6 zone (the tunnel walls, ≈300 cm², and the flange plate round the ports, ≈700 cm²), so the planning model cannot tell the wrap's heat from the plate loop's; only their sum is meaningful here (Table 9.7). A full run with the zone split in two settles it.</p></li>
-<li><p><strong>Z10 and the back edge strips.</strong> Z10 (with the EBB strip its wire covers) needs much more power per area at 18 °C than Z5; splitting them gains about 0.1 K. Z10 alone would be the best split, but at 100 % it would draw 2.53 A and load its wire to 32 W/m, over the 27.5 W/m limit; in series with the three back edge strips it gives the same margin within 0.03 K at 0.77 A.</p></li>
-<li><p><strong>Z3 alone.</strong> As in the 11 Dec build, the right wall on its own output is what lifts the margin most.</p></li>
-<li><p><strong>Flange set point.</strong> Lowered with the room: 44.8 / 40.9 / 37.8 °C at 18 / 22 / 28 °C. With one fixed 42.5 °C the 28 °C room reaches only +0.06 K and at 30 °C the legs alone push the air above 37 °C (runs/six_ch/six_warm_room_1215.json).</p></li>
-<li><p><strong>What limits.</strong> The glass door and the walls that follow the air loop reach the same coldest value in every room; heater draw stays far under 400 W (152 / 110 / 52 W at 18 / 22 / 28 °C) and nothing saturates.</p></li>
-</ul>
-<p class="d6p"><mark><strong><span class="d6m">◆</span></strong> Full Elmer confirmation W6n, 18 °C (converged 15 Dec): the 6-MOSFET zone powers on the W6z4 case (Back Tub Holders and PEEK posts at CAD size with both holder breaks, 9.12; scripts/six_ch/make_w6n.py), every loop held at its set point (air 36.99 °C at 59 %, legs 42.47 / 42.50 / 42.49 °C, ports 36.02 / 36.01 °C), total 176 W. It ran with the flange legs at 42.5 °C, the set point of the earlier runs, not the 18 °C set point of this build (9.5). Walls: rear tub 35.35, bottom tub 35.40, pan 35.54, top tub 35.79 °C, all above the dew point (35.08 °C). The big glass door is the limit: 34.42 °C (-0.66 K) at its top-left corner, where the left leg Z7L (in series with the top leg, about 5 W here) is the nearest heat; in W6y / W6z4 Z7L had about 9.5 W and that corner sat about 0.9 K warmer.</mark></p>
-<p class="d6p"><mark><strong><span class="d6m">◆</span></strong> At this build's 18 °C flange set point: the converged W6n field as the planning model's 18 °C anchor (in place of W6y), with the duties and the flange set point re-solved for the chosen grouping, gives the flange at 44.7 °C and the coldest wall 35.56 °C (+0.48 K), glass and walls level (W6y-anchored plan: +0.50 K). So the wire and the grouping stand; the 18 °C flange set point must be about 44.7 °C, not 42.5 °C. The step from 42.5 to 44.7 °C is linear; a full run at that set point would confirm it (runs/six_ch/six_w6n_anchor_18C.json, runs/coldspots/w6n_18C.json, raw/heat_18C_w6n_18C_result.tar.xz). W6n ran as restart-proof steps (ihsim/elmer/chunked.py): one nonlinear radiation step per ElmerSolver job, the field saved after each, stopped when no node changed by more than 0.005 K.</mark></p>
-<h3 id="simulation-results-of-the-6-mosfet-build-at-a-glance"><mark><strong><span class="d6m">◆</span></strong> Simulation results of the 6-MOSFET build, at a glance</mark></h3>
-<p class="d6p"><mark><strong><span class="d6m">◆</span></strong> The tables below collect every result of this build in one place: the margin per room, what each output and own-controller loop does per room, and every full Elmer run made on the 6-output tub. Margin = coldest chamber-side surface minus the dew point 35.08 °C; 0.6 K is required.</mark></p>
+<h2 id="simulation-results"><strong>9.9 <span class="d6m">◆</span></strong> Simulation results</h2>
+<p class="d6p"><mark><strong><span class="d6m">◆</span></strong> Conclusion. With the wire, jigs and grouping of this chapter, every chamber-side surface stays above the dew point (35.08 °C) in every room: margin +0.48 / +0.68 / +0.68 K at 18 / 22 / 28 °C (18 °C from the converged full Elmer run W6n, 22 and 28 °C from the planning model anchored on full runs). That is short of the 0.6 K target in every room, by the same amount as the 11-MOSFET build: the glass door and the walls on the air loop limit, not the number of outputs. The flange set point must follow the room, 44.7 / 40.8 / 38.1 °C at 18 / 22 / 28 °C (18 °C from the full run). No output saturates and the heaters draw at most 150 W, far under 400 W. The tables below give the margin per room, what every output does, and every full run made on the 6-output tub; 9.10 lists the corrections those runs brought.</mark></p>
+<p><em>Margin = coldest chamber-side surface minus the dew point 35.08 °C; 0.6 K is required.</em></p>
 <table>
 <colgroup>
 <col style="width: 8%" />
@@ -5504,7 +5417,7 @@ mark{background:transparent;color:inherit}
 </tr>
 </tbody>
 </table>
-<p><em>Table 9.13 — Margin per room, chosen grouping (runs/six_ch/six_w6n_anchor_18C.json, six_safe_z6f_rooms_1215.json). All three rooms clear the dew point; none reaches the 0.6 K target; the glass door is the limit in every room.</em></p>
+<p><em>Table 9.12 — Margin per room, chosen grouping (runs/six_ch/six_w6n_anchor_18C.json, six_safe_z6f_rooms_1215.json). All three rooms clear the dew point; none reaches the 0.6 K target; the glass door is the limit in every room.</em></p>
 <table style="width:100%;">
 <colgroup>
 <col style="width: 8%" />
@@ -5532,7 +5445,7 @@ mark{background:transparent;color:inherit}
 <td>Z10 + EBT + EBR + EBL</td>
 <td>36.8</td>
 <td>0.77</td>
-<td>26 % / 9.4 W</td>
+<td>23 % / 8.3 W</td>
 <td>20 % / 7.2 W</td>
 <td>10 % / 3.7 W</td>
 </tr>
@@ -5550,7 +5463,7 @@ mark{background:transparent;color:inherit}
 <td>Z1 + ETR + ETL + ELF</td>
 <td>27.8</td>
 <td>0.58</td>
-<td>16 % / 4.5 W</td>
+<td>18 % / 4.9 W</td>
 <td>12 % / 3.4 W</td>
 <td>4 % / 1.3 W</td>
 </tr>
@@ -5568,7 +5481,7 @@ mark{background:transparent;color:inherit}
 <td>Z3</td>
 <td>13.2</td>
 <td>0.28</td>
-<td>16 % / 2.1 W</td>
+<td>20 % / 2.6 W</td>
 <td>14 % / 1.8 W</td>
 <td>5 % / 0.6 W</td>
 </tr>
@@ -5586,7 +5499,7 @@ mark{background:transparent;color:inherit}
 <td>Z8 + Z8R</td>
 <td>27.8</td>
 <td>0.58</td>
-<td>50 % / 14.0 W</td>
+<td>51 % / 14.1 W</td>
 <td>44 % / 12.3 W</td>
 <td>27 % / 7.5 W</td>
 </tr>
@@ -5595,7 +5508,7 @@ mark{background:transparent;color:inherit}
 <td>Z6</td>
 <td>20.0</td>
 <td>0.42</td>
-<td>0 % / 0.0 W</td>
+<td>1 % / 0.3 W</td>
 <td>0 % / 0.0 W</td>
 <td>4 % / 0.7 W</td>
 </tr>
@@ -5604,7 +5517,7 @@ mark{background:transparent;color:inherit}
 <td>Z7B</td>
 <td>58.2</td>
 <td>1.21</td>
-<td>70 % / 40.6 W</td>
+<td>68 % / 39.8 W</td>
 <td>47 % / 27.3 W</td>
 <td>24 % / 13.9 W</td>
 </tr>
@@ -5613,7 +5526,7 @@ mark{background:transparent;color:inherit}
 <td>Z7R</td>
 <td>44.7</td>
 <td>0.93</td>
-<td>67 % / 29.9 W</td>
+<td>66 % / 29.3 W</td>
 <td>46 % / 20.4 W</td>
 <td>24 % / 10.8 W</td>
 </tr>
@@ -5622,13 +5535,13 @@ mark{background:transparent;color:inherit}
 <td>Z7T + Z7L</td>
 <td>47.9</td>
 <td>1.00</td>
-<td>66 % / 31.6 W</td>
+<td>65 % / 31.0 W</td>
 <td>45 % / 21.6 W</td>
 <td>24 % / 11.3 W</td>
 </tr>
 </tbody>
 </table>
-<p><em>Table 9.14 — Duty and power of every output and own-controller loop per room, from the planning model (wire_spec_w6n.json). M6 (left wall and bottom edges) stays off but keeps its wire; the board draws 24 / 18 / 7 W at 18 / 22 / 28 °C, the whole heater 152 / 109 / 54 W.</em></p>
+<p><em>Table 9.13 — Duty and power of every output and own-controller loop per room, from the planning model (wire_spec_w6n.json). M6 (left wall and bottom edges) stays off but keeps its wire; the board draws 24 / 18 / 7 W at 18 / 22 / 28 °C, the whole heater 150 / 109 / 54 W.</em></p>
 <table>
 <colgroup>
 <col style="width: 7%" />
@@ -5745,571 +5658,117 @@ mark{background:transparent;color:inherit}
 </tr>
 </tbody>
 </table>
-<p><em>Table 9.15 — Full Elmer runs on the 6-output tub (runs/v6_heat_&lt;room&gt;C_&lt;run&gt;_&lt;room&gt;C/results.json, packed in raw/). Each later run corrects the model of the one before (9.11, 9.12): the negative margins from W6x on come from the pan set point (pan loop off since W6y) and the Back Tub Holder leak (thermal breaks since W6z4), and the W6n glass corner from the 42.5 °C flange set point; the planning model re-sets it to the build's 18 °C value (first table above).</em></p>
+<p><em>Table 9.14 — Full Elmer runs on the 6-output tub (runs/v6_heat_&lt;room&gt;C_&lt;run&gt;_&lt;room&gt;C/results.json, packed in raw/). Each later run corrects the model of the one before (9.10): the negative margins from W6x on come from the pan set point (pan loop off since W6y) and the Back Tub Holder leak (thermal breaks since W6z4), and the W6n glass corner from the 42.5 °C flange set point; the planning model re-sets it to the build's 18 °C value (first table above).</em></p>
+<p class="d6p"><mark><strong><span class="d6m">◆</span></strong> Full Elmer confirmation W6n, 18 °C (converged 15 Dec): the 6-MOSFET zone powers on the W6z4 case (Back Tub Holders and PEEK posts at CAD size with both holder breaks, 9.10; scripts/six_ch/make_w6n.py), every loop held at its set point (air 36.99 °C at 59 %, legs 42.47 / 42.50 / 42.49 °C, ports 36.02 / 36.01 °C), total 176 W. It ran with the flange legs at 42.5 °C, the set point of the earlier runs, not the 18 °C set point of this build (9.5). Walls: rear tub 35.35, bottom tub 35.40, pan 35.54, top tub 35.79 °C, all above the dew point (35.08 °C). The big glass door is the limit: 34.42 °C (-0.66 K) at its top-left corner, where the left leg Z7L (in series with the top leg, about 5 W here) is the nearest heat; in W6y / W6z4 Z7L had about 9.5 W and that corner sat about 0.9 K warmer.</mark></p>
+<p class="d6p"><mark><strong><span class="d6m">◆</span></strong> At this build's 18 °C flange set point: the converged W6n field as the planning model's 18 °C anchor (in place of W6y), with the duties and the flange set point re-solved for the chosen grouping, gives the flange at 44.7 °C and the coldest wall 35.56 °C (+0.48 K), glass and walls level (W6y-anchored plan: +0.50 K). So the wire and the grouping stand; the 18 °C flange set point must be about 44.7 °C, not 42.5 °C. The step from 42.5 to 44.7 °C is linear; a full run at that set point would confirm it (runs/six_ch/six_w6n_anchor_18C.json, runs/coldspots/w6n_18C.json, raw/heat_18C_w6n_18C_result.tar.xz). W6n ran as restart-proof steps (ihsim/elmer/chunked.py): one nonlinear radiation step per ElmerSolver job, the field saved after each, stopped when no node changed by more than 0.005 K.</mark></p>
 <p class="d6p"><mark><strong><span class="d6m">◆</span></strong> 3D view of the 18 °C full runs: W6n (this build, flange legs at 42.5 °C) against W6y (the 11 Dec allocation). Surface colour: temperature, margin to the dew point, or the heater zone map with each zone's power in that run; airflow streamlines and sensors as in chapter 6. Only 18 °C has a full Elmer field of this build; 22 and 28 °C are planning-model results (tables above), which give no 3D field.</mark></p>
 <p>3D view: <a href="https://yogisetiawan-eng.github.io/yogisetiawan-eng-incv6-heater-play/rooms/6m_18C/"><u>room 18 °C, 6-MOSFET build (W6n) vs 11 Dec allocation (W6y)</u></a></p><div class="viewer"><iframe src="../rooms/6m_18C/" loading="lazy" title="3D viewer, <u>room 18 °C, 6-MOSFET build (W6n) vs 11 Dec allocation (W6y)</u>"></iframe><p class="hint">Drag to rotate, scroll to zoom, click a wall for its temperature; the buttons at the top left switch between the two runs and their difference. <a href="../rooms/6m_18C/" target="_blank">Open full screen</a>.</p></div>
-<p><em>Sections 9.10–9.12 are kept as the record of the 11 Dec allocation (W6: back ∥ door panel on M1, top + sides ∥ floor on M2, Z3 + Z2 + EDR + EDL on M3, three flange-leg outputs; rooms 18 / 22 / 25 °C) and of what the full runs on it found. The wires and layouts are the same as in 9.4–9.7; the outputs, controllers and set points of 9.3–9.5 replace those described here.</em></p>
-<h2 id="history-how-the-11-dec-outputs-were-chosen-legs-and-door-on-the-board">9.10 History: how the 11 Dec outputs were chosen (legs and door on the board)</h2>
-<p>All choices here use the planning model: the linear model of the tub anchored on the full Elmer runs, with the measured extra loss of each flange leg, the chamber air held at 37.0 °C and the coldest chamber-side surface maximised. It agrees with the full runs to 0.1–0.3 K, so differences below about 0.1 K between options are within its resolution.</p>
-<h3 id="autoport-set-point">Autoport set point</h3>
-<table>
-<colgroup>
-<col style="width: 22%" />
-<col style="width: 15%" />
-<col style="width: 15%" />
-<col style="width: 15%" />
-<col style="width: 15%" />
-<col style="width: 15%" />
-</colgroup>
-<thead>
-<tr class="header">
-<th><strong>Autoport set point</strong></th>
-<th><strong>15 °C</strong></th>
-<th><strong>18 °C</strong></th>
-<th><strong>22 °C</strong></th>
-<th><strong>26 °C</strong></th>
-<th><strong>30 °C</strong></th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>36.0 °C</td>
-<td>+0.07</td>
-<td>+0.22</td>
-<td>+0.43</td>
-<td>+0.47</td>
-<td>+0.21</td>
-</tr>
-<tr class="even">
-<td>35.5 °C</td>
-<td>+0.08</td>
-<td>+0.24</td>
-<td>+0.41</td>
-<td>+0.21</td>
-<td>-0.93</td>
-</tr>
-<tr class="odd">
-<td>36.5 °C</td>
-<td></td>
-<td>+0.20</td>
-<td>+0.41</td>
-<td></td>
-<td></td>
-</tr>
-</tbody>
-</table>
-<p><em>Table 9.16 — Margin of the coldest wall, K, by room and autoport set point (3 wire outputs).</em></p>
-<p class="d6p"><mark><strong><span class="d6m">◆</span></strong> With Z11 and Z12 on their own controllers, each holds its door sensor at one fixed set point in every room. 35.5 °C is too low: from 26 °C up the autoport becomes the coldest surface (−0.9 K at 30 °C). 36.0 and 36.5 °C give the same margin within 0.03 K; 36.0 °C is used.</mark></p>
-<h3 id="grouping-the-six-outputs">Grouping the six outputs</h3>
-<table>
-<colgroup>
-<col style="width: 8%" />
-<col style="width: 51%" />
-<col style="width: 11%" />
-<col style="width: 9%" />
-<col style="width: 9%" />
-<col style="width: 9%" />
-</colgroup>
-<thead>
-<tr class="header">
-<th><strong>Number</strong></th>
-<th><strong>Outputs (∥ = two strings on one output)</strong></th>
-<th><strong>Highest output A</strong></th>
-<th><strong>18 °C</strong></th>
-<th><strong>22 °C</strong></th>
-<th><strong>25 °C</strong></th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>6</td>
-<td>earlier 6-output build: back ∥ door; top + sides ∥ floor; three leg outputs; Z11 ∥ Z12 on M6</td>
-<td>1.21</td>
-<td>+0.27</td>
-<td>+0.45</td>
-<td></td>
-</tr>
-<tr class="even">
-<td>3</td>
-<td>back ∥ door; top + sides ∥ floor; all legs</td>
-<td>3.14</td>
-<td>+0.22</td>
-<td>+0.43</td>
-<td>+0.51</td>
-</tr>
-<tr class="odd">
-<td>6</td>
-<td>back; door; top + sides ∥ floor; three leg outputs</td>
-<td>1.21</td>
-<td>+0.23</td>
-<td>+0.43</td>
-<td>+0.55</td>
-</tr>
-<tr class="even">
-<td>6</td>
-<td>back ∥ door; top + sides; floor; three leg outputs</td>
-<td>1.21</td>
-<td>+0.23</td>
-<td>+0.44</td>
-<td>+0.54</td>
-</tr>
-<tr class="odd">
-<td>6</td>
-<td>back; door; top + sides; floor; bottom ∥ right leg; top + left leg</td>
-<td>2.14</td>
-<td>+0.25</td>
-<td>+0.45</td>
-<td>+0.57</td>
-</tr>
-<tr class="even">
-<td>6</td>
-<td>back ∥ door; top + sides without Z3; Z3 ∥ floor; three leg outputs</td>
-<td>1.21</td>
-<td>+0.32</td>
-<td>+0.50</td>
-<td>+0.54</td>
-</tr>
-<tr class="odd">
-<td>6</td>
-<td>back ∥ door; top + sides without Z3 ∥ floor; Z3; three leg outputs</td>
-<td>1.21</td>
-<td>+0.33</td>
-<td>+0.56</td>
-<td>+0.55</td>
-</tr>
-<tr class="even">
-<td>6</td>
-<td>back ∥ door; top + sides without Z3; Z3; floor; bottom ∥ right leg; top + left leg</td>
-<td>2.14</td>
-<td>+0.48</td>
-<td>+0.59</td>
-<td>+0.55</td>
-</tr>
-<tr class="odd">
-<td>6</td>
-<td>back; door; top + sides without Z3; Z3; floor; all legs</td>
-<td>3.14</td>
-<td>+0.49</td>
-<td>+0.62</td>
-<td>+0.57</td>
-</tr>
-<tr class="even">
-<td>12</td>
-<td>every group, Z3, each leg, Z2 and EDR + EDL on their own outputs (upper bound)</td>
-<td>1.21</td>
-<td>+0.51</td>
-<td>+0.63</td>
-<td>+0.66</td>
-</tr>
-</tbody>
-</table>
-<p><em>Table 9.17 — Margin of the coldest wall, K, by wire layout, with Z2, EDR, EDL off (autoport elements on their own controllers at 36.0 °C, except the earlier build).</em></p>
-<ul>
-<li class="d6p"><p><mark><strong><span class="d6m">◆</span> Z3 on its own output.</strong> Taking the right wall out of the top + sides string lifts the 18 °C margin from about +0.22 to +0.33 K and the 22 °C margin to +0.56 K: its power is then set for the room on its own instead of following the air loop's share. The output freed by Z11 and Z12 takes it.</mark></p></li>
-<li class="d6p"><p><mark><strong><span class="d6m">◆</span> The rest of the split matters little.</strong> With Z3 on an output of its own, the best split (+0.49 / +0.62 / +0.57 K) puts all four legs on one output, 3.14 A; even 12 outputs give only +0.51 / +0.63 / +0.66 K.</mark></p></li>
-<li class="d6p"><p><mark><strong><span class="d6m">◆</span> Three leg outputs.</strong> The build keeps one output per big leg, as the 11-MOSFET build's channels: no output above 1.21 A, and each leg on its own loop, because the leg losses are the least certain part of the model.</mark></p></li>
-<li><p><strong>0.6 K margin.</strong> No grouping reaches it at 18 °C in the planning model. In this build the top, bottom pan, floor, back and glass door reach the same coldest value within 0.07 K: the limit is the air held at 37 °C against these cold surfaces, not the number of outputs.</p></li>
-</ul>
-<h3 id="where-the-left-wall-and-bottom-edges-go">Where the left wall and bottom edges go</h3>
-<p class="d6p"><mark><strong><span class="d6m">◆</span></strong> Z2, EDR and EDL are connected for good, as one series string (134.9 Ω). Given an output of its own the model leaves it off, so it goes where it takes the least power from the others' margin. Placements on the six outputs above:</mark></p>
-<table>
-<colgroup>
-<col style="width: 56%" />
-<col style="width: 11%" />
-<col style="width: 10%" />
-<col style="width: 10%" />
-<col style="width: 10%" />
-</colgroup>
-<thead>
-<tr class="header">
-<th><strong>Z2 + EDR + EDL connected</strong></th>
-<th><strong>Highest output A</strong></th>
-<th><strong>18 °C</strong></th>
-<th><strong>22 °C</strong></th>
-<th><strong>25 °C</strong></th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td class="d6"><strong><span class="d6m">◆</span></strong> in series behind Z3 on M3 (11 Dec build)</td>
-<td>1.21</td>
-<td>+0.28</td>
-<td>+0.47</td>
-<td>+0.53</td>
-</tr>
-<tr class="even">
-<td>in parallel with Z3 on M3</td>
-<td>1.21</td>
-<td>+0.25</td>
-<td>+0.40</td>
-<td>+0.48</td>
-</tr>
-<tr class="odd">
-<td>in parallel on M2 (air loop)</td>
-<td>1.28</td>
-<td>-0.01</td>
-<td>+0.19</td>
-<td>+0.32</td>
-</tr>
-<tr class="even">
-<td>in series behind the floor string on M2</td>
-<td>1.21</td>
-<td>+0.03</td>
-<td>+0.27</td>
-<td>+0.39</td>
-</tr>
-<tr class="odd">
-<td>in series behind the top + sides string on M2</td>
-<td>1.21</td>
-<td>-0.94</td>
-<td>-0.34</td>
-<td>-0.01</td>
-</tr>
-<tr class="even">
-<td>in parallel on M1 (back ∥ door)</td>
-<td>1.41</td>
-<td>-1.03</td>
-<td>-0.62</td>
-<td>-0.33</td>
-</tr>
-<tr class="odd">
-<td>in series behind the door panel string on M1</td>
-<td>1.21</td>
-<td>-1.49</td>
-<td>-0.90</td>
-<td>-0.47</td>
-</tr>
-<tr class="even">
-<td>in series behind the back string on M1</td>
-<td>1.21</td>
-<td>-2.23</td>
-<td>-1.35</td>
-<td>-0.84</td>
-</tr>
-<tr class="odd">
-<td>Z3 + Z2 + EDR + EDL ∥ back ∥ door on M1; top + sides and floor on separate outputs</td>
-<td>1.21</td>
-<td>+0.24</td>
-<td>+0.40</td>
-<td>+0.44</td>
-</tr>
-<tr class="even">
-<td>Z3 + Z2 + EDR + EDL ∥ floor; top + sides on its own output</td>
-<td>1.21</td>
-<td>+0.20</td>
-<td>+0.36</td>
-<td>+0.45</td>
-</tr>
-<tr class="odd">
-<td>reference: Z2, EDR, EDL off</td>
-<td>1.21</td>
-<td>+0.33</td>
-<td>+0.56</td>
-<td>+0.55</td>
-</tr>
-</tbody>
-</table>
-<p><em>Table 9.18 — Margin of the coldest wall, K, by where the left wall and bottom edges are connected (W at 100 % of every string by its resistance).</em></p>
-<p class="d6p"><mark><strong><span class="d6m">◆</span></strong> In series behind Z3 they get a fixed 0.77 of Z3's power, about 1.4 W at 18 °C, and change the margin by -0.06 / -0.10 / -0.02 K at 18 / 22 / 25 °C. On the air loop or on M1 they take several watts and cost 0.2–2.6 K: heat on the left wall goes into the air, and the air loop then turns down the zones that hold the cold walls.</mark></p>
-<h2 id="history-planning-result-and-full-runs-of-the-11-dec-allocation-w6">9.11 History: planning result and full runs of the 11 Dec allocation (W6)</h2>
+<h3 id="how-the-outputs-were-chosen">How the outputs were chosen</h3>
+<p>All choices here use the planning model: the linear model of the tub anchored on the full Elmer runs (W6y at 18 and 22 °C; 28 °C between the W6 25 °C and the v38 30 °C runs), with the measured extra loss of each flange leg, the chamber air held at 37.0 °C and the coldest chamber-side surface maximised, the flange set point free in each room. It agreed with the W6y full runs within about 0.05 K, so differences below about 0.1 K between options are within its resolution. Every zone keeps its wire; only the strings move between outputs. The two outputs freed by the legs and the door go to the zones whose power must follow the room on its own.</p>
 <table style="width:100%;">
 <colgroup>
-<col style="width: 9%" />
-<col style="width: 16%" />
-<col style="width: 18%" />
-<col style="width: 17%" />
-<col style="width: 19%" />
-<col style="width: 18%" />
+<col style="width: 55%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 11%" />
 </colgroup>
 <thead>
 <tr class="header">
-<th><strong>Room</strong></th>
-<th><strong>Coldest wall</strong></th>
-<th><strong>Margin (0.6 K needed)</strong></th>
-<th><strong>Wall above 38 °C</strong></th>
-<th><strong>Hottest (left wall)</strong></th>
-<th><strong>Heaters, electrical</strong></th>
+<th><strong>Outputs M1 | … | M6 (back group = Z5 + EBT + EBR + EBL + Z10)</strong></th>
+<th><strong>Highest output A</strong></th>
+<th><strong>18 °C</strong></th>
+<th><strong>22 °C</strong></th>
+<th><strong>28 °C</strong></th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>18 °C</td>
-<td>35.36 °C</td>
-<td>+0.28 K</td>
-<td>5.7 %</td>
-<td>65 °C</td>
-<td>146 W</td>
+<td class="d6"><strong><span class="d6m">◆</span></strong> chosen: Z10 + EBT + EBR + EBL | Z5 | top + sides | Z4 + EDF + Z6F | Z3 | Z2 + EDR + EDL; tunnel wrap Z6 on its own controller</td>
+<td>1.28</td>
+<td>+0.50 K</td>
+<td>+0.68 K</td>
+<td>+0.68 K</td>
 </tr>
 <tr class="even">
-<td>22 °C</td>
-<td>35.55 °C</td>
+<td class="d6"><strong><span class="d6m">◆</span></strong> same, with the whole autoport Z6 in the floor string on M4</td>
+<td>1.28</td>
 <td>+0.47 K</td>
-<td>3.8 %</td>
-<td>65 °C</td>
-<td>108 W</td>
+<td>+0.66 K</td>
+<td>+0.54 K</td>
 </tr>
 <tr class="odd">
-<td>25 °C</td>
-<td>35.61 °C</td>
-<td>+0.53 K</td>
-<td>3.0 %</td>
-<td>65 °C</td>
-<td>81 W</td>
-</tr>
-</tbody>
-</table>
-<p><em>Table 9.19 — This build, planning model.</em></p>
-<p class="d6p"><mark><strong><span class="d6m">◆</span></strong> At 18 °C the wall above 38 °C is mostly on the left wall (15 %), autoport (13 %), floor (8 %), top (6 %). The left wall's 65 °C patch is behind the electronics compartment and comes from its 30 W estimate, not from a heater.</mark></p>
-<p>Full Elmer runs of this build, with the controller loops solved in the loop: the same machine model, mesh, airflow and wire paths as the runs of chapter 6.</p>
-<table>
-<colgroup>
-<col style="width: 8%" />
-<col style="width: 19%" />
-<col style="width: 14%" />
-<col style="width: 32%" />
-<col style="width: 10%" />
-<col style="width: 13%" />
-</colgroup>
-<thead>
-<tr class="header">
-<th><strong>Room</strong></th>
-<th><strong><span class="d6m">◆</span> Coldest wall</strong></th>
-<th><strong><span class="d6m">◆</span> Margin (0.6 K needed)</strong></th>
-<th><strong><span class="d6m">◆</span> Wall below the margin, cm² (left / right / front / back / bottom / top)</strong></th>
-<th><strong><span class="d6m">◆</span> Total cm²</strong></th>
-<th><strong><span class="d6m">◆</span> Heat input</strong></th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>18 °C</td>
-<td>35.39 °C (bottom)</td>
-<td>+0.30 K</td>
-<td>6 / 13 / 2 / 202 / 230 / 140</td>
-<td>592</td>
-<td>178 W</td>
+<td>Z10 + Z5 | EBT + EBR + EBL | top + sides | floor | Z3 | Z2 + EDR + EDL</td>
+<td>1.10</td>
+<td>+0.37 K</td>
+<td>+0.57 K</td>
+<td>+0.50 K</td>
 </tr>
 <tr class="even">
-<td>22 °C</td>
-<td>35.58 °C (top)</td>
-<td>+0.50 K</td>
-<td>0 / 21 / 4 / 70 / 12 / 75</td>
-<td>181</td>
-<td>143 W</td>
+<td>back group | top + sides | Z4 | EDF + Z6 | Z3 | Z2 + EDR + EDL</td>
+<td>0.79</td>
+<td>+0.37 K</td>
+<td>+0.58 K</td>
+<td>+0.60 K</td>
 </tr>
 <tr class="odd">
-<td>25 °C</td>
-<td>35.62 °C (back)</td>
-<td>+0.54 K</td>
-<td>0 / 216 / 2 / 0 / 0 / 47</td>
-<td>264</td>
-<td>117 W</td>
+<td>back group | Z1 | ETR + ETL + ELF | floor | Z3 | Z2 + EDR + EDL</td>
+<td>1.28</td>
+<td>+0.37 K</td>
+<td>+0.58 K</td>
+<td>+0.55 K</td>
 </tr>
-</tbody>
-</table>
-<p><em>Table 9.20 — Full runs of this build (dew point 35.08 °C). Heat input = all heaters plus the electronics compartment and vaporizer, as modelled.</em></p>
-<p class="d6p"><mark><strong><span class="d6m">◆</span></strong> Against the plan the full runs differ by +0.02 / +0.03 / +0.01 K at 18 / 22 / 25 °C, inside the planning model's 0.1–0.3 K. The coldest point is on the inner pan (reservoir) at 18 °C; top tub at 22 °C; top tub at 25 °C. Every loop holds its set point within 0.14 K; the bottom-pan loop stays off (its sensor is above set point with the loop off), as in the 11-MOSFET runs.</mark></p>
-<table>
-<colgroup>
-<col style="width: 35%" />
-<col style="width: 27%" />
-<col style="width: 16%" />
-<col style="width: 21%" />
-</colgroup>
-<thead>
-<tr class="header">
-<th><strong>Build</strong></th>
-<th><strong>Coldest wall</strong></th>
-<th><strong>Margin</strong></th>
-<th><strong>Wall below the margin</strong></th>
+<tr class="even">
+<td>back group | top + sides | floor | Z3 | Z2 + EDR + EDL (5 used)</td>
+<td>0.58</td>
+<td>+0.34 K</td>
+<td>+0.56 K</td>
+<td>+0.48 K</td>
 </tr>
-</thead>
-<tbody>
 <tr class="odd">
-<td>11-MOSFET build (chapters 5–7)</td>
-<td>35.58 °C (back)</td>
+<td>Z10 alone | Z5 + EBT + EBR + EBL | top + sides | floor | Z3 | Z2 + EDR + EDL (not used: Z10 at 32 W/m)</td>
+<td>2.53</td>
 <td>+0.49 K</td>
-<td>57 cm²</td>
+<td>+0.67 K</td>
+<td>+0.51 K</td>
 </tr>
 <tr class="even">
-<td>Earlier 6-output build (Z11 ∥ Z12 on M6)</td>
-<td>35.48 °C (back)</td>
-<td>+0.39 K</td>
-<td>156 cm²</td>
-</tr>
-<tr class="odd">
-<td class="d6"><strong><span class="d6m">◆</span></strong> This build</td>
-<td>35.58 °C (top)</td>
-<td>+0.50 K</td>
-<td>181 cm²</td>
+<td>Z10 alone | back strings | top + sides | Z4 | EDF + Z6 | Z3 + left wall (not used: Z10 at 32 W/m)</td>
+<td>2.53</td>
+<td>+0.41 K</td>
+<td>+0.59 K</td>
+<td>+0.59 K</td>
 </tr>
 </tbody>
 </table>
-<p><em>Table 9.21 — Full runs in a 22 °C room, the room all three builds were run in.</em></p>
-<h2 id="margin-work-after-the-full-runs-and-corrections-1214-dec">9.12 Margin work after the full runs, and corrections (12–14 Dec)</h2>
-<p>The full runs in 9.10 stop short of the 0.6 K margin by 0.06–0.30 K. Three things were checked with the planning model anchored on those runs (it reproduces them within 0.04 K): where the cold spots are, the bottom-pan set point and the front-flange set point. One setup error was found on the way.</p>
+<p><em>Table 9.15 — Planning-model margin to the dew point (0.6 K needed), legs and door on their own controllers, flange set point free per room (runs/six_ch/six_free_safe_1215.json, six_free_door_rooms_1215.json).</em></p>
 <ul>
-<li><p><strong>Cold spots (22 and 25 °C runs).</strong> All sit on heated tiles that get little power, not on mesh artefacts: the EBB back-bottom strip (0 W in W6), the floor at EDR / Z3, Z1 under the top enclosure stiffener, and the glass door's bottom-right corner by the lock handle (runs/coldspots/w6_22C.json, w6_25C.json).</p></li>
-<li><p><strong>Bottom pan. The pan has its own closed loop (Yose 12 Dec), so its set point is free. The planning model has no pan-heater response (the pan loop was off in every earlier run), so its estimate of +0.03 K for a 36 °C pan was not a real test. <span class="d6m">◆</span></strong> Corrected by the W6x 18 °C full run below: with the pan at 36 °C the pan heater puts about 2 W into the chamber air, the air loop then backs its wall zones off (top Z1 −0.5 W, floor Z4 −0.4 W) and the top tub gets colder. Keep the pan loop low (heater off) unless the pan itself needs it.</p></li>
-<li><p><strong>One flange set point for every room.</strong> Yose 12 Dec: the flange legs are closed loops; find one value that works in every room, with the four legs at equal temperature and no overshoot of the chamber air.</p></li>
+<li><p><strong>Autoport tunnel wrap Z6 (Yose 15 Dec).</strong> On the earlier machine the wire wrapped round the autoport tunnels had its own sensor and controller; it is the Z6 of the original zone table. Taken off M4 onto its own controller (the flange-plate figure-8 stays on M4 as Z6F), the margin rises to +0.50 / +0.68 / +0.68 K at 18 / 22 / 28 °C, most at 28 °C, where M4 can then turn the floor down while the autoport keeps its heat. The simulation mesh has one Z6 zone (the tunnel walls, ≈300 cm², and the flange plate round the ports, ≈700 cm²), so the planning model cannot tell the wrap's heat from the plate loop's; only their sum is meaningful here (Table 9.7). A full run with the zone split in two settles it.</p></li>
+<li><p><strong>Z10 and the back edge strips.</strong> Z10 (with the EBB strip its wire covers) needs much more power per area at 18 °C than Z5; splitting them gains about 0.1 K. Z10 alone would be the best split, but at 100 % it would draw 2.53 A and load its wire to 32 W/m, over the 27.5 W/m limit; in series with the three back edge strips it gives the same margin within 0.03 K at 0.77 A.</p></li>
+<li><p><strong>Z3 alone.</strong> As in the 11 Dec build, the right wall on its own output is what lifts the margin most.</p></li>
+<li><p><strong>Flange set point.</strong> Lowered with the room: 44.8 / 40.9 / 37.8 °C at 18 / 22 / 28 °C. With one fixed 42.5 °C the 28 °C room reaches only +0.06 K and at 30 °C the legs alone push the air above 37 °C (runs/six_ch/six_warm_room_1215.json).</p></li>
+<li><p><strong>What limits.</strong> The glass door and the walls that follow the air loop reach the same coldest value in every room; heater draw stays far under 400 W (152 / 110 / 52 W at 18 / 22 / 28 °C) and nothing saturates.</p></li>
 </ul>
-<table>
-<colgroup>
-<col style="width: 18%" />
-<col style="width: 27%" />
-<col style="width: 27%" />
-<col style="width: 27%" />
-</colgroup>
-<thead>
-<tr class="header">
-<th><strong>Flange set point</strong></th>
-<th><strong>18 °C room: worst wall / glass, K</strong></th>
-<th><strong>22 °C room: worst wall / glass, K</strong></th>
-<th><strong>25 °C room: worst wall / glass, K</strong></th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>40.0 °C</td>
-<td>-0.04 / -0.06</td>
-<td>+0.46 / +0.44</td>
-<td>+0.53 / +0.68</td>
-</tr>
-<tr class="even">
-<td>41.0 °C</td>
-<td>+0.22 / +0.20</td>
-<td>+0.53 / +0.58</td>
-<td>+0.43 / +0.90</td>
-</tr>
-<tr class="odd">
-<td>42.0 °C</td>
-<td>+0.30 / +0.28</td>
-<td>+0.48 / +0.80</td>
-<td>+0.33 / +0.93</td>
-</tr>
-<tr class="even">
-<td class="d6"><strong><span class="d6m">◆</span></strong> 42.5 °C</td>
-<td>+0.31 / +0.31</td>
-<td>+0.45 / +0.83</td>
-<td>+0.28 / +0.94</td>
-</tr>
-<tr class="odd">
-<td>43.0 °C</td>
-<td>+0.32 / +0.34</td>
-<td>+0.42 / +0.83</td>
-<td>+0.23 / +0.96</td>
-</tr>
-<tr class="even">
-<td>44.0 °C</td>
-<td>+0.33 / +0.42</td>
-<td>+0.36 / +0.84</td>
-<td>+0.13 / +0.98</td>
-</tr>
-<tr class="odd">
-<td>45.5 °C</td>
-<td>+0.29 / +0.59</td>
-<td>+0.25 / +0.85</td>
-<td>-0.03 / +0.90</td>
-</tr>
-</tbody>
-</table>
-<p><em>Table 9.22 — Planning model, W6 build with every leg loop at one set point (runs/six_ch/flange_study_asrun.json). No chamber-air overshoot anywhere from 38 to 46 °C: the wall outputs back off instead.</em></p>
-<p>42.5 °C is the best single value: worst wall +0.31 / +0.45 / +0.28 K at 18 / 22 / 25 °C. The glass alone would want about 45.5 °C at 18 °C, but the 25 °C room then falls below zero. Leg power at 42.5 °C (bottom / right / top / left): 18 °C 36/27/23/5 W; 22 °C 30/22/20/4 W; 25 °C 26/19/17/4 W. The left leg on its own loop gains at most 0.07 K; in series behind the top leg it sits 0.6–0.8 K above the set point, which is acceptable.</p>
-<p class="d6p"><mark><strong><span class="d6m">◆</span></strong> Correction (setup error found 12 Dec). Z10's wire lies 2127 of its 3814 mm on the EBB back-strip tiles, but the W6 runs (and the 11-MOSFET runs) put all of Z10's power on the Z10 tiles and left EBB at 0 W, which is why EBB shows up as the coldest rear spot. With 55.8 % of Z10's heat moved onto EBB the planning model's worst wall drops from +0.34 / +0.54 / +0.56 to +0.04 / +0.31 / +0.42 K at 18 / 22 / 25 °C: the Z10 tiles at the back-floor corner lose their local heat. Because this split lowers the result more than any other single change, it is checked with full Elmer runs below rather than trusted from the planning model.</mark></p>
-<table>
-<colgroup>
-<col style="width: 9%" />
-<col style="width: 15%" />
-<col style="width: 27%" />
-<col style="width: 18%" />
-<col style="width: 16%" />
-<col style="width: 12%" />
-</colgroup>
-<thead>
-<tr class="header">
-<th><strong>Room</strong></th>
-<th><strong>W6 margin (9.10)</strong></th>
-<th><strong><span class="d6m">◆</span> W6x coldest wall</strong></th>
-<th><strong><span class="d6m">◆</span> W6x margin (0.6 K needed)</strong></th>
-<th><strong><span class="d6m">◆</span> Wall below the margin, cm²</strong></th>
-<th><strong><span class="d6m">◆</span> Heat input</strong></th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>18 °C</td>
-<td>+0.30 K</td>
-<td>34.92 °C (top)</td>
-<td>-0.17 K</td>
-<td>1613</td>
-<td>176 W</td>
-</tr>
-<tr class="even">
-<td>22 °C</td>
-<td>+0.50 K</td>
-<td>running</td>
-<td></td>
-<td></td>
-<td></td>
-</tr>
-<tr class="odd">
-<td>25 °C</td>
-<td>+0.54 K</td>
-<td>running</td>
-<td></td>
-<td></td>
-<td></td>
-</tr>
-</tbody>
-</table>
-<p><em><strong>Table 9.23 — <span class="d6m">◆</span></strong> Full Elmer runs W6x = W6 with Z10's heat split onto EBB, the pan loop at 36.0 °C and all flange legs at 42.5 °C (scenarios/v6_heat_w6x_*.yaml, scripts/six_ch/make_w6x.py). Raw results in raw/heat_*_w6x_*_result.tar.xz.</em></p>
-<p class="d6p"><mark><strong><span class="d6m">◆</span></strong> 18 °C result: the coldest wall falls to 34.92 °C on the top (-0.17 K, below the dew point), from +0.30 K in W6. Per surface (W6 → W6x): top tub 35.45 → 34.92 °C; bottom tub 35.48 → 34.97 °C; rear tub 35.44 → 34.98 °C; big glass door 35.42 → 35.07 °C. Heat moved (W6 → W6x): pan heater Z9 0.0 → 2.0 W, Z10 2.45 → 1.08 W and EBB 0.00 → 1.37 W (the split), air-loop wall zones 7.72 → 5.98 W, flange legs 82.0 → 79.4 W. The air sensor holds 37.0 °C either way, so every watt the pan adds to the air is taken off the walls. W6y below repeats the run with the pan loop back at 32.7 °C (off), to separate the pan from the Z10/EBB split.</mark></p>
-<table>
-<colgroup>
-<col style="width: 12%" />
-<col style="width: 35%" />
-<col style="width: 23%" />
-<col style="width: 28%" />
-</colgroup>
-<thead>
-<tr class="header">
-<th><strong>Room</strong></th>
-<th><strong><span class="d6m">◆</span> W6y coldest wall</strong></th>
-<th><strong><span class="d6m">◆</span> W6y margin</strong></th>
-<th><strong><span class="d6m">◆</span> Wall below the margin, cm²</strong></th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>18 °C</td>
-<td>35.06 °C (bottom)</td>
-<td>-0.02 K</td>
-<td>398</td>
-</tr>
-<tr class="even">
-<td>22 °C</td>
-<td>35.29 °C (top)</td>
-<td>+0.21 K</td>
-<td>438</td>
-</tr>
-</tbody>
-</table>
-<p><em><strong>Table 9.24 — <span class="d6m">◆</span></strong> W6y = W6x with the pan loop at 32.7 °C (heater off, as in W6): Z10 split + flange 42.5 °C only (scenarios/v6_heat_w6y_18C.yaml).</em></p>
-<p class="d6p"><mark><strong><span class="d6m">◆</span></strong> W6y 18 °C (pan off): 35.06 °C on the bottom (-0.02 K), against +0.30 K in W6 and -0.17 K in W6x. With the pan off the top recovers (35.45 → 35.53 °C), so the pan explains the W6x top loss. What is left is the Z10/EBB split: bottom tub 35.48 → 35.06 °C and rear tub 35.44 → 35.08 °C, both at the left back-floor corner (x −100, y 112, z 604 mm, the left end of the Z10 strip; runs/coldspots/w6y_18C.json), the same corner the planning model pointed at. The planning model's figure for this case was +0.03 K, within 0.05 K of the full run. If Z10's wire really lies 56 % on the EBB tiles, that corner gets too little heat in the build as drawn: the fix is in the Z10 wire layout (more wire on the corner tiles) or more back-output power at 18 °C, not in the controller set points.</mark></p>
-<p class="d6p"><mark><strong><span class="d6m">◆</span></strong> W6y 22 °C: 35.29 °C on the top (+0.21 K) against +0.50 K in W6. The top tub drops 35.58 → 35.30 °C (coldest at x 184, y −151, z 1402 mm, runs/coldspots/w6y_22C.json). The cause is the single flange set point: at 42.5 °C the four legs give 67.1 W against 60.9 W in W6, the extra heat reaches the air, and the air loop backs off (Z1 1.62 → 1.25 W, Z4 1.20 → 0.92 W), so the top loses heat. The planning model gave +0.12 K for this case (+0.09 K off the full run). This run still uses mesh 27, so its back-floor corner (35.35 °C) is too warm by the holder error below.</mark></p>
-<p class="d6p"><mark><strong><span class="d6m">◆</span></strong> Correction (14 Dec): the cold back-floor corner is the Back Tub Holder, not the Z10 wire. Each corner of the back floor has a Back Tub Holder (INC1113GR, a 2.4 mm steel plate welded under the floor at x −100..−66 and 390..424 mm, y 81.7..141.7 mm) standing on a PEEK post (INC1012GR_A #9/#10) down to the base panel. Mesh 27 (all runs up to W6y) had these wrong: the left holder was a 3.3 mm fin, the right one only a back slab, and PEEK #10 was half its CAD size. So the earlier runs were too optimistic at both back corners. W6z rebuilt both holders and posts from their CAD boxes (same rule both sides, with ihsim's CAD/mesh volume correction) and added a dense Z10 band round each holder: 34.50 °C (-0.59 K) at 18 °C, on the floor right over the holder plate (runs/coldspots/w6z_18C.json). Each PEEK post leaks about 0.08 W and the plate tip leaks about 0.07 W across its ~3 mm air gap to the back panel. Test runs at the same solver stage (stopped early, cold corner left / right): W6z 34.81 / 33.69 °C; W6z2 with Z10 wire under each plate 34.80 / 33.65 °C (no gain, the wire can't beat the post); W6z3 with no holder leak at all 36.47 / 35.34 °C (+1.65 K, so the holder is the whole corner problem); W6z4 with half-conductance posts and the plate tip cut back with glass wool to the back panel 35.23 / 33.97 °C.</mark></p>
-<p class="d6p"><mark><strong><span class="d6m">◆</span></strong> W6z4 full run, 18 °C: 34.89 °C on the right (-0.20 K; runs/coldspots/w6z4_18C.json, raw/heat_18C_w6z4_18C_result.tar.xz). Corner floor over the holders: left 34.79 → 35.30 °C (+0.21 K), right 34.50 → 34.89 °C (−0.20 K) against W6z. The two thermal breaks recover about 0.4–0.5 K, not the whole 0.8 K, and the glass door (35.31 °C, +0.23 K) and the inner pan (35.31 °C) then limit the 18 °C margin anyway. The mesh cells here are 15 mm for a 2.4 mm plate, and the identical left and right holders differ by about 1 K in the model, so read the corner as ±0.5 K. A thermocouple check on the prototype (back floor right over a holder against mid-back floor, 18 °C room, steady state) would settle the real size of this leak.</mark></p>
-<p class="d6p"><mark><strong><span class="d6m">◆</span></strong> W6x against W6: 18 °C -0.47 K. Planning model for the same case (Z10 split + 42.5 °C): +0.03 / +0.12 / +0.17 K at 18 / 22 / 25 °C.</mark></p>
-<h2 id="open-items-for-this-build">9.13 Open items for this build</h2>
+<h2 id="corrections-found-by-the-full-runs-1115-dec"><strong>9.10 <span class="d6m">◆</span></strong> Corrections found by the full runs (11–15 Dec)</h2>
+<p>Earlier results in this chapter were replaced by the ones above. What changed, in the order it was found, so a reader can see why the numbers moved (runs in the full-run table of 9.9):</p>
 <ul>
-<li><p><strong>0.6 K margin.</strong> Planning model with the chosen grouping: +0.50 / +0.68 / +0.68 K at 18 / 22 / 28 °C, short of 0.6 K in every room; the glass door and the walls on the air loop limit. Full run W6n at 18 °C, re-set to the planned flange set point: +0.48 K (9.9). As in the 11-MOSFET build, the limit is the air held at 37 °C against these cold surfaces, not the number of outputs.</p></li>
+<li><p><strong>Outputs regrouped (15 Dec).</strong> Until 15 Dec the flange legs and the door panel were on the six outputs (W6: back ∥ door on M1, three leg outputs, rooms 18 / 22 / 25 °C; W6 full runs +0.30 / +0.50 / +0.54 K). Yose then gave the legs and the door their own controllers, so all six outputs drive walls and the rooms became 18 / 22 / 28 °C. Every wire and jig stayed; only the strings moved.</p></li>
+<li><p><strong>Z10 heat on the back-bottom strip.</strong> 56 % of the Z10 wire lies on the EBB strip, which W6 had at 0 W. Modelled from W6x on; it moved little on its own.</p></li>
+<li><p><strong>Bottom pan set point.</strong> With the pan loop at 36 °C the pan puts about 2 W into the air and the air loop backs the walls off (W6x 18 °C −0.17 K). The pan loop stays low (heater off) unless the pan itself needs it (W6y).</p></li>
+<li><p><strong>Back Tub Holders.</strong> The holder plates and their PEEK posts were too small in the mesh; at CAD size they leak about 0.15 W per corner and cool the back floor (W6z −0.59 K). Two thermal breaks for the mechanical team (9.11) recover most of it (W6z4 −0.20 K); W6n includes them.</p></li>
+<li><p><strong>Flange set point.</strong> One fixed 42.5 °C for every room gives only +0.06 K at 28 °C and overheats the air at 30 °C, so the set point follows the room. W6n, run at the old 42.5 °C, showed the glass top-left corner 0.66 K under the dew point because the left leg Z7L, in series with the top leg, then gets only about 5 W; at this build's 18 °C set point (about 44.7 °C) the margin is +0.48 K.</p></li>
+<li><p><strong>Autoport tunnel wrap.</strong> The wrap round the autoport tunnels is the earlier machine's own-controller heater (15 Ω/m × 7.68 m); the plate loop Z6F stays on M4 (9.3).</p></li>
+</ul>
+<h2 id="open-items-for-this-build">9.11 Open items for this build</h2>
+<ul>
+<li><p><strong>0.6 K margin.</strong> Planning model with the chosen grouping: +0.48 / +0.68 / +0.68 K at 18 / 22 / 28 °C, short of 0.6 K in every room; the glass door and the walls on the air loop limit. Full run W6n at 18 °C, re-set to the planned flange set point: +0.48 K (9.9). As in the 11-MOSFET build, the limit is the air held at 37 °C against these cold surfaces, not the number of outputs.</p></li>
 <li class="d6p"><p><mark><strong><span class="d6m">◆</span> Room reading.</strong> M1, M2, M5, the M4/M3 ratio and the flange set point are scheduled from the room temperature: the controller needs a room sensor outside the chamber, away from the electronics compartment's warm air.</mark></p></li>
-<li class="d6p"><p><mark><strong><span class="d6m">◆</span> Door panel set point.</strong> The door-panel controller's sensor set point is read off on the prototype at the power in the 9.5 power table (13.9 / 12.3 / 7.4 W at 18 / 22 / 28 °C).</mark></p></li>
+<li class="d6p"><p><mark><strong><span class="d6m">◆</span> Door panel set point.</strong> The door-panel controller's sensor set point is read off on the prototype at the power in the 9.5 power table (14.1 / 12.3 / 7.4 W at 18 / 22 / 28 °C).</mark></p></li>
 <li class="d6p"><p><mark><strong><span class="d6m">◆</span> Left wall.</strong> M6 (Z2, EDR, EDL) is off in every room in the plan; the left wall's warmth comes from the 30 W electronics estimate. Check it on the prototype (left wall centre at steady state, 18 °C room, electronics running as in use), and turn M6 on if it is cold.</mark></p></li>
 <li class="d6p"><p><mark><strong><span class="d6m">◆</span> Autoport tunnel wrap Z6.</strong> The earlier machine's wrap, 15 Ω/m × 7.68 m (9.3; Yose 15 Dec), tunnel sensor at 36.0 °C: to confirm on the prototype. Split the mesh zone Z6 into the tunnel walls (wrap) and the flange plate (Z6F) for the next full run. The 11-MOSFET build (chapters 5–8) still shows Z6 with the sleeve rings on CH3: the same change applies there.</mark></p></li>
 <li class="d6p"><p><mark><strong><span class="d6m">◆</span> 28 °C room.</strong> Planned only, between the W6 25 °C and v38 30 °C runs; a full run at 28 °C (and 25 °C if the schedule needs a point between) is the next check once 18 °C is confirmed.</mark></p></li>
 <li><p><strong>Flange legs.</strong> No jig; wrapped by hand.</p></li>
-<li class="d6p"><p><mark><strong><span class="d6m">◆</span> Back Tub Holders.</strong> The holder plates and their PEEK posts cool the back-floor corners (9.12). Thermal breaks as modelled in W6z4 and W6n, for the mechanical team: (1) PEEK posts #9 / #10 (INC1012GR_A under each holder) at half their conductance: e.g. the same Ø32 post with a Ø23 bore (half the section), or a post twice as long; (2) the holder plate (INC1113GR) ends 5 mm shorter towards the back panel (tip y 141.7 → 136.5 mm), so the gap to the back panel grows from ~3 to ~8 mm, filled with glass wool. Check on the prototype: thermocouple on the back floor right over a holder against the mid-back floor, 18 °C room, steady state.</mark></p></li>
+<li class="d6p"><p><mark><strong><span class="d6m">◆</span> Back Tub Holders.</strong> The holder plates and their PEEK posts cool the back-floor corners (9.10). Thermal breaks as modelled in W6z4 and W6n, for the mechanical team: (1) PEEK posts #9 / #10 (INC1012GR_A under each holder) at half their conductance: e.g. the same Ø32 post with a Ø23 bore (half the section), or a post twice as long; (2) the holder plate (INC1113GR) ends 5 mm shorter towards the back panel (tip y 141.7 → 136.5 mm), so the gap to the back panel grows from ~3 to ~8 mm, filled with glass wool. Check on the prototype: thermocouple on the back floor right over a holder against the mid-back floor, 18 °C room, steady state.</mark></p></li>
 <li class="d6p"><p><mark><strong><span class="d6m">◆</span> Front PEEK posts #3 and #7.</strong> Mesh 27 has them at 3.1 and 2.3 cm³ against 9.3 cm³ in CAD (front-left bottom and top). Their corners are likely a little colder than the runs show; to be rebuilt from CAD in the next mesh.</mark></p></li>
 </ul>
 </main></div></body></html>
