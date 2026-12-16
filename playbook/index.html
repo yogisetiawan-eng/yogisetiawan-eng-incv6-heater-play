@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>INCV6 prompting playbook</title>
+<meta name="claude:search" content="A one-page learning guide to how an engineer prompted Claude through a month-long CO2 incubator heater project, from choosing a simulator to ordering laser-cut wire jigs. It shows a timeline with a daily prompt chart, key decisions and why, prompting patterns that worked, corrections given, and copyable prompt templates. Reads like a case study or playbook.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1216);--ink:light-dark(#13161c,#e9ecf1);--mute:light-dark(#5a6270,#9aa3b2);
+--line:light-dark(#e3e6eb,#262c35);--card:light-dark(#f6f7f9,#161b22);
+--hot:light-dark(#d9361b,#ff6a4a);--cold:light-dark(#1f63c6,#6aa8ff);--dew:light-dark(#0e7c86,#4fc7cf)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;line-height:1.08;margin:0}
+h1{font-size:clamp(32px,5vw,52px);font-weight:800}
+h2{font-size:clamp(26px,3.4vw,38px);font-weight:800;margin-bottom:10px}
+h3{font-size:19px;font-weight:700}
+p{margin:.4em 0;max-width:70ch}
+a{color:var(--cold)}
+.band{padding-block:clamp(28px,4vw,60px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.alt{background:var(--card)}
+nav.scroll{display:flex;gap:6px;overflow-x:auto;padding:10px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--bg)}
+nav a{flex:none;text-decoration:none;color:var(--ink);font-weight:500;padding:10px 14px;border-radius:999px;border:1px solid var(--line);font-size:15px}
+nav a:hover,nav a:focus-visible{border-color:var(--hot);outline:none}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+html{scroll-padding-top:72px}
+.lede{font-size:clamp(17px,1.6vw,20px);color:var(--mute);max-width:62ch;margin-top:14px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:18px;margin-top:22px}
+.kpi b{display:block;font:800 clamp(30px,4vw,44px)/1 Archivo,sans-serif}
+.kpi span{color:var(--mute);font-size:14px}
+.kpi:nth-child(1) b{color:var(--hot)}
+#chart{width:100%;height:clamp(220px,32vw,340px);display:block;margin-top:24px}
+.note{font-size:13px;color:var(--mute)}
+.phases{display:grid;gap:0;margin-top:18px}
+.ph{display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr);gap:20px;padding:22px 0;border-top:1px solid var(--line)}
+.ph .when{font:700 15px/1.3 Archivo,sans-serif}
+.ph .when i{display:block;font:500 13px Inter,sans-serif;color:var(--mute);font-style:normal;margin-top:4px}
+.ph .sw{height:8px;border-radius:4px;margin-bottom:10px}
+.ph ul{margin:8px 0 0;padding-left:18px}
+.ph li{margin:3px 0}
+q{display:block;margin:10px 0 0;padding-left:12px;border-left:3px solid var(--line);color:var(--mute);font-style:italic;quotes:none}
+@media(max-width:640px){.ph{grid-template-columns:minmax(0,1fr);gap:6px}}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:18px;margin-top:18px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:18px}
+.alt .card{background:var(--bg)}
+.card h3{margin-bottom:6px}
+.card .why{color:var(--mute);font-size:15px}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:2px 9px;border-radius:999px;background:color-mix(in srgb,var(--hot) 14%,transparent);color:var(--hot);margin-bottom:8px}
+.tag.c{background:color-mix(in srgb,var(--cold) 14%,transparent);color:var(--cold)}
+.tag.d{background:color-mix(in srgb,var(--dew) 16%,transparent);color:var(--dew)}
+table{border-collapse:collapse;width:100%;margin-top:16px;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:Archivo,sans-serif;font-size:14px;color:var(--mute);font-weight:700}
+td:first-child{font-weight:600}
+.loop{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;align-items:stretch}
+.step{flex:1 1 150px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px}
+.step b{font-family:Archivo,sans-serif;font-size:17px;display:block;color:var(--hot)}
+.step:nth-child(2) b{color:var(--cold)}.step:nth-child(3) b{color:var(--dew)}.step:nth-child(4) b{color:var(--ink)}
+.tpl{position:relative}
+.tpl pre{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;white-space:pre-wrap;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace;margin:10px 0 0}
+button.cp{position:absolute;top:0;right:0;min-height:44px;min-width:76px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 14px Inter,sans-serif;cursor:pointer}
+button.cp:focus-visible{outline:2px solid var(--hot)}
+.tpl h3{padding-right:90px;min-height:44px;display:flex;align-items:center}
+footer{font-size:14px;color:var(--mute)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute);font-weight:500}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band">
+<div class="wrap">
+<h1>From a blank idea to a laser-cut jig order in 33 days</h1>
+<p class="lede">How Yose steered Claude through the INCV6 CO2 incubator heater project: build a heater simulator, find why walls condense at 90 %RH, re-tune every heater zone, then lay out the wire and the jigs to install it. The prompts that moved the work were short, evidence-heavy, and quick to call out wrong physics.</p>
+<div class="kpis">
+<div class="kpi"><b>≈ 500</b><span>prompts from Yose, 14 Nov to 16 Dec</span></div>
+<div class="kpi"><b>3 + 3</b><span>original chats, then project threads</span></div>
+<div class="kpi"><b>70+</b><span>journal revisions on the GitHub site</span></div>
+<div class="kpi"><b>22</b><span>aluminium jigs sent to laser cutting</span></div>
+</div>
+<svg id="chart" role="img" aria-label="Prompts per day, coloured by project phase"></svg>
+<p class="note">Prompts per day (UTC). Main chat counted exactly; flange and jig side chats and the project threads from 11 Dec are counted from Yose's messages and the asks relayed for him, so those bars are close, not exact.</p>
+</div>
+</header>
+
+<nav class="scroll" aria-label="Sections">
+<a href="#timeline">Timeline</a><a href="#decisions">Key decisions</a><a href="#patterns">What worked</a><a href="#corrections">Corrections</a><a href="#tips">Prompt templates</a>
+</nav>
+
+<section class="band" id="timeline">
+<div class="wrap">
+<h2>Six phases, one goal: every wall above dew point, no air overshoot</h2>
+<p>The target never changed: chamber air at 37 °C and 90 %RH, so every inner surface must stay at or above 35.68 °C (dew point 35.08 °C plus a 0.6 K margin), in every room temperature, inside a 400 W heater budget.</p>
+<div class="phases" id="phases"></div>
+</div>
+</section>
+
+<section class="band alt" id="decisions">
+<div class="wrap">
+<h2>The decisions that shaped the result, and why</h2>
+<p>Each one came from a single prompt that set a direction. Most were Yose's call; Claude proposed, Yose confirmed or overruled.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Date</th><th>Decision</th><th>Why</th></tr></thead><tbody id="dec"></tbody></table></div>
+</div>
+</section>
+
+<section class="band" id="patterns">
+<div class="wrap">
+<h2>Prompting patterns that worked</h2>
+<p>The same loop repeated hundreds of times. Learn the loop, then the patterns inside it.</p>
+<div class="loop">
+<div class="step"><b>Aim</b>State the goal and the constraint in one line.</div>
+<div class="step"><b>Evidence</b>Drop the real file, photo or measurement in a folder.</div>
+<div class="step"><b>Check</b>Ask to see it: a picture, a 3D view, a number vs reality.</div>
+<div class="step"><b>Correct</b>Name what is wrong and why, then say go.</div>
+</div>
+<div class="grid" id="pat"></div>
+</div>
+</section>
+
+<section class="band alt" id="corrections">
+<div class="wrap">
+<h2>Corrections Yose gave, and the rule each became</h2>
+<p>Every correction was turned into a standing rule in project memory so it never had to be said twice. The strong ones are worth stealing for any project.</p>
+<div class="grid" id="cor"></div>
+</div>
+</section>
+
+<section class="band" id="tips">
+<div class="wrap">
+<h2>Reusable prompt templates</h2>
+<p>Copy one, fill the blanks, send. Each is built from prompts that worked in this project.</p>
+<div class="grid" id="tpl"></div>
+</div>
+</section>
+
+<footer class="band alt">
+<div class="wrap">
+<p>Built from Yose's own messages in the three original chats (Heater simulator with Elmer, Flange heater power balancing, Wire heater routing jig), the project chat and threads, and the project's saved preferences. Quotes are Yose's own words, trimmed and with spelling lightly fixed. Results and specs live in the <a href="https://yogisetiawan-eng.github.io/yogisetiawan-eng-incv6-heater-play/journal/">INCV6 heater journal</a>.</p>
+</div>
+</footer>
+
+<script>
+{
+const P=[
+{c:'#1f63c6',d:'14–15 Nov',t:'Frame the tool',n:'Milestone 1: pick the solver',
+b:['Asked for a flexible simulator (add, adjust, remove zones) on an open-source solver; weighed OpenFOAM vs Elmer, chose Elmer.','Defined inputs early: STEP from Onshape, zones marked by face colour, materials from the BOM, fan airflow explained with a sketch.','Rule set on day 2: solve airflow before heat, so wall temperature is the last result.','Asked for an agentic team, cheap models for routine work, strong ones for hard work.'],
+q:'I want to make a flexible (can be add, adjust, remove) heater simulator that can be integrated with opensource simulator. First milestone is find the best of the external app and the way to integrate there.'},
+{c:'#3a74c4',d:'15–23 Nov',t:'Make the model honest',n:'Hunt setup errors, not pretty numbers',
+b:['Fed the real tub CAD, BOM, sensor positions, set points, photos and Solidworks airflow results into one INPUT folder.','Caught physics errors from the bench: tub is isolated on PEEK standoffs, flange touches the enclosure (a heat sink), glass touches only through the silicone gasket, insulation covers everything.','Explained real experiments came from different rooms: use them to find contact, air and power errors, then run the final model at 18 °C.','Set up the GitHub repo and a public "play" site so the team could tune the simulator.'],
+q:'The mindset is not just make the value reasonable based on actual device but importantly whats wrong in our setup.'},
+{c:'#7f6cae',d:'24 Nov – 4 Dec',t:'Validate, then tune',n:'Lock the order of work',
+b:['Made Claude save every result so no experiment needs a 12-hour re-run.','Rejected a turbulence model as slow and wrong; drew the real airflow passing under the hotels instead.','Locked the order: prove the MOSFET weighting, then airflow heat, then the front flange, and only then re-tune.','Power rules: uniform MOSFET setting with balance built into wire resistance; 400 W total electrical limit, so wires sized to 360 W and every MOSFET starting at 75 %.'],
+q:'1. make sure the weighing is correct 2. make sure the airflow that create heat distribution impact is correct 3. make sure the front flange phenomenon correct 4. then very last is tuning.'},
+{c:'#b5577a',d:'3–7 Dec (side chats)',t:'Two quick side quests',n:'Flange balancer and a jig engine',
+b:['Flange: built a balancer page from four measured edge temperatures; when rewiring was impossible, found a resistor bypass across the hot left leg, explained it as a one-lane ring road until it clicked.','Wire jig: Python does the routing maths, Onshape only displays; jig must be laser-cut or printed and cut with scissors.'],
+q:'how come add resistor can only effect left meanwhile all wire connected'},
+{c:'#d0482c',d:'6–11 Dec',t:'Lay out the wire, build the jigs',n:'From watts to metres to aluminium',
+b:['Journal moved to the GitHub site, the version the team reads.','Auto wire layout per zone: in/out at the front-left near the electronics board, avoid every CAD obstacle, dense even pitch, no bare areas, 10 mm bend radius, only 5, 8 and 15 Ω/m wire.','Jig edges cut from the clean STEP, not the noisy mesh; single part per zone; bent jigs that follow the 1.3 mm aluminium bending SOP; driven in Onshape through its MCP.','Board limit: 6 MOSFETs instead of the ideal 11, kept in its own chapter so the ideal design stayed intact.'],
+q:'I still prefer all of tub area should be covered by wire heater. I am worried that we might miss something in simulation that lead to fail and with no wire definitely no way to heat up the surface.'},
+{c:'#e2341b',d:'11–16 Dec (project)',t:'Close the loop and ship',n:'Fix the last cold corner, order the jigs',
+b:['Moved into a project with threads; handed the old chat\'s runs over through a GitHub branch.','Traced the cold back-floor corner to heat leaking through the Back Tub Holder.','Took the front flange and the door off the MOSFET board (own sensors and loops); room range set to 18–28 °C; restored the old tunnel-wrap Z6.','Produced the final cut list, DXF and STEP for every jig, and a simplified journal.'],
+q:'Door also has its own controller and closed loop sensor, so our job here is to make it balance and have sufficient heater wire power, but we can also remove the MOSFET and allocate it to other zones.'}
+];
+const D=[
+['14 Nov','Elmer as the solver','Open source, handles heat with radiation and airflow coupling; first milestone was only to choose and integrate.'],
+['15 Nov','Zones by face colour, materials by BOM','Keeps the simulator flexible to Yose\'s own input instead of a fixed wire layout.'],
+['15 Nov','Airflow solved before final heat','Wall temperature should be the last result, after air moves heat around.'],
+['23 Nov','Final model at an 18 °C room','The coldest realistic room is the hardest case; other rooms only calibrate the model.'],
+['27 Nov','Save every result, keep it playable','One full Elmer run takes about 10 to 12 hours.'],
+['1 Dec','No turbulence model; air passes under the hotels','Matches the real machine and is far cheaper to run.'],
+['3 Dec','Locked order: weighting, airflow, flange, then tuning','Tuning on a wrong model only hides errors.'],
+['4 Dec','400 W total, uniform MOSFET start (75 %)','Room for the controller to add heat, and balance comes from wire resistance, not MOSFET tweaks.'],
+['8 Dec','Cover the whole tub with wire, even "off" zones','A zone with no wire can never be heated later if the simulation missed something.'],
+['8 Dec','Only 5, 8 and 15 Ω/m wire; 10 mm bend radius','That is what can be bought and bent.'],
+['9 Dec','6-MOSFET design in its own chapter','The board limit is real, but the ideal 11-MOSFET answer stays the reference.'],
+['15 Dec','Flange and door off the MOSFET board; rooms 18–28 °C','They have their own sensors and loops, which frees outputs for the walls.']
+];
+const PT=[
+{g:'Ground it',h:'Point at the real thing',x:'Put files in one folder and paste the path: CAD, BOM, photos, logs, measurements. Claude reads them instead of guessing.',q:'C:\\...\\INCV6 Heating Sim\\Feedback\\Flange Adjuster — please read here. There is the most accurate flange temperature measurement that I did today'},
+{g:'Ground it',h:'Mark it on a picture',x:'A screenshot with a red arrow or an orange block beat a paragraph every time, for zones, obstacles, wire paths and wrong bends.',q:'wrong. the heater now and later would be here so not pressed by enclosure see my orange block'},
+{g:'Steer',h:'Give the order of work',x:'A numbered sequence stopped Claude from jumping ahead to tuning before the model was proven.',q:'my idea of workflow before we go too far: 1. make sure the 3D is correct 2. make sure the zone is correct 3. ... airflow 4. the heat distribution'},
+{g:'Steer',h:'Say HOLD and gate the big runs',x:'Heavy runs took hours. Yose blocked them until the cheap checks passed.',q:'never go next heavy simulation if bottom pan and flange is not solved yet.. see all potential mistake'},
+{g:'Steer',h:'Prioritise out loud',x:'When several jobs ran at once, a ranked list kept the right one first.',q:'priority 1: finish 11 mosfet jig ... priority 2: 6 mosfet layout ... priority 3: sim 6 mosfet. if we can do parallel do parallel'},
+{g:'Check',h:'Ask to see it',x:'"show me" turned hidden assumptions into something checkable: heating zones, the real tub with wire on, the jig.',q:'for last inspection show me real tub with its wire ON there'},
+{g:'Check',h:'Compare with reality',x:'Asking for the error against bench data kept the model honest.',q:'how much wrong calculation from my measurement?'},
+{g:'Check',h:'Ask "why" until it makes sense',x:'Not understanding is a valid prompt. It forced plainer explanations and sometimes exposed a wrong idea.',q:'I still not get it. how come add resistor can only effect left meanwhile all wire connected'},
+{g:'Delegate',h:'Hand over the how, keep the what',x:'For open problems Yose set the goal and limits, then let Claude find the method.',q:'I delegate you to research what possible, how is clever way and what risk. Dont force something impossible to satisfy 6 mosfet.'},
+{g:'Delegate',h:'Keep the ideal, branch the compromise',x:'A constrained variant went into its own chapter so it could not overwrite the reference design.',q:'put this 6 mosfet to separated chapter so we are not override the ideal solution 11 mosfet'},
+{g:'Share',h:'Make it readable for the team',x:'Journal requests always named the reader: clear, structured, annotated real CAD, no filler.',q:'explain why choose elmer as solver, how is the method from raw CAD into simulator ... all should be very clear and interactive for whoever read the journal'},
+{g:'Share',h:'Ask for a time and a plan',x:'Short status prompts kept long runs visible and honest.',q:'when all of things would finish and how your strategy to make it faster'}
+];
+const C=[
+{h:'Physics over plausible numbers',r:'When the model disagrees with the machine, find the cause before another run.',q:'YOUR FRONT FLANGE IS REALLY WRONG ... NEVER START SIMULATION UNTIL YOU FOUND WHY THE RESULT IS OPPOSITE FROM ACTUAL SYSTEM.'},
+{h:'Don\'t re-ask answered questions',r:'Check the original CAD and earlier answers first; if a question is needed, send a picture of the part.',q:'why keep asking something that I answer 100 times ... If asking something better to send me a picture which one that you mean'},
+{h:'No assumptions without confirmation',r:'Use only facts Yose has confirmed as model inputs.',q:'Please dont generalize anything with no my confirmation'},
+{h:'One frame of reference',r:'Left and right are always from the user standing in front of the machine; the autoport is left.',q:'all of orientation I call is from user perspective so autoport is left'},
+{h:'Contacts are real',r:'Check the CAD for gaps the mesh broke: powder-coat clearance means touching, the tub floats on PEEK standoffs.',q:'as I said those was powdercoat clearance in reality all touch'},
+{h:'Never lower humidity to dodge condensation',r:'Fixes come from heating and insulation; chamber RH stays at 90 % or more.',q:'Also lets make our heater tune able to have 95% RH in scenario'},
+{h:'Clean geometry for manufacturing',r:'Jigs come from the clean STEP; straight cuts, no noisy edges, no floating islands, bends that a machine can form.',q:'looks like your face reference is taken from noisy mesh. We should consider to layout that using real step file'},
+{h:'Mistakes are lessons',r:'Every error goes into the journal as a correction so accuracy keeps improving.',q:'I expect to be always growth so any problem and mistake should be as lesson learn and keep improving accuracy'},
+{h:'Just do the obvious',r:'Don\'t ask permission for straightforward steps.',q:'go ahead no need keep asking permission for very straight forward task'},
+{h:'Data stays where it belongs',r:'Personal Drive only for this project; never edit other docs; never the company Drive unless asked.',q:'please never connected or make in formulatrix.com drive unless I requested'}
+];
+const T=[
+{h:'Start a new tool',x:`Goal: build [tool] that lets me [add / adjust / remove ...].
+Milestone 1 only: compare [option A] and [option B] and propose how to integrate.
+Inputs I can give: [CAD export, BOM, measurements].
+Constraints: [budget, accuracy, speed].
+Work as an agentic team: cheap models for routine steps, strong ones for hard steps.`},
+{h:'Feed evidence',x:`New input is in [folder path].
+1. Read it and tell me what is ready and what is missing.
+2. Focus of this step: [one thing].
+3. Real values: [set point, sensor spot, power, room temperature].
+Don't assume anything I haven't confirmed; ask with a marked picture if unclear.`},
+{h:'Model disagrees with reality',x:`The model shows [X] but the real machine shows [Y] (measured [how], room [T]).
+Don't start another run until you find why.
+Check the original CAD for contacts, gaps, insulation and mesh damage near [area].
+Show me the cause on a picture, then propose the fix.`},
+{h:'Gate an expensive run',x:`Before the next full run:
+1. Prove [check 1] and [check 2] with a quick model.
+2. Give me the estimated finish time.
+3. Save every result so nothing needs re-running.
+Then run [room temperatures] in this order: [list].`},
+{h:'Constrained variant',x:`Keep the ideal design ([ideal]) as the main reference.
+In a separate chapter, find the best way to meet the same requirements with only [limit].
+Don't force the impossible: say what works, the clever options and the risks.
+Mark clearly what differs from the ideal.`},
+{h:'Team-ready write-up',x:`Update the journal for my team:
+- why we chose [method], how raw CAD becomes the model
+- original problem vs fix, with annotated real CAD and before/after per room
+- a table of [zone, power, wire grade, length, resistance]
+Simple and structured, no filler. Replace old results with the latest.`}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+document.getElementById('phases').innerHTML=P.map(p=>`<div class="ph"><div><div class="sw" style="background:${p.c}"></div><div class="when">${esc(p.d)}<i>${esc(p.n)}</i></div></div><div><h3>${esc(p.t)}</h3><ul>${p.b.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><q>${esc(p.q)}</q></div></div>`).join('');
+document.getElementById('dec').innerHTML=D.map(d=>`<tr><td>${esc(d[0])}</td><td>${esc(d[1])}</td><td>${esc(d[2])}</td></tr>`).join('');
+const cls={'Ground it':'','Steer':'c','Check':'d','Delegate':'c','Share':'d'};
+document.getElementById('pat').innerHTML=PT.map(p=>`<div class="card"><span class="tag ${cls[p.g]}">${esc(p.g)}</span><h3>${esc(p.h)}</h3><p class="why">${esc(p.x)}</p><q>${esc(p.q)}</q></div>`).join('');
+document.getElementById('cor').innerHTML=C.map(c=>`<div class="card"><h3>${esc(c.h)}</h3><p class="why">${esc(c.r)}</p><q>${esc(c.q)}</q></div>`).join('');
+document.getElementById('tpl').innerHTML=T.map((t,i)=>`<div class="tpl"><h3>${esc(t.h)}</h3><button class="cp" id="cp${i}" data-i="${i}">Copy</button><pre>${esc(t.x)}</pre></div>`).join('');
+document.getElementById('tpl').addEventListener('click',async e=>{const b=e.target.closest('button.cp');if(!b)return;try{await navigator.clipboard.writeText(T[b.dataset.i].x);b.textContent='Copied'}catch(_){b.textContent='Select text'}setTimeout(()=>b.textContent='Copy',1600)});
+
+const days=[['11-14',10,0],['11-15',30,0],['11-16',14,1],['11-17',12,1],['11-18',21,1],['11-19',19,1],['11-20',1,1],['11-21',10,1],['11-22',7,1],['11-23',22,1],['11-24',1,2],['11-25',1,2],['11-26',0,2],['11-27',2,2],['11-28',0,2],['11-29',5,2],['11-30',5,2],['12-01',10,2],['12-02',13,2],['12-03',21,2],['12-04',30,2],['12-05',0,3],['12-06',18,4],['12-07',17,4],['12-08',66,4],['12-09',53,4],['12-10',28,4],['12-11',32,4],['12-12',17,5],['12-13',1,5],['12-14',17,5],['12-15',16,5],['12-16',3,5]];
+const svg=document.getElementById('chart');
+const draw=()=>{const W=svg.clientWidth,H=svg.clientHeight,pl=34,pb=44,pt=26,max=70,n=days.length,bw=(W-pl-4)/n;
+const ink=getComputedStyle(document.body).color;let s='';
+[0,20,40,60].forEach(v=>{const y=H-pb-(H-pb-pt)*v/max;s+=`<line x1="${pl}" x2="${W}" y1="${y}" y2="${y}" stroke="currentColor" stroke-opacity=".12"/><text x="${pl-6}" y="${y+4}" text-anchor="end" font-size="12" fill="currentColor" fill-opacity=".6">${v}</text>`});
+days.forEach((d,i)=>{const h=(H-pb-pt)*d[1]/max,x=pl+i*bw;s+=`<rect x="${x+bw*.12}" y="${H-pb-h}" width="${bw*.76}" height="${h}" rx="2" fill="${P[d[2]].c}"><title>${d[0]}: ${d[1]} prompts</title></rect>`;
+if(i%(W<560?7:4)===0)s+=`<text x="${x+bw/2}" y="${H-pb+16}" text-anchor="middle" font-size="12" fill="currentColor" fill-opacity=".6">${d[0].replace('11-','Nov ').replace('12-','Dec ')}</text>`});
+const lab=[[0,'Frame'],[2,'Honest model'],[10,'Validate & tune'],[22,'Wire + jigs'],[28,'Ship']];
+lab.forEach(([i,t],k)=>{const x=pl+i*bw;s+=`<line x1="${x}" x2="${x}" y1="${pt-14}" y2="${H-pb}" stroke="${P[[0,1,2,4,5][k]].c}" stroke-width="1.5" stroke-dasharray="3 3"/><text x="${x+4}" y="${pt-2}" font-size="12.5" font-weight="600" fill="${P[[0,1,2,4,5][k]].c}">${W<560&&k%2?'':t}</text>`});
+const pk=pl+24*bw+bw/2;s+=`<text x="${pk}" y="${H-pb-(H-pb-pt)*66/max-6}" text-anchor="middle" font-size="12" font-weight="600" fill="currentColor">66</text>`;
+s+=`<text x="${pl}" y="${H-6}" font-size="12" fill="currentColor" fill-opacity=".6">Peak: 8 Dec, the day the wire layout and jig work began</text>`;
+svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.style.color=ink;svg.innerHTML=s};
+const ro=new ResizeObserver(draw);ro.observe(svg);
+}
+</script>
+</body>
+</html>
