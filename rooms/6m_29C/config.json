@@ -1,0 +1,10 @@
+{
+ "title": "INCV6 6-MOSFET build \u2014 W6n full Elmer runs: 18 \u00b0C room vs 29 \u00b0C room",
+ "state_heading": "Heater layout (W6n, full Elmer runs)",
+ "before_label": "18 \u00b0C room (W6n, legs 42.5 \u00b0C)",
+ "after_label": "29 \u00b0C room (W6n, legs 37.15 \u00b0C)",
+ "before_note": "W6n, room 18 \u00b0C (flange legs 42.5 \u00b0C): air 36.99 \u00b0C, coldest chamber surface 34.42 \u00b0C (big glass door, -0.66 K to the dew point). Loops: air 59 %, fl_Z7T 53 %, fl_Z7B 33 %, fl_Z7R 68 %, port_Z11 22 %, port_Z12 69 %, bottom 0 %.",
+ "after_note": "W6n, room 29 \u00b0C (flange legs 37.15 \u00b0C): air 36.92 \u00b0C, coldest chamber surface 35.45 \u00b0C (big glass door, +0.37 K to the dew point). Loops: air 64 %, fl_Z7T 17 %, fl_Z7B 9 %, fl_Z7R 22 %, port_Z11 2 %, port_Z12 9 %, bottom 0 %.",
+ "diff_note": "Colour = 29 \u00b0C room \u2212 18 \u00b0C room (K): red warmer, blue colder. Streamlines and tables show the 29 \u00b0C room.",
+ "measured": []
+}
