@@ -2769,13 +2769,13 @@ mark{background:transparent;color:inherit}
 <tr class="even">
 <td>Flange legs</td>
 <td>four channels, four loops</td>
-<td class="d6"><strong><span class="d6m">◆</span></strong> own controllers off the board: bottom, right, and top with the left leg in series (one loop); set point lowered with the room, 44.7 / 40.8 / 38.1 °C at 18 / 22 / 28 °C</td>
+<td class="d6"><strong><span class="d6m">◆</span></strong> own controllers off the board: bottom, right, and top with the left leg in series (one loop); one set point per loop, lower in a warmer room (9.5)</td>
 <td>9.3, 9.5</td>
 </tr>
 <tr class="odd">
 <td>Left flange leg Z7L</td>
 <td>own loop; 4 passes of 15 Ω/m, 3.44 m, 51.6 Ω</td>
-<td class="d6"><strong><span class="d6m">◆</span></strong> no loop: in series with the top leg; 2 passes of 5 Ω/m, 1.70 m, 8.5 Ω</td>
+<td class="d6"><strong><span class="d6m">◆</span></strong> no loop: in series with the top leg; 2 passes of 8 Ω/m, 1.20 m, 9.6 Ω</td>
 <td>9.3, 9.6</td>
 </tr>
 <tr class="even">
@@ -2843,7 +2843,7 @@ mark{background:transparent;color:inherit}
 </tr>
 <tr class="odd">
 <td>Installed power</td>
-<td class="d6"><strong><span class="d6m">◆</span></strong> 176 W on the six outputs at 100 %, 3.66 A, no output above 1.28 A; 237 W on the own controllers at 48 V (flange legs, door panel, tunnel wrap, 2 × 15 W door elements); bottom pan separate</td>
+<td class="d6"><strong><span class="d6m">◆</span></strong> 176 W on the six outputs at 100 %, 3.66 A, no output above 1.28 A; 234 W on the own controllers at 48 V (flange legs, door panel, tunnel wrap, 2 × 15 W door elements); bottom pan separate</td>
 </tr>
 <tr class="even">
 <td>Power drawn</td>
@@ -2851,7 +2851,7 @@ mark{background:transparent;color:inherit}
 </tr>
 <tr class="odd">
 <td>Flange set point</td>
-<td class="d6"><strong><span class="d6m">◆</span></strong> 44.7 / 40.8 / 38.1 °C at 18 / 22 / 28 °C, about 44.7 − 0.66 × (room − 18) °C</td>
+<td class="d6"><strong><span class="d6m">◆</span></strong> at 18 / 24 / 29 °C room: top + left 35 / 35 / 35 °C, right 38 / 37 / 36.5 °C, bottom 39 / 38 / 36.5 °C (sensor mid-leg on the 35 mm wall)</td>
 </tr>
 <tr class="even">
 <td>Jigs</td>
@@ -3051,7 +3051,7 @@ mark{background:transparent;color:inherit}
 <td class="d6"><strong><span class="d6m">◆</span></strong> own controller</td>
 <td>top + left leg</td>
 <td>860 × 28</td>
-<td class="d6"><strong><span class="d6m">◆</span></strong> 2 passes of 5 Ω/m instead of 4 passes of 15 Ω/m (3.44 m)</td>
+<td class="d6"><strong><span class="d6m">◆</span></strong> 2 passes of 8 Ω/m (1.20 m) instead of 4 passes of 15 Ω/m (3.44 m)</td>
 </tr>
 <tr class="odd">
 <td>Z11</td>
@@ -3104,7 +3104,7 @@ mark{background:transparent;color:inherit}
 <li class="d6p"><p><mark><strong><span class="d6m">◆</span> Air loop on two outputs.</strong> M3 (top + sides) and M4 (floor) both follow sensor_1: the controller drives M4 at a room-scheduled ratio of M3's duty (0.94 / 1.03 / 0.00 at 18 / 22 / 28 °C; 0 = M4 off), so the floor and the top get their share in every room.</mark></p></li>
 <li class="d6p"><p><mark><strong><span class="d6m">◆</span> Right wall Z3.</strong> The same route and jig, laid with 15 Ω/m instead of 8 Ω/m, and its two runs joined in series at the controller instead of in parallel: 174.4 Ω, alone on M5.</mark></p></li>
 <li class="d6p"><p><mark><strong><span class="d6m">◆</span> Left wall and bottom edges (Z2, EDR, EDL).</strong> On M6, 134.9 Ω, 17.1 W at full output. The planning model leaves M6 off in every room: the left compartment (electronics 30 W estimated, vaporizer 13.1 W) keeps the left wall warm. The wire stays installed and connected so M6 can be turned on if the electronics compartment gets a fan.</mark></p></li>
-<li class="d6p"><p><mark><strong><span class="d6m">◆</span> Flange legs and door panel: own controllers.</strong> Each on its own 48 V controller with its own sensor: bottom leg Z7B (1.35 A), right leg Z7R (1.00 A), top leg Z7T with the left leg Z7L in series (0.97 A; Z7L is 2 passes of 5 Ω/m, 6.0 Ω), door panel Z8 + Z8R in series (0.58 A).</mark></p></li>
+<li class="d6p"><p><mark><strong><span class="d6m">◆</span> Flange legs and door panel: own controllers.</strong> Each on its own 48 V controller with its own sensor: bottom leg Z7B (1.35 A), right leg Z7R (1.00 A), top leg Z7T with the left leg Z7L in series (0.90 A; Z7L is 2 passes of 8 Ω/m, 9.6 Ω), door panel Z8 + Z8R in series (0.58 A).</mark></p></li>
 <li class="d6p"><p><mark><strong><span class="d6m">◆</span> Autoport tunnel wrap Z6 (Yose 15 Dec).</strong> Kept as on the earlier machine (Yose 15 Dec): wire wrapped round both autoport tunnels, on its own controller and tunnel sensor, no jig. 15 Ω/m × 7.68 m: after the 0.10 m link between the tunnels (through the back neck of the Z6F loop) and two 0.15 m ends off the sleeve tips to the cable, 3.64 m per tunnel, about 5.3 turns (one turn ≈ 680 mm on the 150 × 239 mm tunnel) at about 8 mm pitch, from 5 mm off the flange plate to the tip. Total 7.68 m, 115.2 Ω, 20.0 W and 0.42 A at 48 V, 2.6 W/m. Cut the wire to length and measure the resistance; check one turn on the real tunnel before cutting.</mark></p></li>
 <li class="d6p"><p><mark><strong><span class="d6m">◆</span> Autoport plate loop Z6F.</strong> The figure-8 round both ports on the flange plate, the line of the Z6 / Z6B jigs without the sleeve rings: 15 Ω/m × 1.891 m, 28.37 Ω, in series with Z4 and EDF on M4.</mark></p></li>
 <li class="d6p"><p><mark><strong><span class="d6m">◆</span> Autoport door elements.</strong> Z11 and Z12: 15 W elements (153.6 Ω at 48 V), each with its own controller and its own door sensor, held at 36.0 °C. No series resistor.</mark></p></li>
@@ -3112,7 +3112,7 @@ mark{background:transparent;color:inherit}
 <li><p><strong>Joins at the controller only.</strong> Every zone keeps its own two leads to the controller. Series joins inside a string are made at the controller terminals, so a string can be measured, and changed, without opening the machine.</p></li>
 <li><p><strong>Check after installing.</strong> Measure every zone and every string against Tables 9.3 and 9.4 (± 5 %) before connecting the controller.</p></li>
 </ul>
-<p><img src="media/fig_f3b33f58b6.png" style="width:6.69291in;height:9.73163in" /></p>
+<p><img src="media/fig_wiring_6out_z7b.png" style="width:6.69291in;height:9.73163in" /></p>
 <p><em><strong>Fig. 9.2 — <span class="d6m">◆</span></strong> Wiring: the six outputs (M1–M6) and the own controllers (door panel, flange legs), each string from +48 V through its zones in series to the MOSFET or controller; each box gives the wire, runs × run length and the zone resistance. The door elements Z11, Z12 and the pan are on their own controllers, not shown.</em></p>
 <p class="d6p"><mark><strong><span class="d6m">◆</span></strong> Assembly of the autoport tunnel wrap Z6 (Yose 15 Dec: no crossing between Z6 and Z6F; Z6F and the Z6 / Z6B jigs unchanged). Fit the Z6 / Z6B jigs and lay Z6F first, then wrap the tunnels (Fig. 9.3):</mark></p>
 <ul>
@@ -3241,9 +3241,9 @@ mark{background:transparent;color:inherit}
 <td class="d6"><strong><span class="d6m">◆</span></strong> leg T</td>
 <td class="d6"><strong><span class="d6m">◆</span></strong> top + left leg</td>
 <td>Z7T + Z7L</td>
-<td class="d6"><strong><span class="d6m">◆</span></strong> 49.7</td>
-<td class="d6"><strong><span class="d6m">◆</span></strong> 0.965</td>
-<td class="d6"><strong><span class="d6m">◆</span></strong> 46.3</td>
+<td class="d6"><strong><span class="d6m">◆</span></strong> 53.3</td>
+<td class="d6"><strong><span class="d6m">◆</span></strong> 0.901</td>
+<td class="d6"><strong><span class="d6m">◆</span></strong> 43.2</td>
 <td class="d6"><strong><span class="d6m">◆</span></strong> own controller</td>
 </tr>
 </tbody>
@@ -3502,19 +3502,19 @@ mark{background:transparent;color:inherit}
 <td class="d6"><strong><span class="d6m">◆</span></strong> 2.920</td>
 <td class="d6"><strong><span class="d6m">◆</span></strong> 2.920</td>
 <td class="d6"><strong><span class="d6m">◆</span></strong> 43.7</td>
-<td class="d6"><strong><span class="d6m">◆</span></strong> 40.7</td>
+<td class="d6"><strong><span class="d6m">◆</span></strong> 35.4</td>
 <td class="d6"><strong><span class="d6m">◆</span></strong> none (laid by hand, 9.6)</td>
 <td class="d6"><strong><span class="d6m">◆</span></strong> 4 passes on the strip, 9.6; 2.8 mm wire</td>
 </tr>
 <tr>
 <td>Z7L</td>
 <td>leg T</td>
-<td>5 Ω/m</td>
+<td class="d6"><strong><span class="d6m">◆</span></strong> 8 Ω/m</td>
 <td>1</td>
 <td class="d6"><strong><span class="d6m">◆</span></strong> 1.200</td>
 <td class="d6"><strong><span class="d6m">◆</span></strong> 1.200</td>
-<td class="d6"><strong><span class="d6m">◆</span></strong> 6.0</td>
-<td class="d6"><strong><span class="d6m">◆</span></strong> 5.6</td>
+<td class="d6"><strong><span class="d6m">◆</span></strong> 9.6</td>
+<td class="d6"><strong><span class="d6m">◆</span></strong> 7.8</td>
 <td class="d6"><strong><span class="d6m">◆</span></strong> none (laid by hand, 9.6)</td>
 <td class="d6"><strong><span class="d6m">◆</span></strong> 2 passes on the strip, 9.6; 2.8 mm wire</td>
 </tr>
@@ -3922,7 +3922,7 @@ mark{background:transparent;color:inherit}
 <td class="d6"><strong><span class="d6m">◆</span></strong> 15.1</td>
 </tr>
 <tr class="even">
-<td colspan="11" class="d6"><strong><span class="d6m">◆</span> leg T · top + left leg — 49.7 Ω · 0.965 A · 46.3 W at 100 %</strong></td>
+<td colspan="11" class="d6"><strong><span class="d6m">◆</span> leg T · top + left leg — 53.3 Ω · 0.901 A · 43.2 W at 100 %</strong></td>
 </tr>
 <tr>
 <td>Z7T</td>
@@ -3934,21 +3934,21 @@ mark{background:transparent;color:inherit}
 <td class="d6"><strong><span class="d6m">◆</span></strong> 2.92</td>
 <td></td>
 <td class="d6"><strong><span class="d6m">◆</span></strong> 43.7</td>
-<td class="d6"><strong><span class="d6m">◆</span></strong> 40.7</td>
-<td class="d6"><strong><span class="d6m">◆</span></strong> 14.0</td>
+<td class="d6"><strong><span class="d6m">◆</span></strong> 35.4</td>
+<td class="d6"><strong><span class="d6m">◆</span></strong> 12.1</td>
 </tr>
 <tr>
 <td>Z7L</td>
 <td class="d6"><strong><span class="d6m">◆</span></strong> Front flange strip, left leg below the gap</td>
 <td class="d6"><strong><span class="d6m">◆</span></strong> 625 × 11</td>
-<td class="d6"><strong><span class="d6m">◆</span></strong> 5</td>
+<td class="d6"><strong><span class="d6m">◆</span></strong> 8</td>
 <td class="d6"><strong><span class="d6m">◆</span></strong> 2 passes (series)</td>
 <td class="d6"><strong><span class="d6m">◆</span></strong> see 9.6</td>
 <td class="d6"><strong><span class="d6m">◆</span></strong> 1.20</td>
 <td></td>
-<td class="d6"><strong><span class="d6m">◆</span></strong> 6.0</td>
-<td class="d6"><strong><span class="d6m">◆</span></strong> 5.6</td>
-<td class="d6"><strong><span class="d6m">◆</span></strong> 4.7</td>
+<td class="d6"><strong><span class="d6m">◆</span></strong> 9.6</td>
+<td class="d6"><strong><span class="d6m">◆</span></strong> 7.8</td>
+<td class="d6"><strong><span class="d6m">◆</span></strong> 6.5</td>
 </tr>
 <tr class="odd">
 <td colspan="11" class="d6"><strong><span class="d6m">◆</span> Own controllers — one 15 W element each, door sensor at 36.0 °C</strong></td>
@@ -3998,17 +3998,17 @@ mark{background:transparent;color:inherit}
 <tbody>
 <tr class="odd">
 <td>5 Ω/m</td>
-<td class="d6"><strong><span class="d6m">◆</span></strong> 27.0 m</td>
+<td class="d6"><strong><span class="d6m">◆</span></strong> 25.3 m</td>
 <td>34.6 m</td>
 </tr>
 <tr class="even">
 <td>8 Ω/m</td>
-<td class="d6"><strong><span class="d6m">◆</span></strong> 36.0 m</td>
+<td class="d6"><strong><span class="d6m">◆</span></strong> 37.2 m</td>
 <td>47.6 m</td>
 </tr>
 <tr class="odd">
 <td>15 Ω/m</td>
-<td class="d6"><strong><span class="d6m">◆</span></strong> 48.5 m</td>
+<td class="d6"><strong><span class="d6m">◆</span></strong> 48.3 m</td>
 <td>24.7 m</td>
 </tr>
 <tr class="even">
@@ -4020,7 +4020,7 @@ mark{background:transparent;color:inherit}
 </table>
 <p><em>Table 9.6 — Material to buy, before spare for leads and terminations.</em></p>
 <h2 id="controller-settings-and-power-in-each-room">9.5 Controller settings and power in each room</h2>
-<p class="d6p"><mark><strong><span class="d6m">◆</span></strong> M3 runs the chamber air loop on sensor_1 (37.0 °C) and M4 follows it at the scheduled ratio. M1, M2, M5 and M6 have no sensor: their duty is set from the room temperature (schedule below; M6 off). Each flange-leg controller holds its mid-leg sensor at the flange set point of the room, the same value on all three: 44.72 / 40.78 / 38.14 °C at 18 / 22 / 28 °C, about 44.7 − 0.66 × (room − 18) °C. A fixed set point does not work across 18–28 °C: 42.5 °C everywhere leaves only +0.06 K at 28 °C, and at 30 °C the legs alone push the air above 37 °C. The door-panel controller gives the door the power listed below; its sensor set point is read off on the prototype at that power (the model has no door-panel sensor). The tunnel wrap Z6 holds a sensor on the tunnel wall at 36.0 °C (proposed, as the autoport door elements). Z11 and Z12 hold their door sensor at 36.0 °C. All duties and powers here are from the planning model (9.9); the leg values include the measured extra loss of each leg, which the Elmer model does not have.</mark></p>
+<p class="d6p"><mark><strong><span class="d6m">◆</span></strong> M3 runs the chamber air loop on sensor_1 (37.0 °C) and M4 follows it at the scheduled ratio. M1, M2, M5 and M6 have no sensor: their duty is set from the room temperature (schedule below; M6 off). Each flange-leg controller holds its sensor in the middle of the leg, on the 35 mm wall (exact places in 9.6), at its own set point (23 Dec, wire on the strip, full runs at 18 / 24 / 29 °C): top + left 35 / 35 / 35 °C, right 38 / 37 / 36.5 °C, bottom 39 / 38 / 36.5 °C. These are lower than before because the wall is now about 5 °C colder than the strip that carries the wire; the earlier 41 to 44.7 °C would overheat the strip. The 22 and 28 °C values below are interpolated between those runs. The door-panel controller gives the door the power listed below; its sensor set point is read off on the prototype at that power (the model has no door-panel sensor). The tunnel wrap Z6 holds a sensor on the tunnel wall at 36.0 °C (proposed, as the autoport door elements). Z11 and Z12 hold their door sensor at 36.0 °C. The leg duties and powers are from the 23 Dec runs with the new flange wire; all other duties and powers are from the planning model with the earlier flange wire (9.9). The leg values include the measured extra loss of each leg, which the Elmer model does not have.</mark></p>
 <table>
 <colgroup>
 <col style="width: 8%" />
@@ -4098,23 +4098,23 @@ mark{background:transparent;color:inherit}
 <tr class="odd">
 <td>leg B</td>
 <td>own controller</td>
-<td>bottom-leg sensor (mid-leg)</td>
-<td>44.72 / 40.78 / 38.14</td>
-<td>68 / 47 / 24</td>
+<td>bottom-leg sensor (mid-leg, 35 mm wall)</td>
+<td class="d6"><strong><span class="d6m">◆</span></strong> 39.0 / 38.3 / 36.8</td>
+<td class="d6"><strong><span class="d6m">◆</span></strong> 49 / 38 / 19</td>
 </tr>
 <tr class="even">
 <td>leg R</td>
 <td>own controller</td>
-<td>right-leg sensor (mid-leg)</td>
-<td>44.72 / 40.78 / 38.14</td>
-<td>66 / 46 / 24</td>
+<td>right-leg sensor (mid-leg, 35 mm wall)</td>
+<td class="d6"><strong><span class="d6m">◆</span></strong> 38.0 / 37.3 / 36.6</td>
+<td class="d6"><strong><span class="d6m">◆</span></strong> 49 / 37 / 21</td>
 </tr>
 <tr class="odd">
 <td>leg T</td>
 <td>own controller</td>
-<td>top-leg sensor (mid-leg)</td>
-<td>44.72 / 40.78 / 38.14</td>
-<td>65 / 45 / 24</td>
+<td>top-leg sensor (mid-leg, 35 mm wall)</td>
+<td class="d6"><strong><span class="d6m">◆</span></strong> 35.0 / 35.0 / 35.0</td>
+<td class="d6"><strong><span class="d6m">◆</span></strong> 58 / 43 / 22</td>
 </tr>
 <tr class="even">
 <td>Z11</td>
@@ -4394,69 +4394,69 @@ mark{background:transparent;color:inherit}
 <td><strong>0.7</strong></td>
 </tr>
 <tr class="even">
-<td colspan="6" class="d6"><strong><span class="d6m">◆</span> leg B — duty 68 % / 47 % / 24 %</strong></td>
+<td colspan="6" class="d6"><strong><span class="d6m">◆</span> leg B — duty 49 % / 38 % / 19 %</strong></td>
 </tr>
 <tr class="odd">
 <td>Z7B</td>
-<td>Front flange return, bottom leg</td>
-<td>58.18</td>
-<td>39.79</td>
-<td>27.30</td>
-<td>13.89</td>
+<td>Front flange strip, bottom leg</td>
+<td class="d6"><strong><span class="d6m">◆</span></strong> 64.7</td>
+<td class="d6"><strong><span class="d6m">◆</span></strong> 31.8</td>
+<td class="d6"><strong><span class="d6m">◆</span></strong> 24.3</td>
+<td class="d6"><strong><span class="d6m">◆</span></strong> 12.3</td>
 </tr>
 <tr class="even">
 <td><strong>Σ</strong></td>
 <td><strong>output</strong></td>
-<td><strong>58.2</strong></td>
-<td><strong>39.8</strong></td>
-<td><strong>27.3</strong></td>
-<td><strong>13.9</strong></td>
+<td class="d6"><strong><span class="d6m">◆</span> 64.7</strong></td>
+<td class="d6"><strong><span class="d6m">◆</span> 31.8</strong></td>
+<td class="d6"><strong><span class="d6m">◆</span> 24.3</strong></td>
+<td class="d6"><strong><span class="d6m">◆</span> 12.3</strong></td>
 </tr>
 <tr class="odd">
-<td colspan="6" class="d6"><strong><span class="d6m">◆</span> leg R — duty 66 % / 46 % / 24 %</strong></td>
+<td colspan="6" class="d6"><strong><span class="d6m">◆</span> leg R — duty 49 % / 37 % / 21 %</strong></td>
 </tr>
 <tr class="even">
 <td>Z7R</td>
-<td>Front flange return, right leg</td>
-<td>44.65</td>
-<td>29.29</td>
-<td>20.39</td>
-<td>10.74</td>
+<td>Front flange strip, right leg</td>
+<td class="d6"><strong><span class="d6m">◆</span></strong> 48.2</td>
+<td class="d6"><strong><span class="d6m">◆</span></strong> 23.6</td>
+<td class="d6"><strong><span class="d6m">◆</span></strong> 17.9</td>
+<td class="d6"><strong><span class="d6m">◆</span></strong> 9.9</td>
 </tr>
 <tr class="odd">
 <td><strong>Σ</strong></td>
 <td><strong>output</strong></td>
-<td><strong>44.7</strong></td>
-<td><strong>29.3</strong></td>
-<td><strong>20.4</strong></td>
-<td><strong>10.7</strong></td>
+<td class="d6"><strong><span class="d6m">◆</span> 48.2</strong></td>
+<td class="d6"><strong><span class="d6m">◆</span> 23.6</strong></td>
+<td class="d6"><strong><span class="d6m">◆</span> 17.9</strong></td>
+<td class="d6"><strong><span class="d6m">◆</span> 9.9</strong></td>
 </tr>
 <tr class="even">
-<td colspan="6" class="d6"><strong><span class="d6m">◆</span> leg T — duty 65 % / 45 % / 24 %</strong></td>
+<td colspan="6" class="d6"><strong><span class="d6m">◆</span> leg T — duty 58 % / 43 % / 22 %</strong></td>
 </tr>
 <tr class="odd">
 <td>Z7T</td>
-<td>Front flange return, top leg</td>
-<td>39.44</td>
-<td>25.47</td>
-<td>17.73</td>
-<td>9.27</td>
+<td>Front flange strip, top leg</td>
+<td class="d6"><strong><span class="d6m">◆</span></strong> 35.4</td>
+<td class="d6"><strong><span class="d6m">◆</span></strong> 20.5</td>
+<td class="d6"><strong><span class="d6m">◆</span></strong> 15.4</td>
+<td class="d6"><strong><span class="d6m">◆</span></strong> 7.9</td>
 </tr>
 <tr class="even">
 <td>Z7L</td>
-<td>Front flange return, left leg</td>
-<td>8.46</td>
-<td>5.53</td>
-<td>3.85</td>
-<td>2.01</td>
+<td>Front flange strip, left leg</td>
+<td class="d6"><strong><span class="d6m">◆</span></strong> 7.8</td>
+<td class="d6"><strong><span class="d6m">◆</span></strong> 4.5</td>
+<td class="d6"><strong><span class="d6m">◆</span></strong> 3.4</td>
+<td class="d6"><strong><span class="d6m">◆</span></strong> 1.7</td>
 </tr>
 <tr class="odd">
 <td><strong>Σ</strong></td>
 <td><strong>output</strong></td>
-<td><strong>47.9</strong></td>
-<td><strong>31.0</strong></td>
-<td><strong>21.6</strong></td>
-<td><strong>11.3</strong></td>
+<td class="d6"><strong><span class="d6m">◆</span> 43.2</strong></td>
+<td class="d6"><strong><span class="d6m">◆</span> 25.0</strong></td>
+<td class="d6"><strong><span class="d6m">◆</span> 18.8</strong></td>
+<td class="d6"><strong><span class="d6m">◆</span> 9.6</strong></td>
 </tr>
 <tr class="even">
 <td colspan="6" class="d6"><strong><span class="d6m">◆</span> Own controllers, door elements</strong></td>
@@ -4483,14 +4483,14 @@ mark{background:transparent;color:inherit}
 <tr class="even">
 <td><strong>Σ</strong></td>
 <td><strong>six outputs + own controllers</strong></td>
-<td><strong>404</strong></td>
-<td><strong>150</strong></td>
-<td><strong>109</strong></td>
-<td><strong>54</strong></td>
+<td class="d6"><strong><span class="d6m">◆</span> 409</strong></td>
+<td class="d6"><strong><span class="d6m">◆</span> 130</strong></td>
+<td class="d6"><strong><span class="d6m">◆</span> 101</strong></td>
+<td class="d6"><strong><span class="d6m">◆</span> 50</strong></td>
 </tr>
 </tbody>
 </table>
-<p><em>Table 9.8 — Average electrical power of every zone at steady state (chamber 37 °C) in each room, planning model. Z10 includes the heat its wire puts on the EBB strip tiles. The rest of the installed power is reserve for warm-up and door recovery.</em></p>
+<p><em>Table 9.8 — Average electrical power of every zone at steady state (chamber 37 °C) in each room: planning model, except the flange legs (23 Dec runs with the new flange wire). Z10 includes the heat its wire puts on the EBB strip tiles. The rest of the installed power is reserve for warm-up and door recovery.</em></p>
 <h2 id="wire-layout-on-the-tub">9.6 Wire layout on the tub</h2>
 <p>Each zone's wire is laid out on the real tub CAD, flattened zone by zone, to five rules: (1) both ends of every run at one terminal, at the zone point nearest the front-left corner (electronics board); (2) at least 5 mm from every hole and CAD part, 2 mm from sheet edges, no crossing of a stiffener, and at least 10 mm in 3D from any other zone's wire; (3) uniform pitch, no two stretches closer than 0.85 × pitch, bends at least 10 mm radius, leads not crossing the wire; (4) coverage: less than 5 % of the zone farther from the wire than half the pitch that gives a 0.2 K dip in the 1 mm SS304 sheet, and the worst dip at most 0.6 K; (5) the zone resistance as specified. Coverage depends only on the line and its pitch, not on the wire grade, so the checks below hold for the wires of this build. The regrouping of 15 Dec changed no route: every layout below is the one to install, including Z8R as re-laid on 14 Dec and Z10 as moved on 15 Dec.</p>
 <p><img src="media/fig_f21639be46.png" style="width:6.69291in;height:6.00095in" /></p>
@@ -4785,19 +4785,30 @@ mark{background:transparent;color:inherit}
 <p><em>Fig. 9.23 — Edge bottom-left (EDL): two straight serpentine bands, 15 Ω/m × 2.55 m (the same 38.31 Ω as the 8 Ω/m spec). The floor wire (Z4) runs along its bottom strip, so the 8 Ω/m length no longer fitted at a 20 mm pitch. Output M6.</em></p>
 <p><img src="media/fig_e86d65c0d7.png" style="width:4.92126in;height:2.96504in" /></p>
 <p><em>Fig. 9.24 — Edge bottom-right (EDR): straight lanes, both leads brought down the right edge to the corner terminal. Output M6.</em></p>
-<p class="d6p"><strong><span class="d6m">◆</span></strong> <strong>Flange legs: wire on the strip only (Yose, 23 Dec).</strong> Seen from inside the tub, the wire lies only on the narrow strip against the front plate, never on the 35 mm wall and never on the outer side, where the enclosure panels touch the flange. Status: laid out from CAD for the 2.8 mm wire. Not simulated yet and not tried on a real flange yet.</p>
+<p class="d6p"><strong><span class="d6m">◆</span></strong> <strong>Flange legs: wire on the strip only (Yose, 23 Dec).</strong> Seen from inside the tub, the wire lies only on the narrow strip against the front plate, never on the 35 mm wall and never on the outer side, where the enclosure panels touch the flange. Status: laid out from CAD for the 2.8 mm wire and simulated at 18, 24 and 29 °C (results below). Not tried on a real flange yet.</p>
 <table>
 <tr><td>Zone</td><td>Where</td><td>Wire</td><td>Passes</td><td>Length</td><td>Resistance</td><td>At 48 V, 100 %</td></tr>
-<tr><td>Z7T</td><td>top leg, round the top-left corner, down to the upper edge of the gap in the left leg</td><td>15 Ω/m</td><td>4</td><td>2.92 m</td><td>43.7 Ω</td><td>40.7 W</td></tr>
-<tr><td>Z7L</td><td>left leg, from the lower edge of the gap to the bottom</td><td>5 Ω/m</td><td>2</td><td>1.20 m</td><td>6.0 Ω</td><td>5.6 W, in series with Z7T</td></tr>
+<tr><td>Z7T</td><td>top leg, round the top-left corner, down to the upper edge of the gap in the left leg</td><td>15 Ω/m</td><td>4</td><td>2.92 m</td><td>43.7 Ω</td><td>35.4 W</td></tr>
+<tr><td>Z7L</td><td>left leg, from the lower edge of the gap to the bottom</td><td>8 Ω/m</td><td>2</td><td>1.20 m</td><td>9.6 Ω</td><td>7.8 W, in series with Z7T (53.3 Ω, 0.90 A together)</td></tr>
 <tr><td>Z7R</td><td>right leg</td><td>15 Ω/m</td><td>4</td><td>3.19 m</td><td>47.8 Ω</td><td>48.2 W</td></tr>
 <tr><td>Z7B</td><td>bottom leg</td><td>15 Ω/m</td><td>4</td><td>2.38 m</td><td>35.6 Ω</td><td>64.7 W (27.2 W/m, limit 27.5)</td></tr>
 </table>
 <p class="d6p"><strong>How to lay it.</strong></p>
-<ol><li>Use the 2.8 mm wire. The straight passes are about 0.9 mm apart, so a thicker wire may not fit.</li><li>Clean the strip. Mark three lines on it, 1.7, 5.4 and 9.1 mm from the 35 mm wall, and a fourth on the front plate beside it, at 13.2 mm. The gasket starts at 15.5 mm. For Z7L mark two lines only, 3 and 8.5 mm from the wall.</li><li>Try the wire at the top-left hinge screw first: the clearance there is only about 0.2 mm in CAD.</li><li>Z7T: start on line 2 at the upper edge of the gap, go round the corner and along the top to the right corner, turn, and come back on line 1. Turn round the wire start to line 4, go to the right corner again, turn, and finish on line 3 beside the start.</li><li>Z7R and Z7B: the same pattern. Z7R starts at the bottom and turns in the top-right corner. Z7B starts about 45 mm from the left end, clear of the hinge screw, and turns in the bottom-right corner.</li><li>Z7L: start at the lower edge of the gap, go down, turn above the bottom-left hinge screws, and come back.</li><li>Make the far turns in the wide rounded corners, about 4.3 mm radius. Leave the 95 mm gap free: the door interlock sits there.</li><li>Lift the cold leads off the strip towards the tub. Tape the wire down and check each resistance against the table.</li></ol>
-<p><img src="media/fig_z7_strip4.png" style="width:6.6in" /></p>
-<p><em>Fig. 9.25 — <strong><span class="d6m">◆</span></strong> Flange legs with the wire on the strip only: (A) top-left corner, (B) far turns in the top-right corner, (C) cut at a PEEK connector.</em></p>
-<p class="d6p"><strong>Not carried over.</strong> The simulation results in 9.5 and 9.9 used the earlier wire on the 35 mm wall, with Z7L over the whole left leg. Chapter 7 (11-MOSFET build) is unchanged.</p>
+<ol><li>Use the 2.8 mm wire. The straight passes are about 0.9 mm apart, so a thicker wire may not fit.</li><li>Clean the strip. Mark three lines on it, 1.7, 5.4 and 9.1 mm from the 35 mm wall, and a fourth on the front plate beside it, at 13.2 mm. The gasket starts at 15.5 mm. For Z7L mark two lines only, 3 and 8.5 mm from the wall.</li><li>Try the wire at the top-left hinge screw first: the clearance there is only about 0.2 mm in CAD.</li><li>Z7T: start on line 2 at the upper edge of the gap, go round the corner and along the top to the right corner, turn, and come back on line 1. Turn round the wire start to line 4, go to the right corner again, turn, and finish on line 3 beside the start.</li><li>Z7R and Z7B: the same pattern. Z7R starts at the bottom and turns in the top-right corner. Z7B starts about 45 mm from the left end, clear of the hinge screw, and turns in the bottom-right corner.</li><li>Z7L: use the 8 Ω/m wire. Start at the lower edge of the gap, go down, turn above the bottom-left hinge screws, and come back.</li><li>Make the far turns in the wide rounded corners, about 4.3 mm radius. Leave the 95 mm gap free: the door interlock sits there.</li><li>Lift the cold leads off the strip towards the tub. Tape the wire down and check each resistance against the table.</li></ol>
+<p><img src="media/fig_z7_full.png" style="width:6.6in" /></p>
+<p><em>Fig. 9.25a — <strong><span class="d6m">◆</span></strong> Flange legs, the whole wire, with the old and new wire values and the simulation results.</em></p>
+<p><img src="media/fig_z7_zooms.png" style="width:6.6in" /></p>
+<p><em>Fig. 9.25b — <strong><span class="d6m">◆</span></strong> Flange legs, zooms: (A) top-left corner, (B) the gap in the left leg, (C) top-right corner, (D) bottom-right corner, (E) bottom-left corner, (F) cut through the strip.</em></p>
+<p class="d6p"><strong>Dew point and overheating check (23 Dec).</strong> Full Elmer runs with the calibrated model of 9.12, door at 36.5 °C with the side wall wire Z8S.</p>
+<table>
+<tr><td>Room</td><td>Lowest margin (0.6 K required)</td><td>Big glass door</td><td>Hottest flange metal</td><td>Hottest wire core, taped (estimate)</td></tr>
+<tr><td>18 °C</td><td>+0.75 K</td><td>+0.89 K</td><td>51 °C</td><td>75 °C</td></tr>
+<tr><td>24 °C</td><td>+0.87 K</td><td>+0.87 K</td><td>44 °C</td><td>61 °C</td></tr>
+<tr><td>29 °C</td><td>+0.88 K</td><td>+0.88 K</td><td>41 °C</td><td>48 °C</td></tr>
+</table>
+<p class="d6p">With 5 Ω/m wire in Z7L the glass margin at 18 °C was only +0.30 K, so Z7L is now 8 Ω/m. The wire is rated to 200 °C (Yose), so the estimated 75 °C leaves a wide margin. Even with the Z7B output stuck at 100 %, the taped wire core stays at about 160 °C (estimate).</p>
+<p class="d6p"><strong>Flange sensors.</strong> Put each sensor on the 35 mm wall, on the insulation side, 20 mm behind the front plate and not touching the wire: top and bottom 322 mm from the left end of the flange, right 453 mm above the bottom end. The left leg has no sensor. The set points in 9.5 belong to these places.</p>
+<p class="d6p"><strong>Not carried over.</strong> The results and flange set points in 9.9 to 9.11 are from the earlier wire on the 35 mm wall. Chapter 7 (11-MOSFET build) is unchanged.</p>
 <h2 id="installation-jigs-1">9.7 Installation jigs</h2>
 <p class="d6p"><mark><strong><span class="d6m">◆</span></strong> Four jigs have their own 6-MOSFET version: Z3, Z4, EDF and Z6 (part number INCV6-HJ-&lt;zone&gt;-AL13-6M). Their laser cut is the same as the shared jig, entity by entity (outline, windows, slots, bending marks, bend table); only the engraving differs: the part number and the wire line, which gives this build's wire and the zone resistance the installer checks (Z3 174.41 Ω, Z4 78.57 Ω, EDF 11.70 Ω, Z6F 28.37 Ω; Z3: 15 Ω/m, two runs in series; the Z6 and Z6B pieces carry the plate loop Z6F since 15 Dec). On these four the engraving is also clean: every engraved text on the metal, at least 2 mm from the edge and 1 mm from every slot, window, hole, bending mark and other engraving, and off the bend bands. Files: docs/jigs_al_6mos in the private repository. The other 18 jig cuts are shared with the 11-MOSFET build as they are.</mark></p>
 <p>Each wall zone has one marking jig, laser cut from 1.3 mm aluminium to the laser &amp; bending SOP (ME-SOP-002-003). It drops over the parts on the skin through windows, is set on the tub by what is already there, and carries the wire line as dashed slots: mark through the slots, lift the jig off, lay the wire on the line. The 15 Ω/m wire goes in the same 1.6 mm slots as the other grades. 9 jigs are flat (Z2, Z3, Z4C, Z4D, Z5, Z8, Z8R, ELF, EDF); the others sit across a corner of the tub and are bent on the press brake after the laser (Z6 is in two pieces, Z6 and Z6B). The laser files (DXF), the bend table and the radius check jigs are in the private simulation repository, docs/jigs_al, with a README; they are not published here.</p>
@@ -5360,8 +5371,8 @@ mark{background:transparent;color:inherit}
 <h2 id="for-the-electronics-team">9.8 For the electronics team</h2>
 <ul>
 <li class="d6p"><p><mark><strong><span class="d6m">◆</span></strong> Six heater outputs at 48 V on the board, wall zones only. Current per output at full power: M1 0.77 A, M2 1.28 A, M3 0.58 A, M4 0.41 A, M5 0.28 A, M6 0.36 A; 3.7 A for all six. No output above 1.28 A. Each output drives one series string; the series joins are made at the controller terminals.</mark></p></li>
-<li class="d6p"><p><mark><strong><span class="d6m">◆</span></strong> Own controllers, off the board, each at 48 V with its own sensor: door panel (Z8 + Z8R, 0.58 A), autoport tunnel wrap (Z6, 0.42 A), bottom leg (Z7B, 1.35 A), right leg (Z7R, 1.00 A), top + left leg (Z7T + Z7L, 0.97 A); Z11 and Z12, two 15 W elements (153.6 Ω, 0.31 A), door sensors at 36.0 °C. No series resistor.</mark></p></li>
-<li class="d6p"><p><mark><strong><span class="d6m">◆</span></strong> Sensors for the board: sensor_1 (chamber air) for M3 and M4, and a room-temperature reading for the M1, M2, M5 schedules and the M4/M3 ratio. The flange-leg controllers need the same room reading for their set point (44.7 − 0.66 × (room − 18) °C).</mark></p></li>
+<li class="d6p"><p><mark><strong><span class="d6m">◆</span></strong> Own controllers, off the board, each at 48 V with its own sensor: door panel (Z8 + Z8R, 0.58 A), autoport tunnel wrap (Z6, 0.42 A), bottom leg (Z7B, 1.35 A), right leg (Z7R, 1.00 A), top + left leg (Z7T + Z7L, 0.90 A); Z11 and Z12, two 15 W elements (153.6 Ω, 0.31 A), door sensors at 36.0 °C. No series resistor.</mark></p></li>
+<li class="d6p"><p><mark><strong><span class="d6m">◆</span></strong> Sensors for the board: sensor_1 (chamber air) for M3 and M4, and a room-temperature reading for the M1, M2, M5 schedules and the M4/M3 ratio. The flange-leg controllers need the same room reading for their set points (Table 9.7).</mark></p></li>
 <li class="d6p"><p><mark><strong><span class="d6m">◆</span></strong> M6 (left wall and bottom edges) is normally off but wired, so it can be turned on if the electronics compartment gets a fan.</mark></p></li>
 <li><p>One fuse and one current measurement per output: a broken string shows as zero current on its output.</p></li>
 <li><p>Loop alarm when an output sits at 100 % with its sensor below set point; over-temperature cut-out on the flange and the door panel.</p></li>
@@ -5809,7 +5820,7 @@ mark{background:transparent;color:inherit}
 <li class="d6p"><p><mark><strong><span class="d6m">◆</span> Front PEEK posts #3 and #7.</strong> Mesh 27 has them at 3.1 and 2.3 cm³ against 9.3 cm³ in CAD (front-left bottom and top). Their corners are likely a little colder than the runs show; to be rebuilt from CAD in the next mesh.</mark></p></li>
 </ul>
 <h2 id="door-side-wall-wire-z8s"><strong>9.12 <span class="d6m">◆</span></strong> Door side wall wire (Z8S)</h2>
-<p class="d6p"><mark><strong><span class="d6m">◆</span></strong> Added 23 Dec (Yose). A new zone, Z8S, heats the four narrow side walls of the door inner panel (INC1065GR). In the simulation of an 18 °C room, the coldest glass is only 0.2 K above the dew point with the face wires Z8 + Z8R alone at full power, and 0.96 K above it with Z8S. Status: simulated, not yet built or measured.</mark></p>
+<p class="d6p"><mark><strong><span class="d6m">◆</span></strong> Added 23 Dec (Yose). A new zone, Z8S, heats the four narrow side walls of the door inner panel (INC1065GR). In the simulation of an 18 °C room, the coldest glass is only 0.2 K above the dew point with the face wires Z8 + Z8R alone at full power, and 0.96 K above it with Z8S (both with the earlier flange wire). Status: simulated, not yet built or measured.</mark></p>
 <p class="d6p"><strong>Zone and wire.</strong> One lane of wire, once around the outside of the four side walls, in the middle of their depth.</p>
 <table>
 <tr><td>Item</td><td>Z8S, door inner panel side walls</td></tr>
@@ -5836,12 +5847,12 @@ mark{background:transparent;color:inherit}
 <p class="d6p"><strong>Sensor and set point.</strong> Door sensor on the left side wall (the side next to the small door), about 790 mm above the bottom edge of the panel, near the chamber-side edge of the wall. Set point 36.5 °C in every room. This is the position used in the simulation. If the real sensor sits elsewhere, the door power changes.</p>
 <p class="d6p"><strong>Simulation check.</strong> Full Elmer runs with the model calibrated on 23 Dec to the measured back wall (36 °C at the back, 23 °C room). This is a newer model than the one behind section 9.9, so the two sets of margins cannot be compared directly.</p>
 <table>
-<tr><td>Room</td><td>Flange set point</td><td>Coldest glass</td><td>Coldest wall, pan or port door</td><td>Door power</td><td>Hottest side wall</td></tr>
-<tr><td>18 °C</td><td>41 °C</td><td>+0.96 K</td><td>+0.73 K</td><td>41 W</td><td>52 °C</td></tr>
-<tr><td>24 °C</td><td>40 °C</td><td>+1.16 K</td><td>+0.85 K</td><td>27 W</td><td>47 °C</td></tr>
-<tr><td>29 °C</td><td>38 °C</td><td>+1.22 K</td><td>+0.79 K</td><td>16 W</td><td>42 °C</td></tr>
-<tr><td>18 °C, leakier door</td><td>41 °C</td><td>+0.81 K</td><td>+0.77 K</td><td>76 W (100 %)</td><td>50 °C</td></tr>
+<tr><td>Room</td><td>Flange set point, top + left / right / bottom</td><td>Coldest glass</td><td>Coldest wall, pan or port door</td><td>Door power</td><td>Hottest side wall</td></tr>
+<tr><td>18 °C</td><td>35 / 38 / 39 °C</td><td>+0.75 K</td><td>+0.76 K</td><td>29 W</td><td>44 °C</td></tr>
+<tr><td>24 °C</td><td>35 / 37 / 38 °C</td><td>+0.87 K</td><td>+0.90 K</td><td>19 W</td><td>42 °C</td></tr>
+<tr><td>29 °C</td><td>35 / 36.5 / 36.5 °C</td><td>+0.88 K</td><td>+0.91 K</td><td>10 W</td><td>39 °C</td></tr>
+<tr><td>18 °C, leakier door (earlier flange wire)</td><td>41 °C</td><td>+0.81 K</td><td>+0.77 K</td><td>76 W (100 %)</td><td>50 °C</td></tr>
 </table>
-<p><em>Margin = coldest surface minus the dew point at 90 %RH and the air temperature of that run (37.2–37.3 °C); 0.6 K is required. Door power and temperatures are read from runs whose loops are within about 1 K of their set points, except the leakier door, whose sensor reaches only 34.8 °C. Energy balance of the first three runs within 2 %. The 18 °C run was confirmed with a second pass.</em></p>
+<p><em>Margin = coldest surface minus the dew point at 90 %RH and the air temperature of that run; 0.6 K is required. The first three runs have the new flange wire on the strip (9.6), air at 36.9–37.0 °C, every loop within 0.6 K of its set point and an energy balance within 2.1 %. The leakier door is an earlier run, whose door sensor reaches only 34.8 °C.</em></p>
 <p class="d6p"><strong>Still open.</strong> (1) The real door may lose more heat than the model: its sensor reads 28 °C in an 18 °C room at full power, and even the leakier door model reads about 1.5 K warmer. (2) Confirm on one door: glass edge in an 18 °C room, at the bottom corners and the small glass door, at least 35.7 °C with the air at 37 °C.</p>
 </main></div></body></html>
