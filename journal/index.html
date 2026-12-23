@@ -2843,7 +2843,7 @@ mark{background:transparent;color:inherit}
 </tr>
 <tr class="odd">
 <td>Installed power</td>
-<td class="d6"><strong><span class="d6m">◆</span></strong> 176 W on the six outputs at 100 %, 3.66 A, no output above 1.28 A; 229 W on the own controllers at 48 V (flange legs, door panel, tunnel wrap, 2 × 15 W door elements); bottom pan separate</td>
+<td class="d6"><strong><span class="d6m">◆</span></strong> 176 W on the six outputs at 100 %, 3.66 A, no output above 1.28 A; 237 W on the own controllers at 48 V (flange legs, door panel, tunnel wrap, 2 × 15 W door elements); bottom pan separate</td>
 </tr>
 <tr class="even">
 <td>Power drawn</td>
@@ -3104,7 +3104,7 @@ mark{background:transparent;color:inherit}
 <li class="d6p"><p><mark><strong><span class="d6m">◆</span> Air loop on two outputs.</strong> M3 (top + sides) and M4 (floor) both follow sensor_1: the controller drives M4 at a room-scheduled ratio of M3's duty (0.94 / 1.03 / 0.00 at 18 / 22 / 28 °C; 0 = M4 off), so the floor and the top get their share in every room.</mark></p></li>
 <li class="d6p"><p><mark><strong><span class="d6m">◆</span> Right wall Z3.</strong> The same route and jig, laid with 15 Ω/m instead of 8 Ω/m, and its two runs joined in series at the controller instead of in parallel: 174.4 Ω, alone on M5.</mark></p></li>
 <li class="d6p"><p><mark><strong><span class="d6m">◆</span> Left wall and bottom edges (Z2, EDR, EDL).</strong> On M6, 134.9 Ω, 17.1 W at full output. The planning model leaves M6 off in every room: the left compartment (electronics 30 W estimated, vaporizer 13.1 W) keeps the left wall warm. The wire stays installed and connected so M6 can be turned on if the electronics compartment gets a fan.</mark></p></li>
-<li class="d6p"><p><mark><strong><span class="d6m">◆</span> Flange legs and door panel: own controllers.</strong> Each on its own 48 V controller with its own sensor: bottom leg Z7B (1.21 A), right leg Z7R (0.93 A), top leg Z7T with the left leg Z7L in series (1.00 A; Z7L is 2 passes of 5 Ω/m, 8.5 Ω), door panel Z8 + Z8R in series (0.58 A).</mark></p></li>
+<li class="d6p"><p><mark><strong><span class="d6m">◆</span> Flange legs and door panel: own controllers.</strong> Each on its own 48 V controller with its own sensor: bottom leg Z7B (1.35 A), right leg Z7R (1.00 A), top leg Z7T with the left leg Z7L in series (0.97 A; Z7L is 2 passes of 5 Ω/m, 6.0 Ω), door panel Z8 + Z8R in series (0.58 A).</mark></p></li>
 <li class="d6p"><p><mark><strong><span class="d6m">◆</span> Autoport tunnel wrap Z6 (Yose 15 Dec).</strong> Kept as on the earlier machine (Yose 15 Dec): wire wrapped round both autoport tunnels, on its own controller and tunnel sensor, no jig. 15 Ω/m × 7.68 m: after the 0.10 m link between the tunnels (through the back neck of the Z6F loop) and two 0.15 m ends off the sleeve tips to the cable, 3.64 m per tunnel, about 5.3 turns (one turn ≈ 680 mm on the 150 × 239 mm tunnel) at about 8 mm pitch, from 5 mm off the flange plate to the tip. Total 7.68 m, 115.2 Ω, 20.0 W and 0.42 A at 48 V, 2.6 W/m. Cut the wire to length and measure the resistance; check one turn on the real tunnel before cutting.</mark></p></li>
 <li class="d6p"><p><mark><strong><span class="d6m">◆</span> Autoport plate loop Z6F.</strong> The figure-8 round both ports on the flange plate, the line of the Z6 / Z6B jigs without the sleeve rings: 15 Ω/m × 1.891 m, 28.37 Ω, in series with Z4 and EDF on M4.</mark></p></li>
 <li class="d6p"><p><mark><strong><span class="d6m">◆</span> Autoport door elements.</strong> Z11 and Z12: 15 W elements (153.6 Ω at 48 V), each with its own controller and its own door sensor, held at 36.0 °C. No series resistor.</mark></p></li>
@@ -3219,31 +3219,31 @@ mark{background:transparent;color:inherit}
 <td>20.0</td>
 <td class="d6"><strong><span class="d6m">◆</span></strong> own controller</td>
 </tr>
-<tr class="odd">
+<tr>
 <td class="d6"><strong><span class="d6m">◆</span></strong> leg B</td>
 <td class="d6"><strong><span class="d6m">◆</span></strong> bottom leg</td>
 <td>Z7B</td>
-<td>39.6</td>
-<td>1.212</td>
-<td>58.2</td>
+<td class="d6"><strong><span class="d6m">◆</span></strong> 35.6</td>
+<td class="d6"><strong><span class="d6m">◆</span></strong> 1.348</td>
+<td class="d6"><strong><span class="d6m">◆</span></strong> 64.7</td>
 <td class="d6"><strong><span class="d6m">◆</span></strong> own controller</td>
 </tr>
-<tr class="even">
+<tr>
 <td class="d6"><strong><span class="d6m">◆</span></strong> leg R</td>
 <td class="d6"><strong><span class="d6m">◆</span></strong> right leg</td>
 <td>Z7R</td>
-<td>51.6</td>
-<td>0.930</td>
-<td>44.7</td>
+<td class="d6"><strong><span class="d6m">◆</span></strong> 47.8</td>
+<td class="d6"><strong><span class="d6m">◆</span></strong> 1.004</td>
+<td class="d6"><strong><span class="d6m">◆</span></strong> 48.2</td>
 <td class="d6"><strong><span class="d6m">◆</span></strong> own controller</td>
 </tr>
-<tr class="odd">
+<tr>
 <td class="d6"><strong><span class="d6m">◆</span></strong> leg T</td>
 <td class="d6"><strong><span class="d6m">◆</span></strong> top + left leg</td>
 <td>Z7T + Z7L</td>
-<td>48.1</td>
-<td>0.998</td>
-<td>47.9</td>
+<td class="d6"><strong><span class="d6m">◆</span></strong> 49.7</td>
+<td class="d6"><strong><span class="d6m">◆</span></strong> 0.965</td>
+<td class="d6"><strong><span class="d6m">◆</span></strong> 46.3</td>
 <td class="d6"><strong><span class="d6m">◆</span></strong> own controller</td>
 </tr>
 </tbody>
@@ -3470,53 +3470,53 @@ mark{background:transparent;color:inherit}
 <td>ELF</td>
 <td></td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Z7B</td>
 <td>leg B</td>
 <td>15 Ω/m</td>
 <td>1</td>
-<td>2.640</td>
-<td>2.640</td>
-<td>39.60</td>
-<td>58.2</td>
-<td>none (wrapped on the leg return)</td>
-<td>4 passes × 0.66 m along the leg return</td>
+<td class="d6"><strong><span class="d6m">◆</span></strong> 2.380</td>
+<td class="d6"><strong><span class="d6m">◆</span></strong> 2.380</td>
+<td class="d6"><strong><span class="d6m">◆</span></strong> 35.6</td>
+<td class="d6"><strong><span class="d6m">◆</span></strong> 64.7</td>
+<td class="d6"><strong><span class="d6m">◆</span></strong> none (laid by hand, 9.6)</td>
+<td class="d6"><strong><span class="d6m">◆</span></strong> 4 passes on the strip, 9.6; 2.8 mm wire</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Z7R</td>
 <td>leg R</td>
 <td>15 Ω/m</td>
 <td>1</td>
-<td>3.440</td>
-<td>3.440</td>
-<td>51.60</td>
-<td>44.6</td>
-<td>none (wrapped on the leg return)</td>
-<td>4 passes × 0.86 m along the leg return</td>
+<td class="d6"><strong><span class="d6m">◆</span></strong> 3.190</td>
+<td class="d6"><strong><span class="d6m">◆</span></strong> 3.190</td>
+<td class="d6"><strong><span class="d6m">◆</span></strong> 47.8</td>
+<td class="d6"><strong><span class="d6m">◆</span></strong> 48.2</td>
+<td class="d6"><strong><span class="d6m">◆</span></strong> none (laid by hand, 9.6)</td>
+<td class="d6"><strong><span class="d6m">◆</span></strong> 4 passes on the strip, 9.6; 2.8 mm wire</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Z7T</td>
 <td>leg T</td>
 <td>15 Ω/m</td>
 <td>1</td>
-<td>2.640</td>
-<td>2.640</td>
-<td>39.60</td>
-<td>39.4</td>
-<td>none (wrapped on the leg return)</td>
-<td>4 passes × 0.66 m along the leg return</td>
+<td class="d6"><strong><span class="d6m">◆</span></strong> 2.920</td>
+<td class="d6"><strong><span class="d6m">◆</span></strong> 2.920</td>
+<td class="d6"><strong><span class="d6m">◆</span></strong> 43.7</td>
+<td class="d6"><strong><span class="d6m">◆</span></strong> 40.7</td>
+<td class="d6"><strong><span class="d6m">◆</span></strong> none (laid by hand, 9.6)</td>
+<td class="d6"><strong><span class="d6m">◆</span></strong> 4 passes on the strip, 9.6; 2.8 mm wire</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Z7L</td>
 <td>leg T</td>
 <td>5 Ω/m</td>
 <td>1</td>
-<td>1.700</td>
-<td>1.700</td>
-<td>8.50</td>
-<td>8.5</td>
-<td>none (wrapped on the leg return)</td>
-<td>2 passes × 0.85 m along the leg return</td>
+<td class="d6"><strong><span class="d6m">◆</span></strong> 1.200</td>
+<td class="d6"><strong><span class="d6m">◆</span></strong> 1.200</td>
+<td class="d6"><strong><span class="d6m">◆</span></strong> 6.0</td>
+<td class="d6"><strong><span class="d6m">◆</span></strong> 5.6</td>
+<td class="d6"><strong><span class="d6m">◆</span></strong> none (laid by hand, 9.6)</td>
+<td class="d6"><strong><span class="d6m">◆</span></strong> 2 passes on the strip, 9.6; 2.8 mm wire</td>
 </tr>
 <tr class="odd">
 <td>Z11</td>
@@ -3890,65 +3890,65 @@ mark{background:transparent;color:inherit}
 <td>2.60</td>
 </tr>
 <tr class="even">
-<td colspan="11" class="d6"><strong><span class="d6m">◆</span> leg B · bottom leg — 39.6 Ω · 1.212 A · 58.2 W at 100 %</strong></td>
+<td colspan="11" class="d6"><strong><span class="d6m">◆</span> leg B · bottom leg — 35.6 Ω · 1.348 A · 64.7 W at 100 %</strong></td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Z7B</td>
-<td>Front flange return, bottom leg</td>
-<td>660 × 31</td>
+<td class="d6"><strong><span class="d6m">◆</span></strong> Front flange strip, bottom leg</td>
+<td class="d6"><strong><span class="d6m">◆</span></strong> 660 × 15.5</td>
 <td>15</td>
 <td>4 passes (series)</td>
-<td>0.66</td>
-<td>2.64</td>
+<td class="d6"><strong><span class="d6m">◆</span></strong> see 9.6</td>
+<td class="d6"><strong><span class="d6m">◆</span></strong> 2.38</td>
 <td></td>
-<td>39.60</td>
-<td>58.18</td>
-<td>22.04</td>
+<td class="d6"><strong><span class="d6m">◆</span></strong> 35.6</td>
+<td class="d6"><strong><span class="d6m">◆</span></strong> 64.7</td>
+<td class="d6"><strong><span class="d6m">◆</span></strong> 27.2</td>
 </tr>
 <tr class="even">
-<td colspan="11" class="d6"><strong><span class="d6m">◆</span> leg R · right leg — 51.6 Ω · 0.930 A · 44.7 W at 100 %</strong></td>
+<td colspan="11" class="d6"><strong><span class="d6m">◆</span> leg R · right leg — 47.8 Ω · 1.004 A · 48.2 W at 100 %</strong></td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Z7R</td>
-<td>Front flange return, right leg</td>
-<td>860 × 31</td>
+<td class="d6"><strong><span class="d6m">◆</span></strong> Front flange strip, right leg</td>
+<td class="d6"><strong><span class="d6m">◆</span></strong> 860 × 15.5</td>
 <td>15</td>
 <td>4 passes (series)</td>
-<td>0.86</td>
-<td>3.44</td>
+<td class="d6"><strong><span class="d6m">◆</span></strong> see 9.6</td>
+<td class="d6"><strong><span class="d6m">◆</span></strong> 3.19</td>
 <td></td>
-<td>51.60</td>
-<td>44.65</td>
-<td>12.98</td>
+<td class="d6"><strong><span class="d6m">◆</span></strong> 47.8</td>
+<td class="d6"><strong><span class="d6m">◆</span></strong> 48.2</td>
+<td class="d6"><strong><span class="d6m">◆</span></strong> 15.1</td>
 </tr>
 <tr class="even">
-<td colspan="11" class="d6"><strong><span class="d6m">◆</span> leg T · top + left leg — 48.1 Ω · 0.998 A · 47.9 W at 100 %</strong></td>
+<td colspan="11" class="d6"><strong><span class="d6m">◆</span> leg T · top + left leg — 49.7 Ω · 0.965 A · 46.3 W at 100 %</strong></td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Z7T</td>
-<td>Front flange return, top leg</td>
-<td>660 × 31</td>
+<td class="d6"><strong><span class="d6m">◆</span></strong> Front flange strip, top leg + top-left corner</td>
+<td class="d6"><strong><span class="d6m">◆</span></strong> 660 + 140 × 15.5</td>
 <td>15</td>
 <td>4 passes (series)</td>
-<td>0.66</td>
-<td>2.64</td>
+<td class="d6"><strong><span class="d6m">◆</span></strong> see 9.6</td>
+<td class="d6"><strong><span class="d6m">◆</span></strong> 2.92</td>
 <td></td>
-<td>39.60</td>
-<td>39.44</td>
-<td>14.94</td>
+<td class="d6"><strong><span class="d6m">◆</span></strong> 43.7</td>
+<td class="d6"><strong><span class="d6m">◆</span></strong> 40.7</td>
+<td class="d6"><strong><span class="d6m">◆</span></strong> 14.0</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Z7L</td>
-<td>Front flange return, left leg</td>
-<td>860 × 28</td>
+<td class="d6"><strong><span class="d6m">◆</span></strong> Front flange strip, left leg below the gap</td>
+<td class="d6"><strong><span class="d6m">◆</span></strong> 625 × 11</td>
 <td class="d6"><strong><span class="d6m">◆</span></strong> 5</td>
 <td class="d6"><strong><span class="d6m">◆</span></strong> 2 passes (series)</td>
-<td class="d6"><strong><span class="d6m">◆</span></strong> 0.85</td>
-<td class="d6"><strong><span class="d6m">◆</span></strong> 1.70</td>
+<td class="d6"><strong><span class="d6m">◆</span></strong> see 9.6</td>
+<td class="d6"><strong><span class="d6m">◆</span></strong> 1.20</td>
 <td></td>
-<td class="d6"><strong><span class="d6m">◆</span></strong> 8.50</td>
-<td>8.46</td>
-<td>4.98</td>
+<td class="d6"><strong><span class="d6m">◆</span></strong> 6.0</td>
+<td class="d6"><strong><span class="d6m">◆</span></strong> 5.6</td>
+<td class="d6"><strong><span class="d6m">◆</span></strong> 4.7</td>
 </tr>
 <tr class="odd">
 <td colspan="11" class="d6"><strong><span class="d6m">◆</span> Own controllers — one 15 W element each, door sensor at 36.0 °C</strong></td>
@@ -3981,7 +3981,7 @@ mark{background:transparent;color:inherit}
 </tr>
 </tbody>
 </table>
-<p><em>Table 9.5 — Wire to install on the tub, grouped by output or own controller. Runs = parallel runs of the zone's wire (Z3: its two runs in series; flange legs: passes along the leg return, in series). W at 100 % = the zone's power with its output at 100 % duty at 48 V. Wire loading stays below the 27.5 W/m limit (highest: bottom flange leg, 22 W/m).</em></p>
+<p><em>Table 9.5 — Wire to install on the tub, grouped by output or own controller. Runs = parallel runs of the zone's wire (Z3: its two runs in series; flange legs: passes along the leg return, in series). W at 100 % = the zone's power with its output at 100 % duty at 48 V. Wire loading stays below the 27.5 W/m limit (highest: bottom flange leg, 27.2 W/m).</em></p>
 <table>
 <colgroup>
 <col style="width: 22%" />
@@ -4785,10 +4785,19 @@ mark{background:transparent;color:inherit}
 <p><em>Fig. 9.23 — Edge bottom-left (EDL): two straight serpentine bands, 15 Ω/m × 2.55 m (the same 38.31 Ω as the 8 Ω/m spec). The floor wire (Z4) runs along its bottom strip, so the 8 Ω/m length no longer fitted at a 20 mm pitch. Output M6.</em></p>
 <p><img src="media/fig_e86d65c0d7.png" style="width:4.92126in;height:2.96504in" /></p>
 <p><em>Fig. 9.24 — Edge bottom-right (EDR): straight lanes, both leads brought down the right edge to the corner terminal. Output M6.</em></p>
-<p>Flange legs. The gasket and door sit on the flange returns, so the legs are wrapped, not routed: lengthwise passes along each return, both ends at one end of the leg. Top, bottom and right legs: 4 passes of 15 Ω/m at about 9.7 mm pitch (2.64 m, 39.6 Ω on the 660 mm top and bottom legs; 3.44 m, 51.6 Ω on the 861 mm side leg). The U-turns at the leg ends are about 5 mm radius.</p>
-<p class="d6p"><mark><strong><span class="d6m">◆</span></strong> Left leg (Z7L): 2 passes of 5 Ω/m, 1.70 m, 8.5 Ω (11 MOSFET: 4 passes of 15 Ω/m). Placement (confirmed): the two passes at a quarter and three quarters of the return's width, so the heat spreads over the return.</mark></p>
-<p><img src="media/fig_1e8365682a.png" style="width:5.90551in;height:2.08964in" /></p>
-<p><em>Fig. 9.25 — Flange leg return with 4 passes, to scale (top, bottom and right legs): the passes fit only with tight U-turns.</em></p>
+<p class="d6p"><strong><span class="d6m">◆</span></strong> <strong>Flange legs: wire on the strip only (Yose, 23 Dec).</strong> Seen from inside the tub, the wire lies only on the narrow strip against the front plate, never on the 35 mm wall and never on the outer side, where the enclosure panels touch the flange. Status: laid out from CAD for the 2.8 mm wire. Not simulated yet and not tried on a real flange yet.</p>
+<table>
+<tr><td>Zone</td><td>Where</td><td>Wire</td><td>Passes</td><td>Length</td><td>Resistance</td><td>At 48 V, 100 %</td></tr>
+<tr><td>Z7T</td><td>top leg, round the top-left corner, down to the upper edge of the gap in the left leg</td><td>15 Ω/m</td><td>4</td><td>2.92 m</td><td>43.7 Ω</td><td>40.7 W</td></tr>
+<tr><td>Z7L</td><td>left leg, from the lower edge of the gap to the bottom</td><td>5 Ω/m</td><td>2</td><td>1.20 m</td><td>6.0 Ω</td><td>5.6 W, in series with Z7T</td></tr>
+<tr><td>Z7R</td><td>right leg</td><td>15 Ω/m</td><td>4</td><td>3.19 m</td><td>47.8 Ω</td><td>48.2 W</td></tr>
+<tr><td>Z7B</td><td>bottom leg</td><td>15 Ω/m</td><td>4</td><td>2.38 m</td><td>35.6 Ω</td><td>64.7 W (27.2 W/m, limit 27.5)</td></tr>
+</table>
+<p class="d6p"><strong>How to lay it.</strong></p>
+<ol><li>Use the 2.8 mm wire. The straight passes are about 0.9 mm apart, so a thicker wire may not fit.</li><li>Clean the strip. Mark three lines on it, 1.7, 5.4 and 9.1 mm from the 35 mm wall, and a fourth on the front plate beside it, at 13.2 mm. The gasket starts at 15.5 mm. For Z7L mark two lines only, 3 and 8.5 mm from the wall.</li><li>Try the wire at the top-left hinge screw first: the clearance there is only about 0.2 mm in CAD.</li><li>Z7T: start on line 2 at the upper edge of the gap, go round the corner and along the top to the right corner, turn, and come back on line 1. Turn round the wire start to line 4, go to the right corner again, turn, and finish on line 3 beside the start.</li><li>Z7R and Z7B: the same pattern. Z7R starts at the bottom and turns in the top-right corner. Z7B starts about 45 mm from the left end, clear of the hinge screw, and turns in the bottom-right corner.</li><li>Z7L: start at the lower edge of the gap, go down, turn above the bottom-left hinge screws, and come back.</li><li>Make the far turns in the wide rounded corners, about 4.3 mm radius. Leave the 95 mm gap free: the door interlock sits there.</li><li>Lift the cold leads off the strip towards the tub. Tape the wire down and check each resistance against the table.</li></ol>
+<p><img src="media/fig_z7_strip4.png" style="width:6.6in" /></p>
+<p><em>Fig. 9.25 — <strong><span class="d6m">◆</span></strong> Flange legs with the wire on the strip only: (A) top-left corner, (B) far turns in the top-right corner, (C) cut at a PEEK connector.</em></p>
+<p class="d6p"><strong>Not carried over.</strong> The simulation results in 9.5 and 9.9 used the earlier wire on the 35 mm wall, with Z7L over the whole left leg. Chapter 7 (11-MOSFET build) is unchanged.</p>
 <h2 id="installation-jigs-1">9.7 Installation jigs</h2>
 <p class="d6p"><mark><strong><span class="d6m">◆</span></strong> Four jigs have their own 6-MOSFET version: Z3, Z4, EDF and Z6 (part number INCV6-HJ-&lt;zone&gt;-AL13-6M). Their laser cut is the same as the shared jig, entity by entity (outline, windows, slots, bending marks, bend table); only the engraving differs: the part number and the wire line, which gives this build's wire and the zone resistance the installer checks (Z3 174.41 Ω, Z4 78.57 Ω, EDF 11.70 Ω, Z6F 28.37 Ω; Z3: 15 Ω/m, two runs in series; the Z6 and Z6B pieces carry the plate loop Z6F since 15 Dec). On these four the engraving is also clean: every engraved text on the metal, at least 2 mm from the edge and 1 mm from every slot, window, hole, bending mark and other engraving, and off the bend bands. Files: docs/jigs_al_6mos in the private repository. The other 18 jig cuts are shared with the 11-MOSFET build as they are.</mark></p>
 <p>Each wall zone has one marking jig, laser cut from 1.3 mm aluminium to the laser &amp; bending SOP (ME-SOP-002-003). It drops over the parts on the skin through windows, is set on the tub by what is already there, and carries the wire line as dashed slots: mark through the slots, lift the jig off, lay the wire on the line. The 15 Ω/m wire goes in the same 1.6 mm slots as the other grades. 9 jigs are flat (Z2, Z3, Z4C, Z4D, Z5, Z8, Z8R, ELF, EDF); the others sit across a corner of the tub and are bent on the press brake after the laser (Z6 is in two pieces, Z6 and Z6B). The laser files (DXF), the bend table and the radius check jigs are in the private simulation repository, docs/jigs_al, with a README; they are not published here.</p>
@@ -5351,7 +5360,7 @@ mark{background:transparent;color:inherit}
 <h2 id="for-the-electronics-team">9.8 For the electronics team</h2>
 <ul>
 <li class="d6p"><p><mark><strong><span class="d6m">◆</span></strong> Six heater outputs at 48 V on the board, wall zones only. Current per output at full power: M1 0.77 A, M2 1.28 A, M3 0.58 A, M4 0.41 A, M5 0.28 A, M6 0.36 A; 3.7 A for all six. No output above 1.28 A. Each output drives one series string; the series joins are made at the controller terminals.</mark></p></li>
-<li class="d6p"><p><mark><strong><span class="d6m">◆</span></strong> Own controllers, off the board, each at 48 V with its own sensor: door panel (Z8 + Z8R, 0.58 A), autoport tunnel wrap (Z6, 0.42 A), bottom leg (Z7B, 1.21 A), right leg (Z7R, 0.93 A), top + left leg (Z7T + Z7L, 1.00 A); Z11 and Z12, two 15 W elements (153.6 Ω, 0.31 A), door sensors at 36.0 °C. No series resistor.</mark></p></li>
+<li class="d6p"><p><mark><strong><span class="d6m">◆</span></strong> Own controllers, off the board, each at 48 V with its own sensor: door panel (Z8 + Z8R, 0.58 A), autoport tunnel wrap (Z6, 0.42 A), bottom leg (Z7B, 1.35 A), right leg (Z7R, 1.00 A), top + left leg (Z7T + Z7L, 0.97 A); Z11 and Z12, two 15 W elements (153.6 Ω, 0.31 A), door sensors at 36.0 °C. No series resistor.</mark></p></li>
 <li class="d6p"><p><mark><strong><span class="d6m">◆</span></strong> Sensors for the board: sensor_1 (chamber air) for M3 and M4, and a room-temperature reading for the M1, M2, M5 schedules and the M4/M3 ratio. The flange-leg controllers need the same room reading for their set point (44.7 − 0.66 × (room − 18) °C).</mark></p></li>
 <li class="d6p"><p><mark><strong><span class="d6m">◆</span></strong> M6 (left wall and bottom edges) is normally off but wired, so it can be turned on if the electronics compartment gets a fan.</mark></p></li>
 <li><p>One fuse and one current measurement per output: a broken string shows as zero current on its output.</p></li>
